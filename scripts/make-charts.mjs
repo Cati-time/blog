@@ -1648,6 +1648,45 @@ const W = 600;
 		(sub ? text(x + w / 2, y + 42, sub, { size: 12, anchor: 'middle', fill: C.muted }) : '');
 	const dir = 'src/content/blog/where-to-cut/';
 
+	// 40. 구조 없이 쌓이면 — 흩어지고 · 여러 벌 · 어긋남
+	{
+		const H = 462;
+		let b = `<defs>${marker('w-s', GRAY)}</defs>`;
+		b += text(16, 30, '구조 없이 쌓인 코드와 데이터', { size: 17, fill: C.text, weight: 700 });
+		b += text(16, 50, '설명을 위한 예시 · 왼쪽 위에서 오른쪽 아래로 시간이 흐릅니다', { size: 12, fill: C.subtle });
+		const panel = (x, y, title, note) =>
+			`<rect x="${x}" y="${y}" width="282" height="174" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>` +
+			text(x + 12, y + 22, title, { size: 13, fill: C.text, weight: 700 }) +
+			text(x + 12, y + 162, note, { size: 12, fill: C.muted });
+		const box = (x, y, w, name, fill = '#eaf2fc', stroke = BLUE) =>
+			`<rect x="${x}" y="${y}" width="${w}" height="28" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>` +
+			text(x + w / 2, y + 19, name, { size: 12, anchor: 'middle', fill: C.text });
+		// ① 처음
+		b += panel(12, 64, '① 처음', '처음에는 잘 돌아갑니다');
+		b += box(40, 96, 70, '화면') + box(116 + 6, 96, 70, '기능') + box(204 + 6, 96, 70, '데이터');
+		b += arrow(110, 110, 120, 110, GRAY, 'w-s') + arrow(192, 110, 208, 110, GRAY, 'w-s');
+		// ② 흩어진다
+		b += panel(306, 64, '② 흩어진다', '코드와 데이터가 여기저기 흩어집니다');
+		const sc = [[318, 90, '화면'], [470, 84, '기능'], [392, 118, '데이터'], [330, 140, '기능'], [508, 126, '데이터']];
+		b += `<path d="M352,104 C420,90 440,150 400,132 M500,98 C470,140 380,150 364,154 M420,132 C470,110 520,150 540,140" fill="none" stroke="${GRAY}" stroke-width="1" stroke-dasharray="3 3"/>`;
+		sc.forEach(([x, y, n]) => (b += box(x, y, 64, n, '#f3f4f6', GRAY)));
+		// ③ 여러 벌
+		b += panel(12, 252, '③ 여러 벌 생긴다', '같은 일 · 같은 뜻이 여러 벌 생깁니다');
+		b += box(28, 284, 96, '할인 계산') + box(160, 300, 96, '할인 계산') + box(60, 336, 96, '할인 계산');
+		b += box(176, 344, 80, '회원 등급', '#fdf1e6', ORANGE);
+		b += box(28, 366, 80, '회원 등급', '#fdf1e6', ORANGE);
+		// ④ 어긋난다
+		b += panel(306, 252, '④ 하나만 고친다', '나머지와 값이 맞지 않게 됩니다');
+		b += box(322, 284, 112, '할인 계산 · 새 규칙', '#e8f5ef', GREEN);
+		b += box(452, 300, 112, '할인 계산 · 옛 규칙', '#fdecec', C.critical);
+		b += box(352, 344, 112, '할인 계산 · 옛 규칙', '#fdecec', C.critical);
+		b += text(444, 296, '≠', { size: 16, anchor: 'middle', fill: C.critical, weight: 700 });
+		b += text(408, 334, '≠', { size: 16, anchor: 'middle', fill: C.critical, weight: 700 });
+		b += text(322, 394, '고친 것', { size: 12, fill: GREEN, weight: 700 }) + text(380, 394, '안 고친 것', { size: 12, fill: C.critical, weight: 700 });
+		b += text(16, H - 14, '이때부터 AI 도 사람도 어느 벌이 맞는지 헤맵니다', { size: 12 });
+		out(dir + 'scattered.svg', svg(W, H, '구조 없이 쌓인 코드와 데이터', '설명을 위한 예시. 처음에는 화면 · 기능 · 데이터가 한 줄로 이어져 잘 돌아간다. 시간이 지나면 코드와 데이터가 여기저기 흩어지고, 할인 계산 같은 같은 일을 하는 코드와 회원 등급 같은 같은 뜻의 데이터가 여러 벌 생긴다. 어느 순간 여러 벌 중 하나만 새 규칙으로 고치고, 나머지는 옛 규칙으로 남아 값이 맞지 않게 된다.', b));
+	}
+
 	// 38. 문구 하나를 넣을 수 있는 자리
 	{
 		const H = 330;
