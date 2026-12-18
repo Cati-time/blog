@@ -108,19 +108,19 @@ flowchart TB
 
 | 간극 | 주인 | 닫는 조건 |
 | --- | --- | --- |
-| `check-posts` 가 `src/content/team` · `projects` 를 읽지 않는다(R-BLOG-PUBLIC-SAFE · R-BLOG-REAL-PEOPLE) | 상설 도구 레인 | 검사 범위에 둘을 더함 |
-| `check-posts.mjs` 의 분류 하드코딩(R-BLOG-TAXONOMY) | 상설 도구 레인 | 분류를 `site.config.mjs` 에서 읽음 |
+| `check-posts` 가 `src/content/team` · `projects` 를 읽지 않는다(R-BLOG-PUBLIC-SAFE · R-BLOG-REAL-PEOPLE) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 검사 범위에 둘을 더함 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| `check-posts.mjs` 의 분류 하드코딩(R-BLOG-TAXONOMY) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 분류를 `site.config.mjs` 에서 읽음 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
 | `tokens.css` ↔ `docs/design-tokens.md` 같은 커밋 · `WRITING_GUIDE` ↔ 글 규칙 같은 커밋(술어 없음) | 상설 헌법 레인 | 첫 해당 개정 때 가드 또는 리뷰 줄 |
-| node 판 적힌 곳 불일치(README · engines 22.12 · `.nvmrc` · deploy 24) | 설치 레인 | 한 판으로 맞춤 |
-| `check-tokens` 범위 밖(`public/` · 글 본문 · 그림 SVG 색 · `.ts` 주입 스타일) | 상설 도구 레인 | 범위를 정하거나 «범위 밖» 을 조문에 둠 |
-| 집행 대기 — 역할 목록 ↔ 현재 1 처분 표 대조 가드(K2 · K7 · S13 · 지금은 셈 명령 + 사람 대조) | 상설 도구 레인 | 가드가 `localci_guards` 에 들고 짝 시험 · 확인 때: 감독이 선 뒤 첫 점호 |
-| 집행 대기 — Subflow 선언 수 = WORKFLOW 칸 16 행 수 가드(지금은 리뷰) | 상설 도구 레인 | 가드가 `localci_guards` 에 듦 · 확인 때: 감독이 선 뒤 첫 점호 |
-| 집행 대기 — R-BLOG-BF-SYNC 기계 검사(바뀐 코드 → 그 기능 산출물 확인 흔적 · 지금은 리뷰) | 상설 도구 레인 | 코드 ↔ 기능 산출물 자리 표가 서고 가드가 `localci_guards` 에 듦 · 확인 때: 첫 코드 BF |
-| 집행 대기 — 게이트 대장 행 = 선언 게이트 집합 대조(§9-6 · 지금은 리뷰) | 상설 도구 레인 | 대장 첫 행이 선 뒤 가드가 `localci_guards` 에 듦 · 확인 때: 첫 gate-care 회차 |
-| 일부 — 레포 선언이 회차 종류를 `HEAD^1..HEAD` 로 짐작한다(`scripts/localci.sh` `localci_ci` · `localci_guards` 의 `HEAD^1` · canon C231 «짐작하지 않는다») | 상설 도구 레인 | 러너가 회차 표지(`SYSTEMS.md` §2)를 건넨 뒤 짐작 꼴을 걷고 표지로 가름 · 확인 때: 표지가 서는 localci 판 |
-| 일부 — 새 의존을 들일 때 정확한 판을 레포 설정으로 강제하지 않는다(`.npmrc` 없음 · `package.json` 의존이 `^` · canon C266 ⑵ N2 — 새로 들이는 이름만 · 소급 없음) | 상설 도구 레인 | `.npmrc` `save-exact=true` · 그 전엔 새 의존을 들이는 레인이 정확한 판 · lock 같은 커밋을 리뷰로 · 확인 때: 다음 새 의존 |
-| 일부 — 가드 통과 증거를 추적본으로만 세는지 문면 · 양성 표본이 없다(canon C300 · `docs-glob.sh` · `layer.sh` · `base-url.sh` 는 `git ls-files` 를 씀) | 상설 도구 레인 | `test-guards.sh` 에 «추적 안 된 증거 파일로는 초록이 안 남» 짝 한 줄 · 확인 때: 첫 gate-care 회차 |
-| 상설 도구 레인 자리가 서지 않았다(§9-6 주인 · 위 간극 행들의 주인 · 2026-12-18 감독 간선 실측) | 감독 | 자리가 서거나 주인을 바꾸는 개정 |
+| node 판 적힌 곳 불일치(README · engines 22.12 · `.nvmrc` · deploy 24) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 한 판으로 맞춤 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| `check-tokens` 범위 밖(`public/` · 글 본문 · 그림 SVG 색 · `.ts` 주입 스타일) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 범위를 정하거나 «범위 밖» 을 조문에 둠 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 집행 대기 — 역할 목록 ↔ 현재 1 처분 표 대조 가드(K2 · K7 · S13 · 지금은 셈 명령 + 사람 대조) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 가드가 `localci_guards` 에 들고 짝 시험 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 집행 대기 — Subflow 선언 수 = WORKFLOW 칸 16 행 수 가드(지금은 리뷰) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 가드가 `localci_guards` 에 듦 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 집행 대기 — R-BLOG-BF-SYNC 기계 검사(바뀐 코드 → 그 기능 산출물 확인 흔적 · 지금은 리뷰) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 코드 ↔ 기능 산출물 자리 표가 서고 가드가 `localci_guards` 에 듦 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 집행 대기 — 게이트 대장 행 = 선언 게이트 집합 대조(§9-6 · 지금은 리뷰) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 대장 첫 행이 선 뒤 가드가 `localci_guards` 에 듦 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 일부 — 레포 선언이 회차 종류를 `HEAD^1..HEAD` 로 짐작한다(`scripts/localci.sh` `localci_ci` · `localci_guards` 의 `HEAD^1` · canon C231 «짐작하지 않는다») | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | 러너가 회차 표지(`SYSTEMS.md` §2)를 건넨 뒤 짐작 꼴을 걷고 표지로 가름 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 일부 — 새 의존을 들일 때 정확한 판을 레포 설정으로 강제하지 않는다(`.npmrc` 없음 · `package.json` 의존이 `^` · canon C266 ⑵ N2 — 새로 들이는 이름만 · 소급 없음) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | `.npmrc` `save-exact=true` · 그 전엔 새 의존을 들이는 레인이 정확한 판 · lock 같은 커밋을 리뷰로 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 일부 — 가드 통과 증거를 추적본으로만 세는지 문면 · 양성 표본이 없다(canon C300 · `docs-glob.sh` · `layer.sh` · `base-url.sh` 는 `git ls-files` 를 씀) | 감독(`supervisor / blog code-main` — 상설 도구 레인이 서면 넘김) | `test-guards.sh` 에 «추적 안 된 증거 파일로는 초록이 안 남» 짝 한 줄 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
+| 상설 도구 레인 자리가 서지 않았다(canon 이 §9-6 과 위 간극 행들의 주인으로 두는 자리 · 그동안 주인은 감독 · 2026-12-18 감독 간선 실측 · 감독 답 T-008985 덧 #2) | 감독 | 자리가 서거나 주인을 바꾸는 개정 · 확인 날짜: 사건(첫 해당 변경)이 먼저면 그때 · 늦어도 2027-01-18 |
 
 ## 6. 글 규칙 — `R-BLOG-*`
 
@@ -153,7 +153,7 @@ flowchart TB
 
 ### R-BLOG-BF-SYNC — 코드를 바꾸면 BF 산출물도 같은 변경에서
 - **뜻**: 코드(`src/` · `scripts/` · 설정)를 바꾸는 변경은 그 코드가 속한 기능의 BF 산출물(WORKFLOW 칸 3 «코드 BF 산출» — `ARCHITECTURE.md` · `BDD.md` · `SDD.md` · 계획서)을 확인한다. BF 안(Execute)이든 밖(fix · 작은 수정 · 손 수정)이든 같다. 어긋나면 같은 변경(같은 커밋 · 같은 슬라이스)에서 산출물을 고친다. 완료 보고에는 셋 중 하나를 적는다 — «고침: 어느 문서 · 어느 절 · 왜» · «확인함 — 어긋남 0» · «산출물 없음». 계약(끝 상태)이 바뀌면 정지점 규칙 1(감독에게 묻기)로 간다. RULES 구조 그래프는 이 조로 고치지 않고 헌법 개정으로 올린다. 있는 산출물을 확인하고 고치라는 조이지, 없는 산출물을 새로 만들라는 조가 아니다. 소급하지 않는다 — 다음에 그 코드를 바꿀 때 적용한다(canon C319 · canon WORKFLOW 칸 2 책임 6).
-- **집행**: 리뷰 — 감독이 코드 레인 완료 보고의 «BF 산출물 확인» 칸(위 셋 중 하나)을 닫기 전에 대조한다. 기계 검사는 **집행 대기**(§5 간극 — 상설 도구 레인 · 그동안 사람 눈). 까닭: 바뀐 코드가 어느 기능의 산출물에 속하는지 가를 자리 표가 아직 없다. 2026-12-18 실측으로 코드 BF 산출 파일은 0 개다(`find . \( -name BDD.md -o -name SDD.md -o -name '*_PLAN.md' \) -not -path './node_modules/*' -not -path './docs/constitution/*' | wc -l` → 0).
+- **집행**: 리뷰 — 감독이 코드 레인 완료 보고의 «BF 산출물 확인» 칸(위 셋 중 하나)을 닫기 전에 대조한다. 기계 검사는 **집행 대기**(§5 간극 — 주인 감독 · 확인 날짜 늦어도 2027-01-18 · 그동안 사람 눈). 까닭: 바뀐 코드가 어느 기능의 산출물에 속하는지 가를 자리 표가 아직 없다. 2026-12-18 실측으로 코드 BF 산출 파일은 0 개다(`find . \( -name BDD.md -o -name SDD.md -o -name '*_PLAN.md' \) -not -path './node_modules/*' -not -path './docs/constitution/*' | wc -l` → 0).
 - **어긋나면**: 감독이 닫지 않고 되묻는다. 착지 뒤 드러나면 같은 기능의 다음 변경이 먼저 맞춘다.
 
 ### R-BLOG-VERBATIM — 받은 문서는 본문 그대로
@@ -249,7 +249,7 @@ flowchart TB
 | 칸 | 이 저장소 |
 | --- | --- |
 | 대장 자리 | `docs/gates/LEDGER.md` — 지금은 없다. 게이트를 만들거나 고치는 레인이 그 행부터 세운다(전수를 미리 세우지 않는다) |
-| 주인 | 상설 도구 레인 «blog code-main / tools». 2026-12-18 실측으로 감독 간선(`svts qry edges from="supervisor / blog code-main"`)에 이 자리가 없어 아직 서지 않았다(§5 간극). 설 때까지는 감독이 그 회차를 맡길 레인을 정한다 |
-| 부르는 때 | ① 게이트를 만들거나 고친 레인이 닫힐 때(부분 회차 — 그 게이트와 이웃) ② 점호에서 마지막 회차 뒤 게이트 파일(`scripts/localci.sh` · `scripts/guards/` · `scripts/check-*.mjs` · `.github/workflows/`)이 바뀌었거나, 게이트 전체 시간이 기준을 넘었을 때(전수 회차). 시간 기준은 **공란**이다 — 까닭: 아직 잰 적이 없다 · 주인 상설 도구 레인 · 확인 때 첫 회차 단계 0 ③ 사람 · 진료과 처방. 부분 회차만 돈 대장을 «전부» 라 하지 않는다 |
+| 주인 | 감독 `supervisor / blog code-main`. canon 의 주인은 상설 도구 레인이지만, 2026-12-18 실측으로 감독 간선(`svts qry edges from="supervisor / blog code-main"`)에 그 자리가 없어 서지 않았다(§5 간극 · 감독 답 T-008985 덧 #2). 서면 그 레인에 넘긴다 |
+| 부르는 때 | ① 게이트를 만들거나 고친 레인이 닫힐 때(부분 회차 — 그 게이트와 이웃) ② 점호에서 마지막 회차 뒤 게이트 파일(`scripts/localci.sh` · `scripts/guards/` · `scripts/check-*.mjs` · `.github/workflows/`)이 바뀌었거나, 게이트 전체 시간이 기준을 넘었을 때(전수 회차). 시간 기준은 **공란**이다 — 까닭: 아직 잰 적이 없다 · 주인 감독 · 확인 날짜: 첫 회차 단계 0 이 먼저면 그때 · 늦어도 2027-01-18 ③ 사람 · 진료과 처방. 부분 회차만 돈 대장을 «전부» 라 하지 않는다 |
 | rootflow 주소 | `docs/constitution/workflow/rootflow/gate-care-flow.md` |
-| 집행 줄 | gate(사람 리뷰) — 레드팀 서브에이전트 검수 + 감독 close 대조. §6 조문의 집행 줄(M3)이 부르는 게이트를 걷거나 바꾸면 그 조문과 같은 헌법 커밋으로 한다(상설 헌법 개정 레인). 레포 밖 게이트(전역 러너 · 훅)는 감독을 거쳐 harness 도구로 넘긴다. 대장 행 = 선언 게이트 집합 대조 가드는 **집행 대기**(§5 간극 — 상설 도구 레인) |
+| 집행 줄 | gate(사람 리뷰) — 레드팀 서브에이전트 검수 + 감독 close 대조. §6 조문의 집행 줄(M3)이 부르는 게이트를 걷거나 바꾸면 그 조문과 같은 헌법 커밋으로 한다(상설 헌법 개정 레인). 레포 밖 게이트(전역 러너 · 훅)는 감독을 거쳐 harness 도구로 넘긴다. 대장 행 = 선언 게이트 집합 대조 가드는 **집행 대기**(§5 간극 — 주인 감독 · 확인 날짜 늦어도 2027-01-18) |
