@@ -1634,3 +1634,72 @@ const W = 600;
 		out(dir + 'local-ci.svg', svg(W, H, '로컬 CI 구조', '작업 세션이 브랜치를 제출하면 큐에 쌓이고, 통합 브랜치 위에 임시로 머지해 빌드 · 테스트 · 규칙 검사를 한다(노트북 한 대에서 동시에 기본 2개까지). 통과하면 통합 브랜치에 반영하고 로컬 서버를 실행하거나 기기에 설치한다. 실패하거나 충돌하면 통합 브랜치는 그대로 두고 제출한 세션에 알린다.', b));
 	}
 }
+
+// ── where-to-cut — 코드를 어디서 끊을까 (일반 예시 · 숫자 없음) ─────────
+{
+	const BLUE = C.s2, GREEN = C.s1, ORANGE = C.s3, GRAY = '#9ca3af';
+	const marker = (id, color) =>
+		`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${color}"/></marker>`;
+	const arrow = (x1, y1, x2, y2, color, id) =>
+		`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.5" marker-end="url(#${id})"/>`;
+	const node = (x, y, w, h, fill, stroke, name, sub, dash = '') =>
+		`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5"${dash ? ` stroke-dasharray="${dash}"` : ''}/>` +
+		text(x + w / 2, y + 23, name, { size: 13, anchor: 'middle', fill: C.text, weight: 700 }) +
+		(sub ? text(x + w / 2, y + 42, sub, { size: 12, anchor: 'middle', fill: C.muted }) : '');
+	const dir = 'src/content/blog/where-to-cut/';
+
+	// 38. 문구 하나를 넣을 수 있는 자리
+	{
+		const H = 330;
+		let b = `<defs>${marker('w-x', GRAY)}</defs>`;
+		b += text(16, 30, '문구 하나를 넣을 수 있는 자리는 여럿입니다', { size: 17, fill: C.text, weight: 700 });
+		b += text(16, 50, '설명을 위한 예시 · 점선은 후보, 초록은 끊는 자리의 한 예', { size: 12, fill: C.subtle });
+		// 앱 · 서버 묶음
+		b += `<rect x="12" y="66" width="330" height="128" rx="10" fill="none" stroke="${BLUE}" stroke-width="1"/>`;
+		b += text(24, 86, '앱', { size: 13, fill: BLUE, weight: 700 });
+		b += `<rect x="358" y="66" width="230" height="128" rx="10" fill="none" stroke="${ORANGE}" stroke-width="1"/>`;
+		b += text(370, 86, '서버', { size: 13, fill: ORANGE, weight: 700 });
+		const boxes = [
+			[22, '화면', '문구를 바로 적기'],
+			[128, '화면 상태', '상태 보고 정하기', 'state'],
+			[234, '서버 통신', '받은 값 그대로'],
+			[368, '대화 흐름', '단계마다 보내기', 'text'],
+			[478, '모델 호출', '응답에 끼우기'],
+		];
+		boxes.forEach(([x, name, sub, pick]) => {
+			const w = x >= 368 ? 100 : 100;
+			b += pick
+				? node(x, 100, w, 58, '#e8f5ef', GREEN, name, sub)
+				: node(x, 100, w, 58, '#ffffff', GRAY, name, sub, '5 4');
+		});
+		b += arrow(122, 129, 126, 129, GRAY, 'w-x') + arrow(228, 129, 232, 129, GRAY, 'w-x');
+		b += arrow(334, 129, 366, 129, GRAY, 'w-x') + arrow(468, 129, 476, 129, GRAY, 'w-x');
+		// 끊는 자리 설명
+		b += `<rect x="12" y="214" width="576" height="70" rx="8" fill="#e8f5ef" stroke="${GREEN}" stroke-width="1.5"/>`;
+		b += text(28, 240, '끊는 자리의 예', { size: 13, fill: GREEN, weight: 700 });
+		b += text(28, 262, '«답을 기다리는 중» 이라는 상태는 앱의 화면 상태가 알고,', { size: 13, fill: C.text });
+		b += text(28, 280, '그때 보여 줄 문구는 서버의 대화 흐름이 정한다', { size: 13, fill: C.text });
+		b += text(16, H - 16, '어디에 넣어도 지금은 동작합니다 — 맞는 자리는 다음에 올 변경이 정합니다', { size: 12 });
+		out(dir + 'cut-point.svg', svg(W, H, '문구 하나를 넣을 수 있는 자리', '설명을 위한 예시. 앱의 화면 · 화면 상태 · 서버 통신, 서버의 대화 흐름 · 모델 호출 다섯 곳 모두 문구를 넣을 후보가 될 수 있다. 끊는 자리의 한 예로, 답을 기다리는 중이라는 상태는 앱의 화면 상태가 알고, 그때 보여 줄 문구는 서버의 대화 흐름이 정한다. 어디에 넣어도 지금은 동작하고, 맞는 자리는 다음에 올 변경이 정한다.', b));
+	}
+
+	// 39. 세 가지가 맡는 일
+	{
+		const H = 380;
+		let b = `<defs>${marker('w-g', GREEN)}</defs>`;
+		b += text(16, 30, '셋은 맡는 일이 다릅니다', { size: 17, fill: C.text, weight: 700 });
+		b += node(16, 56, 180, 76, '#eaf2fc', BLUE, '컨텍스트 엔지니어링', '지금 이 일에 필요한 것을');
+		b += text(106, 120, '컨텍스트 창에', { size: 12, anchor: 'middle', fill: C.muted });
+		b += node(210, 56, 180, 76, '#eaf2fc', BLUE, '세컨드 브레인', '문서의 자리 · 이름으로');
+		b += text(300, 120, '역할을 알게', { size: 12, anchor: 'middle', fill: C.muted });
+		b += node(404, 56, 180, 76, '#eaf2fc', BLUE, '하네스 엔지니어링', '언제 넣을지 · 쓸 도구를');
+		b += text(494, 120, '정해 두기', { size: 12, anchor: 'middle', fill: C.muted });
+		b += node(110, 180, 380, 58, '#f3f4f6', GRAY, '기준 — 코드와 기준 문서', '이력을 함께 쌓고 서로 대조한다');
+		b += node(110, 286, 380, 58, '#e8f5ef', GREEN, '사람 — 코드를 끊을 자리를 정한다', '다음에 올 변경을 아는 쪽');
+		b += arrow(300, 284, 300, 240, GREEN, 'w-g');
+		b += arrow(106, 178, 106, 134, GREEN, 'w-g') + arrow(300, 178, 300, 134, GREEN, 'w-g') + arrow(494, 178, 494, 134, GREEN, 'w-g');
+		b += `<line x1="106" y1="178" x2="494" y2="178" stroke="${GREEN}" stroke-width="1.5"/>`;
+		b += text(16, H - 12, '셋 중 하나만으로는 끝나지 않습니다', { size: 12 });
+		out(dir + 'three-roles.svg', svg(W, H, '각각 맡는 일', '컨텍스트 엔지니어링은 지금 이 일에 필요한 것을 컨텍스트 창에, 세컨드 브레인은 문서의 자리와 이름으로 역할을 알게, 하네스 엔지니어링은 언제 넣을지와 쓸 도구를 정해 둔다. 셋 아래에는 코드와 기준 문서라는 기준이 있고, 그 아래에서 사람이 코드를 끊을 자리를 정한다.', b));
+	}
+}
