@@ -1,6 +1,6 @@
 # ADR-0005: 사용자 용어 결정을 같은 묶음에서 용어집에 등록 — 새 조항 없이 집행(가드 · 감독 대조 칸)
 
-- **상태**: 제안 — 법제처 심사 대기
+- **상태**: 착지 `main-cicd`@6c4c1bf — 법제처 심사 판정은 이 저장소에 기록 없음(2026-12-18 실측 · 다시 물을 곳 감독)
 - **날짜**: 2026-11-25
 - **범위**: RULES(R-BLOG-WORDING 등록 한 줄 · 집행 · §1-2 `scripts/` 수 15 · §9-1 localci 목록) · WORKFLOW(칸 5 글 초안 · 칸 16 용어 손봄 · §감독 §4-2 ③) · 스킬 `blog-wording` 절차 4 · 5 · 가드 `scripts/guards/wording-decision.sh` · `localci.sh` · `test-guards.sh`
 - **관련**: 감독 티켓 T-003315(덧 #1 감독 정정) · 감독 원장 O-13 · O-14 · CHANGELOG 2026-11-25 · [ADR-0001](../constitution/ADR-0001-constitution-install.md)(루트 플로우 «글 한 편»)

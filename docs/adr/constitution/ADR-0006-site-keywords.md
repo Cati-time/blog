@@ -1,6 +1,6 @@
 # ADR-0006: 사이트 핵심 키워드(하네스 · AI 에이전트 · 자동화) — 정본 한 곳 · 글마다 최소 기준 · 사이트 머리 · JSON-LD · llms
 
-- **상태**: 조건부 적합 — 법제처 T-003385 · 정정 둘 반영(T-003388 · 아래 «정정») · 빠른 확인 대기
+- **상태**: 착지 `main-cicd`@8002224 — 법제처 T-003385 조건부 적합 · 정정 둘 반영(T-003388 · 아래 «정정») · 빠른 확인 판정은 이 저장소에 기록 없음(2026-12-18 실측 · 다시 물을 곳 감독)
 - **날짜**: 2026-11-25
 - **범위**: RULES(R-BLOG-SEO «사이트 핵심 키워드» 뜻 · 집행 · 어긋나면 · §9-1 localci 줄) · `site.config.mjs` `SITE_KEYWORDS` · `src/consts.ts` · `BaseHead.astro` · `BlogPost.astro` · `posts/[...slug].astro` · `index.astro` · `src/lib/llms.ts` · `scripts/check-seo.mjs` · `scripts/localci.sh` · 스킬 `blog-seo` · 용어집 «공통 규칙 쪽»
 - **관련**: 감독 티켓 T-003381 · CHANGELOG 2026-11-25 · [ADR-0004](../workflow/ADR-0004-inbound-links-on-publish.md)(R-BLOG-SEO 앞 개정) · [ADR-0005](../workflow/ADR-0005-wording-decision-registration.md)(용어 결정 등록)

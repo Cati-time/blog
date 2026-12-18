@@ -11,7 +11,7 @@
   - `law find 그림 alt` → canon 0 · 레포 2(R-BLOG-PUBLIC-SAFE · SURVEY — 검수 조문 아님) (blog@b5f6657).
   - 칸 2-1 세 회차의 대상은 «새 글 초안과 본문을 고치는 edit»(`docs/constitution/WORKFLOW.md`@b5f6657:39 «문장 검수 세 회차»).
   - 칸 16 그림 행 통과 체크는 «숫자 = 글 숫자 · 렌더 확인» 뿐(`WORKFLOW.md`@b5f6657:197 «그림»).
-  - 가드 `scripts/guards/review-rounds.mjs` 는 `index.md` blob 만 본다(`review-rounds.mjs`@b5f6657:25 «blobAt» · :64 «slugs»).
+  - 가드 `scripts/guards/review-rounds.mjs` 는 `index.md` blob 만 본다(`review-rounds.mjs`@b5f6657:25 «blobAt» · :65 «slugs»).
 - 감독은 임시 판단으로 메웠다(T-009001 #1): 그림 글자도 본문과 같은 두 걸음. 레인은 표지 꼴 밖의 덧으로 남겼다 — `69ede85` «where-to-cut 그림 글자 검수 사람답게 — 고친 문장 11» · 꼬리 `Review-Read: … 범위=그림 글자`. 같은 글 이력에 `Review-Skip: where-to-cut 그림 alt 글자 몇 개 정정` 도 있다. 조문이 없어서 걸음마다 감독 판단이 필요했다.
 - 칸 5 글 초안 행(`WORKFLOW.md`@b5f6657:91 «글 초안(6 관문)»)에 화면 확인이 없어 T-008953 에서 보여 주기가 빠졌다. 감독은 «절차는 정본에 있다»(칸 2-1 단계 6 관문 보고 · 칸 15 V2)고 판단했고, 레인이 다시 낸 V2 기록 꼴은 «주소 · main-cicd sha · 200 · 그림 n/n 로드 · 콘솔 오류 0» 이었다.
 

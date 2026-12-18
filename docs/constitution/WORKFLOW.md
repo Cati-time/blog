@@ -74,6 +74,7 @@
 | 조사 · 계획 메모 · 사실 확인 표 | 저장소 밖 `../blog-notes/{research,plans,fact-checks}/` — 공개 저장소에 원천 실명이 실리지 않게 |
 | 헌법 | `docs/constitution/` · `docs/adr/` |
 | 안내 | `WRITING_GUIDE.md` · `docs/claude-management.md` · `docs/design-tokens.md` |
+| BF 대상 폴더(값) | `src/` 아래 바꾸는 층 폴더 하나 — RULES §1-2 «층 · 역할 처분» 표의 `src/pages` · `src/layouts` · `src/components` · `src/lib` · `src/styles` · `src/data` · `src/content` 가운데 하나, 또는 `scripts`. 맨 위 `docs/` · 저장소 뿌리는 BF 대상 폴더가 아니다 |
 | 코드 BF 산출 | 바꾸는 층 폴더(BF 대상 폴더) 아래 `ARCHITECTURE.md` · `BDD.md` · `SDD.md` · `*_PLAN.md` — 2026-12-18 실측 0 개(첫 코드 BF 가 만든다) |
 | 기능 이슈 리스트 | BF 대상 폴더 바로 아래 `ISSUES.md` · `issues/<번호>-<슬러그>.md` · `issues/triage-<날짜>.md` · `issues/<번호>-resolve.md`(canon 칸 3 · C278 · C280 — 지금 0 개) |
 | rootflow 장 | `docs/constitution/workflow/rootflow/` — gate-care 한 장(RULES §9-6). 폴더가 있어도 통합형 그대로다 |
@@ -108,6 +109,8 @@
 | 레인 원천 | 통합선 착지분(통합선이 없던 첫 착지는 `main` 머리) |
 | 언제 싱크 | 착수 때 · 통합선이 움직일 때마다 |
 | 워크트리 | canon `WORKTREE.md` 대로 — 앱이 연다 · 상설 레인 셋(헌법 · 도구 · 통합) |
+| 통합선 동시 회차(C289) | 통합선 회차는 기계 전체 동시 1 · 레인 게이트는 감독마다 동시 1(감독 허가). 재는 명령 `localci status --base main` 의 «게이트 자리: 1/1 · 통합선 몫» · «게이트 자리(레인 몫): 1/1 · LANE_SLOTS=1» 줄. 상한 · 허가를 쥐는 도구 판은 canon 집행 대기(tool) — 그동안 감독이 손으로 한 번에 하나 |
+| 유령 락 대기 확인(C249) | 주기 5 분(canon 기본값 그대로 · `localci run` 이 5 분마다 대기 줄을 찍는다). 대기 줄 꼴 = run 출력 «⏳ 대기 <분>분 째 — 지금 주인: <레포> · <base> · 입구 <단계> · pid <pid> · <시작 시각> · 단계 <이름> · 마지막 진행 <분> 전 · beat <초> 전». 원인 보고 자리 = 감독 `supervisor / blog code-main` 이 받는 svts work 티켓의 «보고» 칸(원인 · 근거 경로:줄 · 수리 sha). 점검 · 회수 · 알림은 도구 세션 몫(canon «통합선 유령 락») |
 | 가지 처분 | 통합선에 없는 커밋이 있는 가지는 **사용자에게 묻는다**(지우거나 착지시키지 않는다 · 목록 = `SURVEY.md` §5 · 셈 `git rev-list --count main-cicd..<가지>`) · 앞선 커밋 0 인 가지는 지움 후보 — 지우는 것도 사용자 |
 
 ## 칸 7 — 감사 고리 (`wf.audit-loop`)
@@ -184,6 +187,15 @@
 | V2 | 통합선 미리보기 · 포트 3300 | 〃 |
 | V3 | 사람 push 뒤 공개 페이지 `https://cati-time.github.io/blog/` | 그 sha 가 배포된 페이지 · `/llms.txt` · 사이트맵 |
 
+- **공유 자원**(canon C281 · 감독 점호마다 «누가 · 무엇을 · 왜(티켓) · 언제부터 · 리스 만료» 를 잼):
+
+  | 공유 자원 | 재는 명령(읽기만) | 멈추는 명령(자원 도구가 선언한 것만) |
+  | --- | --- | --- |
+  | localci 게이트(web kind 락) · 통합선 러너(base `main`) | `localci status --base main` | 자기 요청 `localci withdraw --id <요청id>` · 도는 게이트 `localci abort --id <요청id> --reason <왜>` |
+  | V2 통합선 미리보기 :3300(대여) | `localci leases` | `localci return <대여 id>` |
+  | V1 레인 미리보기 :3310 ~ 3319 | `astro dev status` | `astro dev stop`(자기 레인 것만) |
+  | 기기 리스 · 배포 자리 · 공유 시나리오 서버 | 해당 없음 — 정적 사이트라 기기 · 서버가 없고, 배포는 사람 push 뒤 GitHub Actions 다 | — |
+
 - dev 서버는 직접 띄우지 않고 CI/CD 시스템(로컬 CI 입구)으로 띄운다. 배포는 건의만 · 사람이 한다. 못 한 단은 «못 함 · 까닭».
 - **환경 정본**(canon 칸 15 책임 1): 정적 사이트라 다른 서비스 주소 · 계정 · 비밀값이 없다. 한 벌 = `astro.config.mjs`(site · base) + `site.config.mjs`(메뉴 · 분류). GA ID 는 공개 값이다(RULES §8).
 - **시나리오**(책임 2): 정상 흐름 = 홈 → 메뉴(카테고리 · 플랫폼) → 글 → 태그 → 다른 글 링크 · `/llms.txt` · 사이트맵 · 원문 `.md`. 진입 장벽 예외 흐름 = 해당 없음(로그인 · 약관 · 권한 없음). 예외 흐름 = 없는 주소 404 · `draft: true` 글이 목록 · 사이트맵에 없음. 사전 상태 = 해당 없음(상태 없는 정적 빌드). 글 BF 의 장면은 계획 메모 §장면(칸 2 단계 3)이 갖는다.
@@ -196,6 +208,7 @@
 | 조사 요청 | 뼈대 · 원천 세션 | blog-compose 양식 · 티켓 | 회신 파일 | 항목마다 값 · 근거 · ref | 계획 메모 | 1 Survey |
 | 다시 세기 | 회신 숫자 | 원천을 읽기만 하는 명령 | 대조 표 | 어긋남 0 · 셈 명령 | 조사 메모 §대조 | 1b |
 | 그림 | 글 숫자 | `scripts/make-charts.mjs` 구간 | `*.svg` | 숫자 = 글 숫자 · 렌더 확인 · 그림 글자 = 칸 2-1 «검수 범위 = 독자가 읽는 글자» 의 검수 대상(관문 지난 글은 그림 글자 한 회차) | 커밋 | 4 SDD |
+| 이슈 정리 `issue-triage` · 이슈 해결 방안 `issue-resolve`(canon C280) | 공란 — 까닭: 이 저장소에 기능 이슈 리스트가 0 개이고(칸 3 «기능 이슈 리스트» · 2026-12-18 실측) 코드 BF 도 아직 없어 단계마다 계약 행을 채울 실물이 없다 | 주인 감독 | 확인 날짜: 첫 `ISSUES.md` 가 생기면 그때 · 늦어도 2027-01-18 | — | — | — |
 | 사실 확인 회차 | 초안 · 주장 목록 | 원천에 R<n> 요청 | 판정 표 | 막음 0 | `../blog-notes/fact-checks/` | 5b |
 | 용어 손봄 | 초안 · 사용자 용어 결정 | blog-wording(Skill 로 부름) · `check:wording` | 고친 본문 · 사용자 결정이면 `glossary.json` · `TERMS` 등록 diff(같은 묶음) | `--strict` 0 · `wording-decision.sh` 0 | 커밋(메시지에 «용어 결정») | 6 |
 | 문장 검수 회차 | 초안 · 본문을 고치는 edit | 칸 2-1 «문장 검수 세 회차» — 용어 손봄 → blog-humanize 를 차례로 | 회차마다 커밋 둘(표지 · `Review-Read`) | `review-rounds.mjs` 0 · 사람답게 판정(본체) | 커밋 · 관문 보고의 회차 표 | 6 |
