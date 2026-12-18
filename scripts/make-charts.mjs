@@ -1728,8 +1728,8 @@ const W = 600;
 		const cx = [16, 170, 370];
 		b += `<rect x="12" y="308" width="576" height="26" rx="4" fill="#f3f4f6"/>`;
 		b += text(cx[0] + 4, 326, '문구를 넣은 자리', { size: 12, fill: C.muted, weight: 700 });
-		b += text(cx[1], 326, '좋은 것', { size: 12, fill: GREEN, weight: 700 });
-		b += text(cx[2], 326, '힘든 것', { size: 12, fill: RED, weight: 700 });
+		b += text(cx[1], 326, '장점',{ size: 12, fill: GREEN, weight: 700 });
+		b += text(cx[2], 326, '단점',{ size: 12, fill: RED, weight: 700 });
 		const row = (y, place, good, bad) => {
 			b += text(cx[0] + 4, y, place[0], { size: 13, fill: C.text, weight: 700 });
 			if (place[1]) b += text(cx[0] + 4, y + 18, place[1], { size: 12, fill: C.muted });
