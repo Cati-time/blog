@@ -44,7 +44,9 @@
 6. **RULES §9-6 게이트 돌봄** — 다섯 칸(대장 자리 · 주인 · 부르는 때 · rootflow 주소 · 집행 줄) + `docs/constitution/workflow/rootflow/gate-care-flow.md`(harness 틀 4cb11a836 복사 · 레포 값 채움) — **같은 커밋**.
 7. 판 차이로 걸린 레포 값 — `AMENDMENT.md` §2 의 5 인용 꼴(C6) · RULES §5 간극 «일부» 셋(C231 · C266 · C300) · WORKFLOW 칸 5 코드 변경 보고 칸(C319 · C297 집행이 대조할 칸) · WORKFLOW 칸 2-2 BF 갈래 셋(C226) · 기능 이슈 리스트(C278 · C280) · 칸 3 행(이슈 리스트 · rootflow 장 · 게이트 대장 · «BF 대상 폴더» C323) · `AMENDMENT.md` §3 ADR 상태 줄(C73) · 착지 뒤 열린 BF 대조(C321 — AMENDMENT §3 의 7 · WORKFLOW §감독 §8) · RULES §8 → 칸 20 가리킴 · §5 간극 행 셋 · §9-2 섹터 맵.
 
-### 판 차이 대조 표 (0.44.0 → 0.45.0 · 분모 = canon `CHANGELOG.md` 0.45.0 «번호 대조» 87 + 판 밖 C242 한 줄)
+> **선언 판 0.44.0 · 이 회차가 기준선 회차다**(canon 칸 18 책임 2 · C246 ⑴ · 보급 한 장@ac08478b1 §3 🔴). 대조 표는 둘이다 — ⑴ 판 차이 행 ⑵ 설치 분모 표 전수 행.
+
+### ⑴ 판 차이 대조 표 (0.44.0 → 0.45.0 · 분모 = canon `CHANGELOG.md` 0.45.0 «번호 대조» 87 + 판 밖 C242 한 줄)
 
 셈: `git -C <harness> show 3d9a440a9:canon/PENDING.md | grep -c "반영 — 0.45.0"` → 89(머리 설명 줄 1 · 판 밖 C242 표지 1 포함). 행 = 상태 칸 끝 «반영 — 0.45.0» 을 단 `| C` 행 88(87 + C242).
 
@@ -140,7 +142,91 @@
 | C323 | 옛 낱말 «기능 폴더» 는 «BF 대상 폴더» 로만 읽는다 — 레포 맨 위 · 루트 폴더가 아니다 | 있다 — `docs/constitution/WORKFLOW.md:68` «바꾸는 층 폴더(BF 대상 폴더)» |
 - 합계: 있다 21(가리킴 1 포함) · 일부 3(C231 · C266 · C300 — 셋 다 `RULES.md` §5 간극 행 · 주인 · 확인 때) · 해당 없음 63(canon 직접 효력 · 칸 15 실환경 없음 · 칸 17 협업 없음 · 다른 레포 행 · 전역 지침 파일) · 판 밖 1 · **없다 0**.
 - «있다» 의 인용은 `경로:줄` + 앵커(«…» 인용 문구 · 조문 id · 절 이름) 꼴이다(`AMENDMENT.md` §2 의 5 · canon `wf.cite`). 줄번호는 이 ADR 이 착지한 판의 것이다.
-- **전수 표**: 이 저장소는 기준선(0.44.0 전수 69 행 · `INSTALL_DENOMINATOR.md` · 감수 ② PASS T-002763)이 있어 이 회차의 분모를 판 차이로 두었다. canon 칸 18 책임 2 의 «기준선 회차 = 판 차이 행 + 전수 행» 을 이 저장소에도 걸지는 보급과 감수 ② 의 판정에 맡긴다.
+
+### ⑵ 설치 분모 표 전수 (canon 칸 + web-kind 영역 + 칸 18 바탕 행 · 0.45.0)
+
+행 = 0.44.0 설치 분모 표(`docs/constitution/INSTALL_DENOMINATOR.md` §1 · 69 행 — H1 · W1 ~ W18 · S1 ~ S13 · V1 ~ V17 · C1 ~ C4 · K1 ~ K7 · B1 ~ B9)에 0.45.0 이 더한 칸 일곱(W19 · W20 · W21 · S14 M10 · S15 §1-3 · S16 C319 · S17 C272)을 더한 **76 행**. 칸 자리는 이 ADR 이 착지한 판의 줄이다. 칸 18 «설치 완료 잣대» 중 선배 대조 · 반대 명령 잔재는 이 표가 아니라 보급과 감수 ② 가 잰다.
+
+| 행 | 칸 | 등급 | 이 저장소(경로:줄 «앵커») |
+|---|---|---|---|
+| H1 | 판 표지 canon 0.45.0 · web-kind 0.1.0 | MUST | 있다 — `docs/constitution/RULES.md:3` «판: canon 0.45.0 · web-kind 0.1.0» · `docs/constitution/WORKFLOW.md:3` · `docs/constitution/AMENDMENT.md:3` · `AGENTS.md:20` |
+| W1 | 칸 1 `wf.layer` 흐름 층 | MUST | 있다 — `docs/constitution/WORKFLOW.md:7` «칸 1» |
+| W2 | 칸 2 `wf.bf-stages` 단계 · 정지점 | MUST | 있다 — `docs/constitution/WORKFLOW.md:17` «칸 2» |
+| W3 | 칸 3 `wf.layout` 문서 자리 | MUST | 있다 — `docs/constitution/WORKFLOW.md:60` «칸 3» |
+| W4 | 칸 4 `wf.roles` 역할 · 등급 | MUST | 있다 — `docs/constitution/WORKFLOW.md:75` «칸 4» |
+| W5 | 칸 5 `wf.done` 완료 기준 | MUST | 있다 — `docs/constitution/WORKFLOW.md:79` «칸 5» |
+| W6 | 칸 6 `wf.lane-line` 레인 선 | MUST | 있다 — `docs/constitution/WORKFLOW.md:91` «칸 6» |
+| W7 | 칸 7 `wf.audit-loop` 감사 고리 | MUST | 있다 — `docs/constitution/WORKFLOW.md:104` «칸 7» |
+| W8 | 칸 8 `wf.supervisor`  | MUST | 있다 — `docs/constitution/WORKFLOW.md:109` «칸 8» |
+| W9 | 칸 9 `wf.kickoff` 착수 | MUST | 있다 — `docs/constitution/WORKFLOW.md:113` «칸 9» |
+| W10 | 칸 10 `wf.human-decision`  | MUST | 있다 — `docs/constitution/WORKFLOW.md:117` «칸 10» |
+| W11 | 칸 11 `wf.metrics` 지표 | MUST | 있다 — `docs/constitution/WORKFLOW.md:123` «칸 11» |
+| W12 | 칸 12 `wf.seam-rules` 이음매 | MUST | 있다 — `docs/constitution/WORKFLOW.md:138` «칸 12» |
+| W13 | 칸 13 `wf.systems` 공용 시스템 | MUST | 있다 — `docs/constitution/WORKFLOW.md:142` «칸 13» |
+| W14 | 칸 14 `wf.receive` 개정 수신 | MUST | 있다 — `docs/constitution/WORKFLOW.md:165` «칸 14» |
+| W15 | 칸 15 `wf.verify` 실환경 검증 | MUST | 있다 — `docs/constitution/WORKFLOW.md:169` «칸 15» |
+| W16 | 칸 16 `wf.subflow` Subflow 계약 | MUST | 있다 — `docs/constitution/WORKFLOW.md:183` «칸 16» |
+| W17 | 칸 17 `wf.collab` 협업 | MUST | 있다 — `docs/constitution/WORKFLOW.md:199` «칸 17» |
+| W18 | 칸 18 `wf.install` 설치 · 판 올림 flow | MUST | 있다 — `docs/constitution/WORKFLOW.md:203` «칸 18» — kind «설치 완료 잣대» 행 공란 + 까닭(web-kind 0.1.0 에 표 없음) |
+| W19 | 칸 19 `wf.plan-input` 기획 갈래 🆕 | MUST | 해당 없음 + 까닭 — `docs/constitution/WORKFLOW.md:216` «칸 19» — 본문 «해당 없음 — 입력에 기획 없음» · 레포 값 공란 + 까닭 + 주인 · 확인 때 |
+| W20 | 칸 20 `wf.analysis` 분석 조회 🆕 | MUST | 있다 — `docs/constitution/WORKFLOW.md:221` «칸 20» — ⒝ 길 있다 · 저장 길 · 대시보드 공란 + 까닭 + 주인 · 확인 때 |
+| W21 | 칸 21 `wf.bug-investigation` 버그 조사 🆕 | MUST | 있다 — `docs/constitution/WORKFLOW.md:233` «칸 21» — rootflow 장 공란 + 까닭 + 주인 · 확인 때 |
+| S1 | M1 `rules.layer` 계층 · 의존 | MUST | 있다 — `docs/constitution/RULES.md:53` «층 · 역할 처분» |
+| S2 | M1-S `rules.layer-body` | MUST(server 만) | 해당 없음 — web kind · server 몸통 없음(설치 판정 그대로) |
+| S3 | M1 지향 기본값 | MUST | 있다 — `docs/constitution/RULES.md:104` «지향 · 간극» |
+| S4 | M2 `rules.boundary` 바깥 접점 | MUST | 있다 — `docs/constitution/RULES.md:197` «바깥 접점 (M2)» |
+| S5 | M3 `rules.enforce-line` | MUST | 있다 — `docs/constitution/RULES.md:127` «조문 꼴: id · 뜻 · 집행 · 어긋나면» |
+| S6 | M4 `rules.guard-entry` | MUST | 있다 — `docs/constitution/RULES.md:218` «가드 진입점 (M4)» |
+| S7 | M5 `rules.sector-map` | MUST | 있다 — `docs/constitution/RULES.md:222` «섹터 맵 (M5)» |
+| S8 | M6 `rules.blank` 빈칸 | MUST | 있다 — `docs/constitution/RULES.md:232` «빈칸 (M6)» |
+| S9 | M7 `rules.logging` | MUST | 있다 — `docs/constitution/RULES.md:209` «로그(M7) — 안 정함» |
+| S10 | M8 `rules.errors` | MUST | 있다 — `docs/constitution/RULES.md:210` «오류(M8)» |
+| S11 | M9 `rules.structure-graph` | MUST | 있다 — `docs/constitution/RULES.md:13` «개관 그래프» |
+| S12 | `rules.telemetry`(M 밖) | M 밖 | 있다 — `docs/constitution/RULES.md:212` «텔레메트리를 읽는 길» |
+| S13 | §0-1 ⑤ 구조 칸 실물 분모 | MUST | 있다 — `docs/constitution/RULES.md:236` «구조 칸의 분모» |
+| S14 | M10 `rules.foundation` 근간 데이터 🆕 | MUST | 해당 없음 + 까닭 — `docs/constitution/RULES.md:240` «근간 데이터» — 본문 «해당 없음 — 까닭 · 셈 명령 · 다시 볼 때» |
+| S15 | §1-3 근본 원인 · 문제를 보면 다섯(C297) 🆕 | MUST | 있다 — `docs/constitution/RULES.md:73` «고칠 때는 근본 원인» |
+| S16 | §2 G1 덧 C319 — 코드 변경은 BF 산출물도(레포 MUST 한 조문 + 집행 줄) 🆕 | MUST | 있다 — `docs/constitution/RULES.md:154` «R-BLOG-BF-SYNC» — 집행 리뷰 + 가드 집행 대기(§5) |
+| S17 | M4 덧 C272 — 게이트 돌봄 절 + rootflow 한 장 🆕 | MUST | 있다 — `docs/constitution/RULES.md:245` «게이트 돌봄» · `docs/constitution/workflow/rootflow/gate-care-flow.md` — 시간 기준 공란 + 까닭 · 주인 자리 미섬(간극) |
+| V1 | SUPERVISOR §1 정의 | MUST | 있다 — `docs/constitution/WORKFLOW.md:250` «§1 정의» |
+| V2 | SUPERVISOR §1-4 참조 그림 | SHOULD | 있다 — `docs/constitution/WORKFLOW.md:251` «§1-4 참조 그림» |
+| V3 | SUPERVISOR §2 구성요소 · 소유 | MUST | 있다 — `docs/constitution/WORKFLOW.md:252` «§2 구성요소 · 소유» |
+| V4 | SUPERVISOR §3 책임 · 범위 | MUST | 있다 — `docs/constitution/WORKFLOW.md:253` «§3 책임 · 범위» |
+| V5 | SUPERVISOR §4-1 BF 생애 | MUST | 있다 — `docs/constitution/WORKFLOW.md:254` «§4-1 BF 생애» |
+| V6 | SUPERVISOR §4-2 매일 일곱 | MUST | 있다 — `docs/constitution/WORKFLOW.md:255` «§4-2 매일 일곱» |
+| V7 | SUPERVISOR §4-3 병렬 · 직렬 마감 | MUST | 있다 — `docs/constitution/WORKFLOW.md:256` «§4-3 병렬 · 직렬 마감» |
+| V8 | SUPERVISOR §4-4 점호 보고 | MUST | 있다 — `docs/constitution/WORKFLOW.md:257` «§4-4 점호 보고» |
+| V9 | SUPERVISOR §5 활용 의무 | MUST | 있다 — `docs/constitution/WORKFLOW.md:258` «§5 활용 의무» |
+| V10 | SUPERVISOR §5-1 사람 청은 티켓 | MUST | 있다 — `docs/constitution/WORKFLOW.md:259` «§5-1 사람 청은 티켓» |
+| V11 | SUPERVISOR §5-2 줄의 상태 넷 | MUST | 있다 — `docs/constitution/WORKFLOW.md:260` «§5-2 줄의 상태 넷» |
+| V12 | SUPERVISOR §6 넘김 형식 | MUST | 있다 — `docs/constitution/WORKFLOW.md:261` «§6 넘김 형식» |
+| V13 | SUPERVISOR §7 반환 성능 칸 | MUST | 있다 — `docs/constitution/WORKFLOW.md:262` «§7 반환 성능 칸» |
+| V14 | SUPERVISOR §7-1 진단 지표 | MUST | 있다 — `docs/constitution/WORKFLOW.md:263` «§7-1 진단 지표» |
+| V15 | SUPERVISOR §8 개정 · 공포 경계 | MUST | 있다 — `docs/constitution/WORKFLOW.md:264` «§8 개정 · 공포 경계» |
+| V16 | SUPERVISOR §9 감독 없는 동안 | MUST | 있다 — `docs/constitution/WORKFLOW.md:265` «§9 감독 없는 동안» |
+| V17 | SUPERVISOR §10 레포가 정하는 것 | MUST | 있다 — `docs/constitution/WORKFLOW.md:266` «§10 레포가 정하는 것» |
+| C1 | SYSTEMS 공용 시스템 | MUST | 있다 — `docs/constitution/WORKFLOW.md:142` «칸 13 — 공용 시스템» |
+| C2 | TICKETS | MUST | 있다 — `docs/constitution/WORKFLOW.md:148` «티켓 시스템(지금 svts)» |
+| C3 | WORKTREE(분모 밖 · 한 줄) | MUST | 있다 — `docs/constitution/WORKFLOW.md:91` «칸 6 — 레인 선» |
+| C4 | canon AMENDMENT | MUST | 있다 — `docs/constitution/AMENDMENT.md:29` «제 · 개정 절차» |
+| K1 | web 규칙 1 — 첫 몸통 절 = «현재 1» | MUST | 있다 — `docs/constitution/RULES.md:11` «현재 1 — 어디에 두나» |
+| K2 | 규칙 2 현재 1 — 역할 처분 0 | MUST | 있다 — `docs/constitution/RULES.md:53` «층 · 역할 처분» |
+| K3 | 규칙 3 현재 2 어떻게 만드나 | MUST | 있다 — `docs/constitution/RULES.md:79` «현재 2» |
+| K4 | 규칙 4 현재 3 어떻게 확인하나 | MUST | 있다 — `docs/constitution/RULES.md:88` «현재 3» |
+| K5 | 규칙 5 현재 4 옆과 잇기 | MUST | 있다 — `docs/constitution/RULES.md:98` «현재 4» |
+| K6 | 규칙 6 지향 · 간극 | MUST | 있다 — `docs/constitution/RULES.md:104` «지향 · 간극» |
+| K7 | 규칙 7 gate 분모는 코드 | MUST | 있다 — `docs/constitution/RULES.md:236` «구조 칸의 분모» |
+| B1 | 등록부 행 | 바탕 | 있다 — harness `targets.yaml`@3d9a440a9:172 «name: blog» · kind web · layout unified |
+| B2 | 명부 자리 | 바탕 | 있다 — svts 자리 «blog code-main / constitution»(lane.standing · 이 레인 · 2026-12-18 SessionStart 실측) |
+| B3 | 통합선 가지 `main-cicd` | 바탕 | 있다 — `main-cicd`@a7d5fce(이 판 올림 첫 착지 · `git merge-base --is-ancestor 946733e main-cicd` rc 0) |
+| B4 | 원장 줄 | 바탕 | 있다 — 원장 `refs/heads/supervisor/code-main`(감독 섰음 · T-002847 · 설치 표 그대로) |
+| B5 | 러너 프로필 | 바탕 | 있다 — localci kind=web 회차가 돎(요청 20261218T062847Z-funny-ellis-a48e63-331201f62 · status=built · ci_rc 0) |
+| B6 | 레포 가드 선언 `localci_guards` | 바탕 | 있다 — `docs/constitution/RULES.md:218` «가드 진입점 (M4)» |
+| B7 | 기계 전제 | 바탕 | 있다 — `docs/constitution/SURVEY.md` §4 기계 전제 표(설치 판 · 이번 회차 재측정 안 잼) |
+| B8 | 전역 정지 · 문서 큐 | 바탕 | 있다 — 이 회차가 문서 큐로 돎(localci 출력 «문서 큐 … 가드만 돈다(C188)» · 요청 20261218T062847Z-…-331201f62) |
+| B9 | 지침 판 포인터 | 바탕 | 있다 — `AGENTS.md:20` «canon 판 0.45.0 · web-kind 0.1.0 의 인스턴스» |
+
+- 합계(⑵): 있다 73 · 해당 없음 + 까닭 3(S2 · S14 · W19) · **빈 칸 0 · 없다 0**. 공란(값 없는 레포 칸)은 행 안에 «공란 + 까닭 + 주인 · 확인 때» 로 있다 — W18 kind 잣대 행 · W19 레포 값 · W20 저장 길 · 대시보드 · W21 rootflow 장 · S17 시간 기준. 일부(⑴ 의 C231 · C266 · C300)는 RULES §5 간극 행이다.
 
 ## Consequences — 영향
 
