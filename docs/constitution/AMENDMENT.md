@@ -1,6 +1,6 @@
 # 헌법 개정 절차 — blog
 
-> 이 헌법은 canon 판 **0.44.0** 의 인스턴스다 · web-kind **0.1.0** · 틀: harness `canon/` · 개정 수신: 이 문서 §5.
+> 이 헌법은 canon 판 **0.45.0** 의 인스턴스다 · web-kind **0.1.0** · 틀: harness `canon/` · 개정 수신: 이 문서 §5.
 > 이 문서는 헌법을 **무엇으로 두고 어떻게 바꾸는지** 를 정한다. 절차는 여기에만 있다 — `RULES.md` · `WORKFLOW.md` 에 옮겨 적지 않는다.
 
 ## 1. 헌법의 구성
@@ -32,18 +32,18 @@
 0. **소유 확인** — 세우기 전에 그 축을 이미 다스리는 조문이 있는지 찾는다. 있으면 새로 세우지 않고 그 조문의 집행을 보강한다.
 1. **제안** — 무엇을 왜 바꾸나.
 2. **토론** — 사용자와 합의. 합의 없이 지우거나 다시 쓰지 않는다.
-3. **기록** — ADR 을 `docs/adr/TEMPLATE.md` 구조(Context · 논의된 대안 · 토론 히스토리 · Decision · Consequences)로 남긴다. 자리: RULES · AMENDMENT 변경 = `docs/adr/constitution/` · WORKFLOW 변경 = `docs/adr/workflow/`. 파일 이름 `ADR-NNNN-<슬러그>.md`, 번호는 `docs/adr/**` 를 한 공간으로 보는 레포 순번이다(폴더마다 따로 세지 않는다 — 같은 번호가 둘 생기면 가리킴이 흐려진다 · 법제처 T-002764). 만들기 직전에 `ls docs/adr/*/` 로 다시 세어 집고, harness 에는 착수 알림으로 등록하고, 본문 H1 에 자기 번호를 적는다. 빈 절 · 사후 창작 금지 — 채울 근거가 없으면 먼저 토론한다.
+3. **기록** — ADR 을 `docs/adr/TEMPLATE.md` 구조(Context · 논의된 대안 · 토론 히스토리 · Decision · Consequences)로 남긴다. 자리: RULES · AMENDMENT 변경 = `docs/adr/constitution/` · WORKFLOW 변경 = `docs/adr/workflow/`. 파일 이름 `ADR-NNNN-<슬러그>.md`, 번호는 `docs/adr/**` 를 한 공간으로 보는 레포 순번이다(폴더마다 따로 세지 않는다 — 같은 번호가 둘 생기면 가리킴이 흐려진다 · 법제처 T-002764). 만들기 직전에 `ls docs/adr/*/` 로 다시 세어 집고, harness 에는 착수 알림으로 등록하고, 본문 H1 에 자기 번호를 적는다. 빈 절 · 사후 창작 금지 — 채울 근거가 없으면 먼저 토론한다. ADR 상태 줄은 사실을 적는다 — 심사 적합 · 착지가 끝나면 «채택 — 법제처 <티켓> 적합(심사 <head sha>) · 착지 <통합선>@<sha>» 로 맞추고, 이 맞춤은 상태 줄만 바꾸는 기록 커밋이라 심사가 필요 없다(canon `AMENDMENT.md` · C73).
 4. **색인** — `CHANGELOG.md` 에 ADR 링크 한 줄.
 5. **반영** — RULES · WORKFLOW 를 고친다. 같은 변경에서 그 문서를 가리키는 안내 문서 · 스킬의 문장도 맞춘다.
 6. **지침 동기화** — 에이전트 동작이 바뀌면 `AGENTS.md` 를 고친다. **`CLAUDE.md` 는 `AGENTS.md` 의 심링크다(미러 규칙)** — 따로 고치지 않는다. 심링크가 깨지면 그것이 결함이다.
-7. **착지** — 레인 가지 → 로컬 CI 초록 → 통합선 `main-cicd`. `main` 머지 · push(= 공개 배포)는 사용자.
+7. **착지** — 레인 가지 → 로컬 CI 초록 → 통합선 `main-cicd`. `main` 머지 · push(= 공개 배포)는 사용자. 착지를 받은 턴에 감독이 열린 BF 마다 대상 · 범위 · 끝 술어를 새 조문과 대조한다(canon C321 · WORKFLOW §감독 §8).
 
 - **예외**: 정책이 아닌 순수 정정(깨진 링크 · 경로 · 오타)은 토론 없이 같은 변경에 반영할 수 있다. CHANGELOG 한 줄은 남긴다.
 - **심사**: 새 조문 · 칸 매핑이 바뀌는 개정은 harness 법제처 심사를 민원과 경유로 받는다(`Harness-Notify: review` 트레일러).
 
 ## 4. 판 표지
 
-- 이 문서 · `RULES.md` · `WORKFLOW.md` 머리에 «canon 0.44.0 · web-kind 0.1.0» 판 줄을 둔다. `AGENTS.md` 는 절 «블로그 운영 규칙» 머리(`AGENTS.md:20` — :1-19 는 Astro 스타터 안내)에서 그 줄을 가리킨다.
+- 이 문서 · `RULES.md` · `WORKFLOW.md` 머리에 «canon 0.45.0 · web-kind 0.1.0» 판 줄을 둔다. `AGENTS.md` 는 절 «블로그 운영 규칙» 머리(`AGENTS.md:20` — :1-19 는 Astro 스타터 안내)에서 그 줄을 가리킨다.
 - 판 줄은 «기준선» 이 harness 장부에 있을 때만 판 올림 분모를 줄일 수 있다 — 표지만으로 면제받지 않는다(canon C246).
 
 ## 5. 개정 수신 — 공통 규칙의 새 판을 받을 때 (canon 칸 14 · 칸 18)
