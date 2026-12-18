@@ -1686,39 +1686,65 @@ const W = 600;
 		out(dir + 'scattered.svg', svg(W, H, '구조 없이 쌓인 코드와 데이터', '설명을 위한 예시. 처음에는 화면 · 기능 · 데이터가 한 줄로 이어져 잘 돌아간다. 시간이 지나면 코드와 데이터가 여기저기 흩어지고, 할인 계산처럼 같은 일을 하는 코드와 회원 등급처럼 같은 뜻의 데이터가 여러 벌 생긴다. 그중 하나만 새 규칙으로 고치면 나머지는 옛 규칙으로 남아 값이 맞지 않는다.', b));
 	}
 
-	// 38. 문구 하나를 넣을 수 있는 자리
+	// 38. 문구 하나를 넣을 수 있는 자리 — 장면 · 끊는 자리 · 갈림
 	{
-		const H = 330;
+		const H = 560;
+		const RED = C.critical;
 		let b = `<defs>${marker('w-x', GRAY)}</defs>`;
-		b += text(16, 30, '문구 하나를 넣을 수 있는 자리는 여럿입니다', { size: 17, fill: C.text, weight: 700 });
-		b += text(16, 50, '설명을 위한 예시 · 점선은 후보, 초록은 끊는 자리의 한 예', { size: 12, fill: C.subtle });
+		b += text(16, 30, '«생각하는 중» 문구 하나, 어디에 둘까', { size: 17, fill: C.text, weight: 700 });
+		b += text(16, 50, '설명을 위한 예시 · 사용자가 말을 걸면 서버가 모델을 불러 답을 만들고, 그동안 앱 화면에 문구가 보입니다', { size: 12, fill: C.subtle });
+		// 말풍선 — 앱 화면에 보이는 문구
+		b += `<rect x="22" y="66" width="120" height="28" rx="14" fill="#ffffff" stroke="${C.text}" stroke-width="1.2"/>`;
+		b += `<path d="M58,94 L66,104 L72,94" fill="#ffffff" stroke="${C.text}" stroke-width="1.2"/>`;
+		b += `<line x1="59" y1="94" x2="71" y2="94" stroke="#ffffff" stroke-width="2"/>`;
+		b += text(82, 85, '생각하는 중…', { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
 		// 앱 · 서버 묶음
-		b += `<rect x="12" y="66" width="330" height="128" rx="10" fill="none" stroke="${BLUE}" stroke-width="1"/>`;
-		b += text(24, 86, '앱', { size: 13, fill: BLUE, weight: 700 });
-		b += `<rect x="358" y="66" width="230" height="128" rx="10" fill="none" stroke="${ORANGE}" stroke-width="1"/>`;
-		b += text(370, 86, '서버', { size: 13, fill: ORANGE, weight: 700 });
-		const boxes = [
-			[22, '화면', '문구를 바로 적기'],
-			[128, '화면 상태', '상태 보고 정하기', 'state'],
-			[234, '서버 통신', '받은 값 그대로'],
-			[368, '대화 흐름', '단계마다 보내기', 'text'],
-			[478, '모델 호출', '응답에 끼우기'],
-		];
-		boxes.forEach(([x, name, sub, pick]) => {
-			const w = x >= 368 ? 100 : 100;
-			b += pick
-				? node(x, 100, w, 58, '#e8f5ef', GREEN, name, sub)
-				: node(x, 100, w, 58, '#ffffff', GRAY, name, sub, '5 4');
-		});
-		b += arrow(122, 129, 126, 129, GRAY, 'w-x') + arrow(228, 129, 232, 129, GRAY, 'w-x');
-		b += arrow(334, 129, 366, 129, GRAY, 'w-x') + arrow(468, 129, 476, 129, GRAY, 'w-x');
-		// 끊는 자리 설명
-		b += `<rect x="12" y="214" width="576" height="70" rx="8" fill="#e8f5ef" stroke="${GREEN}" stroke-width="1.5"/>`;
-		b += text(28, 240, '끊는 자리의 예', { size: 13, fill: GREEN, weight: 700 });
-		b += text(28, 262, '«답을 기다리는 중» 이라는 상태는 앱의 화면 상태가 알고,', { size: 13, fill: C.text });
-		b += text(28, 280, '그때 보여 줄 문구는 서버의 대화 흐름이 정한다', { size: 13, fill: C.text });
-		b += text(16, H - 16, '어디에 넣어도 지금은 동작합니다 — 맞는 자리는 다음에 올 변경이 정합니다', { size: 12 });
-		out(dir + 'cut-point.svg', svg(W, H, '문구 하나를 넣을 수 있는 자리', '설명을 위한 예시. 앱의 화면 · 화면 상태 · 서버 통신, 서버의 대화 흐름 · 모델 호출 다섯 곳 모두 문구를 넣을 후보가 될 수 있다. 끊는 자리의 한 예로, 답을 기다리는 중이라는 상태는 앱의 화면 상태가 알고, 그때 보여 줄 문구는 서버의 대화 흐름이 정한다. 어디에 넣어도 지금은 동작하고, 맞는 자리는 다음에 올 변경이 정한다.', b));
+		b += `<rect x="12" y="112" width="330" height="104" rx="10" fill="none" stroke="${BLUE}" stroke-width="1"/>`;
+		b += text(24, 130, '앱', { size: 13, fill: BLUE, weight: 700 });
+		b += `<rect x="358" y="112" width="230" height="104" rx="10" fill="none" stroke="${ORANGE}" stroke-width="1"/>`;
+		b += text(370, 130, '서버', { size: 13, fill: ORANGE, weight: 700 });
+		const box = (x, name, l1, l2, pick) => {
+			const y = 140, w = 100, h = 66;
+			b += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${pick ? '#e8f5ef' : '#ffffff'}" stroke="${pick ? GREEN : GRAY}" stroke-width="1.5"${pick ? '' : ' stroke-dasharray="5 4"'}/>`;
+			b += text(x + w / 2, y + 22, name, { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
+			b += text(x + w / 2, y + 41, l1, { size: 12, anchor: 'middle', fill: C.muted });
+			b += text(x + w / 2, y + 57, l2, { size: 12, anchor: 'middle', fill: C.muted });
+		};
+		box(22, '화면', '코드에', '문구를 적는다');
+		box(128, '화면 상태', '«기다리는 중»', '상태를 본다', true);
+		box(234, '서버 통신', '받은 문구를', '그대로 쓴다');
+		box(368, '대화 흐름', '단계마다', '문구를 보낸다', true);
+		box(478, '모델 호출', '응답에', '문구를 끼운다');
+		b += arrow(122, 173, 126, 173, GRAY, 'w-x') + arrow(228, 173, 232, 173, GRAY, 'w-x');
+		b += arrow(334, 173, 366, 173, GRAY, 'w-x') + arrow(468, 173, 476, 173, GRAY, 'w-x');
+		// 끊는 자리 — 앱과 서버 사이 굵은 선
+		b += `<line x1="350" y1="100" x2="350" y2="228" stroke="${GREEN}" stroke-width="4"/>`;
+		b += text(350, 92, '끊는 자리의 예', { size: 12, anchor: 'middle', fill: GREEN, weight: 700 });
+		b += text(16, 244, '앱은 «기다리는 중» 이라는 상태를 알고,', { size: 13, fill: GREEN, weight: 700 });
+		b += text(358, 244, '서버는 그때 보여 줄 문구를 정한다', { size: 13, fill: GREEN, weight: 700 });
+		b += text(16, 262, '점선은 문구를 넣을 수 있는 다른 후보입니다. 어디에 넣어도 지금은 동작합니다.', { size: 12, fill: C.subtle });
+		// 갈림 — 다음에 바꿀 때 드러나는 차이
+		b += text(16, 298, '차이는 다음에 바꿀 때 드러납니다', { size: 14, fill: C.text, weight: 700 });
+		const cx = [16, 170, 370];
+		b += `<rect x="12" y="308" width="576" height="26" rx="4" fill="#f3f4f6"/>`;
+		b += text(cx[0] + 4, 326, '문구를 넣은 자리', { size: 12, fill: C.muted, weight: 700 });
+		b += text(cx[1], 326, '좋은 것', { size: 12, fill: GREEN, weight: 700 });
+		b += text(cx[2], 326, '힘든 것', { size: 12, fill: RED, weight: 700 });
+		const row = (y, place, good, bad) => {
+			b += text(cx[0] + 4, y, place[0], { size: 13, fill: C.text, weight: 700 });
+			if (place[1]) b += text(cx[0] + 4, y + 18, place[1], { size: 12, fill: C.muted });
+			good.forEach((t, i) => { b += text(cx[1], y + i * 18, t, { size: 12, fill: C.text }); });
+			bad.forEach((t, i) => { b += text(cx[2], y + i * 18, t, { size: 12, fill: C.text }); });
+			b += `<line x1="12" y1="${y + 32}" x2="588" y2="${y + 32}" stroke="#e5e7eb" stroke-width="1"/>`;
+		};
+		row(356, ['화면 코드에 바로', '(앱 · 화면)'], ['지금은 가장 빠르다'], ['다른 화면에서 쓰려면', '복사해야 한다']);
+		row(408, ['서버가 문구를 보냄', '(서버 쪽)'], ['앱 업데이트 없이', '문구를 바꿀 수 있다'], ['앱이 «기다리는 중» 상태까지', '서버 응답에 의존한다']);
+		// 다음에 올 수 있는 변경
+		b += `<rect x="12" y="462" width="576" height="74" rx="8" fill="#eaf2fc" stroke="${BLUE}" stroke-width="1"/>`;
+		b += text(28, 484, '다음에 올 수 있는 변경', { size: 13, fill: BLUE, weight: 700 });
+		b += text(28, 504, '답의 단계마다 다른 문구 · 같은 문구를 다른 화면에서도 · 앱 업데이트 없이 문구만 바꾸기', { size: 12, fill: C.text });
+		b += text(28, 524, '어떤 변경이 올지에 따라 맞는 자리가 다릅니다', { size: 12, fill: C.text, weight: 700 });
+		out(dir + 'cut-point.svg', svg(W, H, '«생각하는 중» 문구 하나를 넣을 수 있는 자리', '설명을 위한 예시. 사용자가 말을 걸면 서버가 AI 모델을 불러 답을 만들고, 그동안 앱 화면에 «생각하는 중» 문구가 보인다. 문구를 넣을 수 있는 후보는 앱의 화면 · 화면 상태 · 서버 통신, 서버의 대화 흐름 · 모델 호출 다섯 곳이다. 끊는 자리의 예로, 앱과 서버 사이에서 끊어 «기다리는 중» 이라는 상태는 앱이 알고 그때 보여 줄 문구는 서버가 정한다. 화면 코드에 바로 적으면 지금은 가장 빠르지만 다른 화면에서 쓰려면 복사해야 한다. 서버가 문구를 보내면 앱 업데이트 없이 바꿀 수 있지만 앱이 «기다리는 중» 상태까지 서버 응답에 의존한다. 답의 단계마다 다른 문구, 다른 화면에서도 같은 문구, 앱 업데이트 없이 문구만 바꾸기처럼 어떤 변경이 올지에 따라 맞는 자리가 다르다.', b));
 	}
 
 	// 39. 세 가지가 맡는 일
