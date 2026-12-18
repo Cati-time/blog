@@ -117,6 +117,9 @@ flowchart TB
 | 집행 대기 — Subflow 선언 수 = WORKFLOW 칸 16 행 수 가드(지금은 리뷰) | 상설 도구 레인 | 가드가 `localci_guards` 에 듦 · 확인 때: 감독이 선 뒤 첫 점호 |
 | 집행 대기 — R-BLOG-BF-SYNC 기계 검사(바뀐 코드 → 그 기능 산출물 확인 흔적 · 지금은 리뷰) | 상설 도구 레인 | 코드 ↔ 기능 산출물 자리 표가 서고 가드가 `localci_guards` 에 듦 · 확인 때: 첫 코드 BF |
 | 집행 대기 — 게이트 대장 행 = 선언 게이트 집합 대조(§9-6 · 지금은 리뷰) | 상설 도구 레인 | 대장 첫 행이 선 뒤 가드가 `localci_guards` 에 듦 · 확인 때: 첫 gate-care 회차 |
+| 일부 — 레포 선언이 회차 종류를 `HEAD^1..HEAD` 로 짐작한다(`scripts/localci.sh` `localci_ci` · `localci_guards` 의 `HEAD^1` · canon C231 «짐작하지 않는다») | 상설 도구 레인 | 러너가 회차 표지(`SYSTEMS.md` §2)를 건넨 뒤 짐작 꼴을 걷고 표지로 가름 · 확인 때: 표지가 서는 localci 판 |
+| 일부 — 새 의존을 들일 때 정확한 판을 레포 설정으로 강제하지 않는다(`.npmrc` 없음 · `package.json` 의존이 `^` · canon C266 ⑵ N2 — 새로 들이는 이름만 · 소급 없음) | 상설 도구 레인 | `.npmrc` `save-exact=true` · 그 전엔 새 의존을 들이는 레인이 정확한 판 · lock 같은 커밋을 리뷰로 · 확인 때: 다음 새 의존 |
+| 일부 — 가드 통과 증거를 추적본으로만 세는지 문면 · 양성 표본이 없다(canon C300 · `docs-glob.sh` · `layer.sh` · `base-url.sh` 는 `git ls-files` 를 씀) | 상설 도구 레인 | `test-guards.sh` 에 «추적 안 된 증거 파일로는 초록이 안 남» 짝 한 줄 · 확인 때: 첫 gate-care 회차 |
 | 상설 도구 레인 자리가 서지 않았다(§9-6 주인 · 위 간극 행들의 주인 · 2026-12-18 감독 간선 실측) | 감독 | 자리가 서거나 주인을 바꾸는 개정 |
 
 ## 6. 글 규칙 — `R-BLOG-*`
