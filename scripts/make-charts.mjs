@@ -477,21 +477,22 @@ const W = 600;
 
 	// core (가로지른다)
 	b += box(464, 136, 120, 456, tint.core, GRAY, { dash: '6 4' });
-	b += text(478, 160, 'core', { size: 14, fill: C.text, weight: 700 });
-	b += text(478, 178, '층 순서 밖에서', { size: 11, fill: C.muted });
-	b += text(478, 193, '가로지른다', { size: 11, fill: C.muted });
-	b += chip(474, 210, 100, '디자인 시스템', GRAY);
-	b += text(478, 258, '화면이 바로 쓴다', { size: 11, fill: C.muted });
-	b += chip(474, 272, 100, '로거', GRAY);
-	b += chip(474, 314, 100, '유틸', GRAY);
-	b += text(478, 372, '도메인 상태가', { size: 11, fill: C.muted });
-	b += text(478, 387, '없는 것만 둔다', { size: 11, fill: C.muted });
-	b += `<line x1="474" x2="574" y1="508" y2="508" stroke="${GRAY}" stroke-dasharray="3 3"/>`;
-	b += text(478, 531, '데이터를 다루면', { size: 11, fill: C.muted });
-	b += text(478, 546, 'core 여도 data 와', { size: 11, fill: C.muted });
-	b += text(478, 561, '같다 — 화면은', { size: 11, fill: C.muted });
-	b += text(478, 576, 'module 을 거친다', { size: 11, fill: C.muted });
-	b += `<path d="M448,206 H458 V226 H470" fill="none" stroke="${GRAY}" stroke-width="1.6" marker-end="url(#a-gray)"/>`;
+	b += text(482, 160, 'core', { size: 14, fill: C.text, weight: 700 });
+	b += text(482, 178, '층 순서 밖에서', { size: 11, fill: C.muted });
+	b += text(482, 193, '가로지른다', { size: 11, fill: C.muted });
+	b += chip(482, 210, 92, '디자인 시스템', GRAY);
+	b += text(482, 258, '화면이 바로 쓴다', { size: 11, fill: C.muted });
+	b += chip(482, 272, 92, '로거', GRAY);
+	b += chip(482, 314, 92, '유틸', GRAY);
+	b += text(482, 372, '도메인 상태가', { size: 11, fill: C.muted });
+	b += text(482, 387, '없는 것만 둔다', { size: 11, fill: C.muted });
+	b += `<line x1="482" x2="574" y1="508" y2="508" stroke="${GRAY}" stroke-dasharray="3 3"/>`;
+	b += text(482, 531, '데이터를 다루면', { size: 11, fill: C.muted });
+	b += text(482, 546, 'core 여도 data 와', { size: 11, fill: C.muted });
+	b += text(482, 561, '같다 — 화면은', { size: 11, fill: C.muted });
+	b += text(482, 576, 'module 을 거친다', { size: 11, fill: C.muted });
+	// 머리가 띠 테두리(464)와 칸(482) 사이에 통째로 들어간다
+	b += `<path d="M448,206 H456 V226 H479" fill="none" stroke="${GRAY}" stroke-width="1.6" marker-end="url(#a-gray)"/>`;
 
 	// 금지: 건너뛰기
 	b += `<circle cx="25" cy="617" r="8" fill="#fbeaea" stroke="${C.critical}" stroke-width="1.5"/>`;
@@ -675,40 +676,41 @@ const W = 600;
 	b += text(256, 575, '오디오 · BT · 생명주기 신호', { size: 11, fill: C.muted });
 
 	// 관찰 · 기록 띠 (core 띠 자리)
-	b += box(464, 136, 120, 456, '#f5f3ff', VIOLET, { dash: '6 4' });
-	b += text(478, 160, '관찰 · 기록', { size: 14, fill: C.text, weight: 700 });
-	b += text(478, 178, '흐름을 바꾸지', { size: 11, fill: C.muted });
-	b += text(478, 193, '않는다', { size: 11, fill: C.muted });
+	// 본문 상자(448) · 회색 줄기(455) · 보라 줄기(461) · 띠 테두리(468)를 6 ~ 7px 씩 띄우고, 머리는 띠 테두리와 칸(486) 사이에 둔다
+	b += box(468, 136, 118, 456, '#f5f3ff', VIOLET, { dash: '6 4' });
+	b += text(486, 160, '관찰 · 기록', { size: 14, fill: C.text, weight: 700 });
+	b += text(486, 178, '흐름을 바꾸지', { size: 11, fill: C.muted });
+	b += text(486, 193, '않는다', { size: 11, fill: C.muted });
 	// 분석 이벤트 (GA) — 화면은 ViewModel 의 onEvent, module 은 StoreLogger 옆 옵저버
-	b += box(474, 212, 100, 140, C.surface, VIOLET, { rx: 7, sw: 1.4 });
-	b += text(482, 231, '분석 이벤트', { size: 12, fill: C.text, weight: 700 });
-	b += text(482, 249, '← 탭 (화면)', { size: 11, fill: C.text });
-	b += text(490, 264, 'onEvent 에서', { size: 10.5, fill: C.muted });
-	b += text(482, 284, '← 전이 (module)', { size: 11, fill: C.text });
-	b += text(490, 299, 'StoreLogger 옆', { size: 10.5, fill: C.muted });
-	b += text(490, 313, '옵저버', { size: 10.5, fill: C.muted });
-	b += text(482, 341, '→ GA (firebase)', { size: 10.5, fill: C.subtle });
+	b += box(486, 212, 94, 140, C.surface, VIOLET, { rx: 7, sw: 1.4 });
+	b += text(491, 231, '분석 이벤트', { size: 12, fill: C.text, weight: 700 });
+	b += text(491, 249, '← 탭 (화면)', { size: 11, fill: C.text });
+	b += text(498, 264, 'onEvent 에서', { size: 10.5, fill: C.muted });
+	b += text(491, 284, '← 전이 (module)', { size: 11, fill: C.text });
+	b += text(498, 299, 'StoreLogger 옆', { size: 10.5, fill: C.muted });
+	b += text(498, 313, '옵저버', { size: 10.5, fill: C.muted });
+	b += text(491, 341, '→ GA (firebase)', { size: 10.5, fill: C.subtle });
 	// 화면의 입력(탭) → GA
-	b += path('M432,196 H466 V245 H472', VIOLET, 'a-violet', '5 4');
+	b += path('M432,196 H461 V245 H482', VIOLET, 'a-violet', '5 4');
 	// module 의 전이(State) → GA
-	b += path('M432,370 H466 V280 H472', VIOLET, 'a-violet', '5 4');
+	b += path('M432,370 H461 V280 H482', VIOLET, 'a-violet', '5 4');
 	// 디버그 로그 — 모든 층에서 로거의 진입점 하나로 (module 은 StoreLogger 자리 옆에서 잇는다)
-	b += `<line x1="456" x2="456" y1="160" y2="578" stroke="${GRAY}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
-	for (const yy of [168, 401, 578]) b += `<line x1="448" x2="456" y1="${yy}" y2="${yy}" stroke="${GRAY}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
-	b += arrow(456, 452, 472, 452, GRAY, 'a-gray', '3 3');
-	b += box(474, 402, 100, 124, C.surface, GRAY, { rx: 7, sw: 1.4 });
-	b += text(482, 421, '디버그 로그', { size: 12, fill: C.text, weight: 700 });
-	b += text(482, 438, '로거의 진입점 하나', { size: 11, fill: C.muted });
-	b += text(482, 454, '로그 레벨 필터링', { size: 11, fill: C.muted });
-	b += text(482, 469, '+ 개인정보', { size: 11, fill: C.muted });
-	b += text(482, 484, '마스킹 (core)', { size: 11, fill: C.muted });
-	b += text(482, 503, 'Store 전이는', { size: 10.5, fill: C.text });
-	b += text(482, 517, 'StoreLogger 에서', { size: 10.5, fill: C.text });
+	b += `<line x1="455" x2="455" y1="160" y2="578" stroke="${GRAY}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+	for (const yy of [168, 401, 578]) b += `<line x1="448" x2="455" y1="${yy}" y2="${yy}" stroke="${GRAY}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+	b += arrow(455, 452, 482, 452, GRAY, 'a-gray', '3 3');
+	b += box(486, 402, 94, 124, C.surface, GRAY, { rx: 7, sw: 1.4 });
+	b += text(491, 421, '디버그 로그', { size: 12, fill: C.text, weight: 700 });
+	b += text(491, 438, '로거의 진입점 하나', { size: 11, fill: C.muted });
+	b += text(491, 454, '로그 레벨 필터링', { size: 11, fill: C.muted });
+	b += text(491, 469, '+ 개인정보', { size: 11, fill: C.muted });
+	b += text(491, 484, '마스킹 (core)', { size: 11, fill: C.muted });
+	b += text(491, 503, 'Store 전이는', { size: 10.5, fill: C.text });
+	b += text(491, 517, 'StoreLogger 에서', { size: 10.5, fill: C.text });
 	// 가르는 질문
-	b += `<line x1="474" x2="574" y1="538" y2="538" stroke="${VIOLET}" stroke-dasharray="3 3"/>`;
-	b += text(478, 556, '의도와 전후가', { size: 11, fill: C.text });
-	b += text(478, 571, '있으면 이벤트,', { size: 11, fill: C.text });
-	b += text(478, 586, '없으면 로그', { size: 11, fill: C.text });
+	b += `<line x1="486" x2="580" y1="538" y2="538" stroke="${VIOLET}" stroke-dasharray="3 3"/>`;
+	b += text(486, 556, '의도와 전후가', { size: 11, fill: C.text });
+	b += text(486, 571, '있으면 이벤트,', { size: 11, fill: C.text });
+	b += text(486, 586, '없으면 로그', { size: 11, fill: C.text });
 
 	// 금지: 건너뛰기
 	b += `<circle cx="25" cy="617" r="8" fill="#fbeaea" stroke="${C.critical}" stroke-width="1.5"/>`;
@@ -883,7 +885,8 @@ const W = 600;
 		let b = defs('d');
 		b += text(16, 30, '의존은 한 방향으로만', { size: 18, fill: C.text, weight: 700 });
 		b += text(16, 50, '허용되는 화살표는 하나 · 건너뛰기와 거꾸로는 기계가 막는다', { size: 12, fill: C.subtle });
-		const X = 40, Wd = 200;
+		// 왼쪽 여백 66 — 바깥으로 휜 점선과 상자 사이에 «거꾸로» 글자가 통째로 들어간다
+		const X = 66, Wd = 174;
 		b += layer(X, 78, Wd, 54, tint.feature, BLUE, '화면 계층', 'feature · controller');
 		b += layer(X, 192, Wd, 54, tint.module, GREEN, '상태 · 업무 계층', 'module · service');
 		b += layer(X, 306, Wd, 54, tint.io, ORANGE, '데이터 계층', 'data · repository');
@@ -891,16 +894,16 @@ const W = 600;
 		b += arrow(X + 70, 248, X + 70, 302, GREEN, 'd-g');
 		b += text(X + 78, 166, '허용', { size: 11, fill: GREEN, weight: 700 });
 		b += text(X + 78, 280, '허용', { size: 11, fill: GREEN, weight: 700 });
-		// 건너뛰기
-		b += curve(`M${X + Wd},105 C${X + Wd + 60},150 ${X + Wd + 60},290 ${X + Wd},333`, RED, 'd-r', '5 4');
+		// 건너뛰기 · 거꾸로 — 머리 끝이 상자 테두리 바깥 약 3px 앞에서 멈춘다
+		b += curve(`M${X + Wd},105 C${X + Wd + 60},150 ${X + Wd + 60},290 ${X + Wd + 5},330`, RED, 'd-r', '5 4');
 		b += xmark(X + Wd + 45, 219);
 		b += text(X + Wd + 58, 214, '건너뛰기', { size: 11.5, fill: RED, weight: 700 });
 		b += text(X + Wd + 58, 230, '화면 → 데이터', { size: 11, fill: C.muted });
 		// 거꾸로
-		b += curve(`M${X},333 C${X - 34},290 ${X - 34},150 ${X},105`, RED, 'd-r', '5 4');
-		b += xmark(X - 26, 219);
-		b += text(X - 34, 246, '거꾸로', { size: 11.5, fill: RED, weight: 700 });
-		b += text(X + 8, 392, '거꾸로: 아래 계층이 위 계층을 import (예: 도메인이 서비스를, 서비스가 컨트롤러의 요청 클래스를)', { size: 11, fill: C.muted });
+		b += curve(`M${X},333 C${X - 58},290 ${X - 58},150 ${X - 5},110`, RED, 'd-r', '5 4');
+		b += xmark(X - 44, 219);
+		b += text(X - 21, 246, '거꾸로', { size: 11.5, anchor: 'middle', fill: RED, weight: 700 });
+		b += text(48, 392, '거꾸로: 아래 계층이 위 계층을 import (예: 도메인이 서비스를, 서비스가 컨트롤러의 요청 클래스를)', { size: 11, fill: C.muted });
 		// 누가 막나
 		const TX = 384;
 		b += text(TX, 92, '누가 막나', { size: 13, fill: C.text, weight: 700 });
@@ -1723,20 +1726,21 @@ const W = 600;
 		b += text(24, 130, '앱', { size: 13, fill: BLUE, weight: 700 });
 		b += `<rect x="358" y="112" width="230" height="104" rx="10" fill="none" stroke="${ORANGE}" stroke-width="1"/>`;
 		b += text(370, 130, '서버', { size: 13, fill: ORANGE, weight: 700 });
+		// 칸 폭 86 · 칸 사이 28 — 화살표(머리 10.5px)가 칸 사이에 통째로 들어간다. 서버 첫 칸은 묶음 테두리(358)와 사이에도 머리 자리를 둔다
+		const BW = 86, BX = [20, 134, 248, 376, 490];
 		const box = (x, name, l1, l2, pick) => {
-			const y = 140, w = 100, h = 66;
+			const y = 140, w = BW, h = 66;
 			b += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${pick ? '#e8f5ef' : '#ffffff'}" stroke="${pick ? GREEN : GRAY}" stroke-width="1.5"${pick ? '' : ' stroke-dasharray="5 4"'}/>`;
 			b += text(x + w / 2, y + 22, name, { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
 			b += text(x + w / 2, y + 41, l1, { size: 12, anchor: 'middle', fill: C.muted });
 			b += text(x + w / 2, y + 57, l2, { size: 12, anchor: 'middle', fill: C.muted });
 		};
-		box(22, '화면', '코드에', '문구를 적는다');
-		box(128, '화면 상태', '«기다리는 중»', '상태를 본다', true);
-		box(234, '서버 통신', '받은 문구를', '그대로 쓴다');
-		box(368, '대화 흐름', '단계마다', '문구를 보낸다', true);
-		box(478, '모델 호출', '응답에', '문구를 끼운다');
-		b += arrow(122, 173, 126, 173, GRAY, 'w-x') + arrow(228, 173, 232, 173, GRAY, 'w-x');
-		b += arrow(334, 173, 366, 173, GRAY, 'w-x') + arrow(468, 173, 476, 173, GRAY, 'w-x');
+		box(BX[0], '화면', '코드에', '문구를 적는다');
+		box(BX[1], '화면 상태', '«기다리는 중»', '상태를 본다', true);
+		box(BX[2], '서버 통신', '받은 문구를', '그대로 쓴다');
+		box(BX[3], '대화 흐름', '단계마다', '문구를 보낸다', true);
+		box(BX[4], '모델 호출', '응답에', '문구를 끼운다');
+		for (let i = 1; i < BX.length; i++) b += arrow(BX[i - 1] + BW + 3, 173, BX[i] - 4, 173, GRAY, 'w-x');
 		// 끊는 자리 — 앱과 서버 사이 굵은 선
 		b += `<line x1="350" y1="100" x2="350" y2="228" stroke="${GREEN}" stroke-width="4"/>`;
 		b += text(350, 92, '끊는 자리의 예', { size: 12, anchor: 'middle', fill: GREEN, weight: 700 });
