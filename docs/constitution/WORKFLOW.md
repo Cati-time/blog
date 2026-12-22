@@ -166,12 +166,12 @@
 
 | 들인 변경 | 도는 단계 |
 | --- | --- |
-| 문서만 — `LOCALCI_DOCS_GLOB`(`scripts/localci.sh`)에 드는 경로만: `docs/**/*.md` · 뿌리 `README.md` · `WRITING_GUIDE.md` · `AGENTS.md` · `CLAUDE.md` · `.claude/**/*.md` | 가드만(빌드 · 시험 · 배포 · 검증 · dev 서버 재기동 없음) |
-| 그 밖 전부 — **글(`src/content/**/*.md`)은 빌드 입력이라 문서가 아니다** | 전수(`localci_ci` 빌드 + 글 레인 덧 · `localci_guards`) |
+| 문서만 — 바뀐 파일이 모두 `*.md`(러너 기본값)이고 예외 목록 `LOCALCI_DOCS_EXCLUDE`(`scripts/localci.sh` · 한 줄에 하나: `src/*` · `public/*`)에 들지 않을 때: `docs/**/*.md` · 뿌리 `README.md` · `WRITING_GUIDE.md` · `AGENTS.md` · `CLAUDE.md` · `.claude/**/*.md` 등 | 가드만(빌드 · 시험 · 배포 · 검증 · dev 서버 재기동 없음) |
+| 그 밖 전부 — **글(`src/content/**/*.md`) · `public/` 의 `.md` 는 빌드 입력이라 문서가 아니다**(예외 목록) | 전수(`localci_ci` 빌드 + 글 레인 덧 · `localci_guards`) |
 | 판별 실패 · 빈 목록 | 전수 |
 
-- 이 저장소의 `.md` 는 글이 빌드 입력이라 «`*.md` = 문서» 를 쓰지 않고, 문서 쪽을 좁게 적는다(판별 자리 = `LOCALCI_DOCS_GLOB`). 판별 다섯 축은 전역 러너가 잰다.
-- 짝 가드: `scripts/guards/docs-glob.sh` — 문서로 판별되는 추적 파일 중 빌드 입력 자리(`src/` · `public/` · 뿌리 설정)에 든 것이 0 인지 잰다. 목록 밖 `.md` 가 빌드 입력이 되는 날을 알아채는 장치다.
+- 판별은 canon 기본 꼴 그대로다 — «`*.md` = 문서» 에서 빌드 입력 자리를 예외 목록(`LOCALCI_DOCS_EXCLUDE`)으로 뺀다. 러너가 예외를 패턴으로 받게 되어(localci `2a08fba` · T-002765 · 법제처 T-003813) 글을 하나씩 적을 일이 없어졌기 때문이다(ADR-0011 — ADR-0002 의 좁힌 판별을 갈음). 판별 다섯 축은 전역 러너가 잰다.
+- 짝 가드: `scripts/guards/docs-glob.sh` — 러너와 같은 판별(기본 `*.md` · 예외 목록)로 문서로 판별되는 추적 파일 중 빌드 입력 자리(`src/` · `public/` · 뿌리 설정)에 든 것이 0 인지 잰다. 예외 목록에서 줄이 빠지거나 대소문자가 어긋나는 날을 알아채는 장치다(짝 시험 `test-guards.sh` 넷).
 - 실측(2026-11-23): 이 표 전에는 글 14 편 수정 회차가 «문서만» 으로 판별돼 빌드 없이 착지했다(요청 `20261123T103939Z-ai-tell-posts-675057732`). 같은 내용은 그 뒤 헌법 착지 회차(`4c6b71f`)에서 전수 빌드 · strict 검사를 지났다.
 
 ## 칸 14 — 개정 수신 (`wf.receive`)
