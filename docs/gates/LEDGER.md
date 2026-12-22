@@ -1,15 +1,40 @@
 # 게이트 대장 (blog)
 
 > 정본 절차: `docs/constitution/workflow/rootflow/gate-care-flow.md` · 부르는 때 · 주인: `docs/constitution/RULES.md` §9-6.
-> **선언 14 중 1 행 · 전수 회차 안 함** — 선언 = `scripts/localci.sh` 의 게이트 줄(빌드 길 exit 10 · 11 · 12 · 13 · 14 · 15 · 16 · 가드 길 exit 20 ~ 26). 셈: `grep -cE '\|\| exit (1[0-6]|2[0-6])' scripts/localci.sh` → 14.
+> **선언 14 중 2 행 · 전수 회차 안 함** — 선언 = `scripts/localci.sh` 의 게이트 줄(빌드 길 exit 10 · 11 · 12 · 13 · 14 · 15 · 16 · 가드 길 exit 20 ~ 26). 셈: `grep -cE '\|\| exit (1[0-6]|2[0-6])' scripts/localci.sh` → 14.
 
 ## 회차
 
 | 회차 | 종류 | 부르는 때 | 행 | 레드팀 | 결과 |
 |---|---|---|---|---|---|
+| 2026-12-22-2 | 부분 | ① 게이트를 고친 레인이 닫힐 때(문서 판별 선언을 기본 꼴로 · 짝 가드를 러너와 같은 판별로 — T-009862 · ADR-0011) | G-DOCS-GLOB | 서브에이전트 1 회(작성자 아님 · 얼린 사본) | 바꾸기 — 막는 지적 셋을 고침(아래 처분) |
 | 2026-12-22-1 | 부분 | ① 게이트를 고친 레인이 닫힐 때(`check:wording --strict` 의 `[measure]` 를 좁힘) | G-WORDING | 서브에이전트 4 회 (작성자 아님 · 회마다 새 눈 · 얼린 클론 + 같은 폴더 꼴) | 바꾸기 — 명사 오탐 0 꼴로 확정(감독 2026-12-22 · 레드팀은 넷째로 닫음) |
 
 ## 행
+
+### G-DOCS-GLOB — 문서만 회차 짝 가드 `scripts/guards/docs-glob.sh`
+
+| 칸 | 값 |
+|---|---|
+| 막는 것 | 로컬 CI 가 «문서만 바뀐 회차»(빌드 없이 가드만)로 판별하는 파일 가운데 빌드 입력(`src/` · `public/` · 뿌리 설정 · 잠금 · 노드 판)이 0 이 아닌 것 — 글이 문서로 새어 빌드 없이 착지하는 일 |
+| 조문 | WORKFLOW 칸 13-1 «짝 가드» · canon C170 · ADR-0011(ADR-0002 의 좁힌 판별을 갈음) |
+| 부르는 자리 | `scripts/localci.sh` `localci_guards`(exit 25) · 짝 시험 `scripts/guards/test-guards.sh`(exit 24) · 손으로 `bash scripts/guards/docs-glob.sh` |
+| 명령 | `bash scripts/guards/docs-glob.sh` |
+| 시간 | 1.65 초(추적 파일 전수 · 2026-12-22 · 부하 없음) |
+| 깨는 장면 | `scripts/localci.sh` 의 `LOCALCI_DOCS_EXCLUDE` 에서 `src/*` 줄을 빼면 rc 1(빌드 입력 27) · 선언을 큰따옴표 · 뒤 주석 · export · 두 번 선언으로 쓰면 rc 2 |
+| 원천 사고 | 2026-11-23 글 14 편 수정 회차가 «문서만» 으로 판별돼 빌드 없이 착지(요청 `20261123T103939Z-ai-tell-posts-675057732` · WORKFLOW 칸 13-1 «실측») |
+| 마지막 빨강 확인 | 2026-12-22 · 얼린 사본(f650649)에서 `src/*` 뺌 rc 1 · 한글 이름 `src/data/메모.md`(예외를 `src/content/*` 로 좁힘) 빌드 입력 1 · 짝 시험 rc 0 |
+| 이웃 | 전역 러너 `~/.claude/bin/localci` 의 `docs_excluded` · `docs_names_ok`(실제 판별 — 이 가드는 그 꼴을 따라 잰다) · 같은 줄 `test-guards.sh`(exit 24) |
+| 그래프 칸 | 이음새: 레포 선언(`scripts/localci.sh`) → 전역 러너의 회차 종류. 러너는 선언만 읽고 결과를 재지 않는다 — 이 가드가 그 사이를 지킨다 |
+| 남은 구멍 | ① 가드는 선언을 source 하지 않고 글자로 읽는다 — 그래서 꼴을 좁게 받고(한 줄 · 작은따옴표 · 한 번) 벗어나면 rc 2 로 막는다. ② 추적 중인 파일만 본다 — 러너는 지운 파일도 센다(예외를 정확 경로로 적을 때만 어긋남 · 지금 패턴뿐). ③ `+=` 로 더한 예외는 rc 2 로 막는다. ④ **빌드나 시험이 `src/` · `public/` 밖의 md 를 읽게 되는 커밋은 예외 줄(`LOCALCI_DOCS_EXCLUDE`)과 이 가드의 빌드 입력 자리를 함께 더한다**(법제처 T-009875) |
+
+#### 이 회차의 처분
+
+| 처분 | 무엇 | 근거 장면 | 커밋 |
+|---|---|---|---|
+| 바꾸기 · 1 | 판별을 기본 `*.md` + 예외 `src/*` · `public/*` 로 · 가드를 러너와 같은 판별(예외를 원래 경로에 정확히 또는 패턴)로 | 문서 판별 34 · 빌드 입력 0(옛 좁힌 판별과 같은 집합) · 러너 함수로 판별 시험 일곱 맞음 | c08a9d8 |
+| 레드팀 1 (막는 지적 셋) | ① GLOB 선언 꼴이 바뀌면(큰따옴표 · 뒤 주석 · 들여쓰기 · export) 조용히 `*.md` 로 돌아가 `package.json` 이 새도 rc 0 ② EXCLUDE 두 번 선언을 이어 붙여 rc 0(러너는 마지막 값만) ③ `git ls-files` 가 한글 이름을 따옴표째 내 `*.md` 를 비껴감 · 짝 시험이 `public/*` · 뿌리 설정 · GLOB 선언 읽기 · «대상 0» rc 2 를 안 잼 | 레드팀 재현 표(거짓 초록 넷 · 생존 변이 넷) | — |
+| 바꾸기 · 2 | 선언 꼴을 좁게 받고 벗어나면 rc 2 · 옛 이름 `LOCALCI_LIGHT_EXCLUDE` rc 2 · `core.quotepath=false` · 빌드 입력에 `package-lock.json` · `.nvmrc` · `.npmrc` · 시험 환경변수에 `DOCSGLOB_TEST_` 접두어 · 짝 시험 넷 → 열여섯 | 짝 시험 rc 0 · 생존 변이 넷 잡힘 · 한글 이름 빌드 입력 1 | (이 커밋) |
 
 ### G-WORDING — 글 레인 용어 검사 `check:wording --strict`
 

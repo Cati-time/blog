@@ -30,9 +30,28 @@ expect 1 bash scripts/guards/base-url.sh "$tmp/bad-root.astro"
 expect 1 bash scripts/guards/base-url.sh "$tmp/bad-srcset.astro"
 expect 1 bash scripts/guards/base-url.sh "$tmp/bad-brace-space.astro"
 expect 0 bash scripts/guards/base-url.sh "$tmp/good-proto.astro"
-expect 1 env DOCS_GLOB='*.md' bash scripts/guards/docs-glob.sh docs/a.md src/content/blog/x/index.md
-expect 1 env DOCS_GLOB='*.md' bash scripts/guards/docs-glob.sh docs/a.md SRC/Content/blog/x/README.md
-expect 0 bash scripts/guards/docs-glob.sh docs/a.md README.md src/content/blog/x/index.md
+# 문서 판별 짝 가드 — 예외 · 대소문자 · 빌드 입력 목록 · 선언 꼴(레드팀 2026-12-22 · LEDGER G-DOCS-GLOB)
+expect 1 env DOCSGLOB_TEST_EXCLUDE='' bash scripts/guards/docs-glob.sh docs/a.md src/content/blog/x/index.md
+expect 1 env DOCSGLOB_TEST_EXCLUDE='public/*' bash scripts/guards/docs-glob.sh docs/a.md src/content/blog/x/index.md
+expect 1 env DOCSGLOB_TEST_EXCLUDE='src/*' bash scripts/guards/docs-glob.sh docs/a.md public/x/notes.md
+expect 1 bash scripts/guards/docs-glob.sh docs/a.md SRC/Content/blog/x/README.md
+expect 1 env DOCSGLOB_TEST_GLOB='*.md *.json' bash scripts/guards/docs-glob.sh docs/a.md package.json
+expect 1 env DOCSGLOB_TEST_GLOB='*.md *.json' bash scripts/guards/docs-glob.sh docs/a.md package-lock.json
+expect 0 bash scripts/guards/docs-glob.sh docs/a.md README.md src/content/blog/x/index.md public/x/notes.md
+expect 2 bash scripts/guards/docs-glob.sh ''
+mkdecl() { printf '%s\n' "$2" > "$tmp/decl-$1.sh"; echo "$tmp/decl-$1.sh"; }
+expect 1 env DOCSGLOB_TEST_DECL="$(mkdecl glob "LOCALCI_DOCS_GLOB='*.md *.json'")" bash scripts/guards/docs-glob.sh docs/a.md package.json
+expect 2 env DOCSGLOB_TEST_DECL="$(mkdecl dq 'LOCALCI_DOCS_GLOB="*.md *.json"')" bash scripts/guards/docs-glob.sh docs/a.md
+expect 2 env DOCSGLOB_TEST_DECL="$(mkdecl cm "LOCALCI_DOCS_GLOB='*.md' # c")" bash scripts/guards/docs-glob.sh docs/a.md
+expect 2 env DOCSGLOB_TEST_DECL="$(mkdecl ex "export LOCALCI_DOCS_GLOB='*.md'")" bash scripts/guards/docs-glob.sh docs/a.md
+expect 2 env DOCSGLOB_TEST_DECL="$(mkdecl two "LOCALCI_DOCS_EXCLUDE='src/*'
+LOCALCI_DOCS_EXCLUDE='public/*'")" bash scripts/guards/docs-glob.sh docs/a.md
+expect 2 env DOCSGLOB_TEST_DECL="$(mkdecl tail "LOCALCI_DOCS_EXCLUDE='src/*
+public/*' # c")" bash scripts/guards/docs-glob.sh docs/a.md
+expect 2 env DOCSGLOB_TEST_DECL="$(mkdecl light "LOCALCI_LIGHT_EXCLUDE='src/*'")" bash scripts/guards/docs-glob.sh docs/a.md
+expect 0 env DOCSGLOB_TEST_DECL="$(mkdecl ok "LOCALCI_DOCS_EXCLUDE='src/*
+
+public/*'")" bash scripts/guards/docs-glob.sh docs/a.md src/a.md public/a.md
 # 용어 결정 등록 가드 — 임시 저장소에 커밋을 지어 잰다(범위 = 바로 앞 커밋 하나)
 wd() { local d="$tmp/wd-$1"; git init -q "$d"; git -C "$d" -c user.name=t -c user.email=t@t commit -q --allow-empty -m base; mkdir -p "$d/src/data" "$d/src/content"; shift; while [ $# -gt 1 ]; do echo x >> "$d/$1"; git -C "$d" add -A; git -C "$d" -c user.name=t -c user.email=t@t commit -q -m "$2"; shift 2; done; echo "$d"; }
 d=$(wd bad src/content/a.md 'edit: a 사용자 짚음 — 말 바꿈'); expect 1 bash scripts/guards/wording-decision.sh HEAD~1..HEAD "$d"
