@@ -1,6 +1,6 @@
 # ADR-0007: 문장 검수 세 회차 — 용어 → 사람답게를 차례로 연속 세 번
 
-- **상태**: 제안 — 법제처 조건부(T-003601) · 막는 정정 둘 반영(T-003603) · 빠른 확인 대기
+- **상태**: 착지 `main-cicd`@dbb20bf — 법제처 조건부(T-003601) · 막는 정정 둘 반영(T-003603) · 빠른 확인 판정은 이 저장소에 기록 없음(2026-12-18 실측 · 다시 물을 곳 감독)
 - **날짜**: 2026-11-25
 - **범위**: WORKFLOW(흐름 층 표 · 칸 2-1 단계 6 · 칸 5 · 칸 16 · §감독 §4-2 ③) · RULES(§1-2 `scripts/` 수 16 · §9-1 목록) · 스킬 blog-compose · blog-wording · blog-humanize · 가드 `scripts/guards/review-rounds.mjs` · `localci.sh` · `test-guards.sh`
 - **관련**: 감독 티켓 T-003584 · [ADR-0005](ADR-0005-wording-decision-registration.md) · CHANGELOG 2026-11-25

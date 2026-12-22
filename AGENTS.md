@@ -17,7 +17,7 @@ Consult these guides before working on related tasks:
 
 ## 블로그 운영 규칙 (Claude)
 
-> **헌법**: 이 저장소는 canon 판 **0.44.0** · web-kind **0.1.0** 의 인스턴스다 — `docs/constitution/RULES.md`(코드 · 글 규칙 `R-BLOG-*`) · `WORKFLOW.md`(루트 플로우 «글 한 편» · 레인 선 · 감독) · `AMENDMENT.md`(개정 절차). **헌법은 단독 편집 금지 — `AMENDMENT.md` 절차로.** 이 파일과 안내 문서 · 스킬은 헌법을 가리킨다. 겹치면 헌법이 이긴다. `CLAUDE.md` 는 이 파일의 심링크다.
+> **헌법**: 이 저장소는 canon 판 **0.45.0** · web-kind **0.1.0** 의 인스턴스다 — `docs/constitution/RULES.md`(코드 · 글 규칙 `R-BLOG-*`) · `WORKFLOW.md`(루트 플로우 «글 한 편» · 레인 선 · 감독) · `AMENDMENT.md`(개정 절차). **헌법은 단독 편집 금지 — `AMENDMENT.md` 절차로.** 이 파일과 안내 문서 · 스킬은 헌법을 가리킨다. 겹치면 헌법이 이긴다. `CLAUDE.md` 는 이 파일의 심링크다.
 
 설정 · 절차 안내는 [docs/claude-management.md](docs/claude-management.md), 팀원용 글쓰기 안내는 [WRITING_GUIDE.md](WRITING_GUIDE.md).
 
