@@ -1111,7 +1111,7 @@ const W = 600;
 		const H = 360;
 		let b = `<defs>${marker('c-r', RED)}${marker('c-g', GREEN)}${marker('c-gray', GRAY)}</defs>`;
 		b += text(16, 30, '코치마크 — 전과 후', { size: 18, fill: C.text, weight: 700 });
-		b += text(16, 50, '쓰는 화면은 «언제» 만 말하고, 보일지는 module 이 정한다', { size: 12, fill: C.subtle });
+		b += text(16, 50, '쓰는 화면은 «언제» 만 말하고, 보일지는 module 이 판정한다', { size: 12, fill: C.subtle });
 		// 전
 		b += text(150, 84, '전', { size: 14, anchor: 'middle', fill: C.text, weight: 700 });
 		b += node(20, 100, 120, 44, tint.feature, BLUE, '쓰는 쪽 파일 5개', '헤더 · 하트 · 플로팅');
