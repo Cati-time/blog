@@ -1648,42 +1648,65 @@ const W = 600;
 		(sub ? text(x + w / 2, y + 42, sub, { size: 12, anchor: 'middle', fill: C.muted }) : '');
 	const dir = 'src/content/blog/where-to-cut/';
 
-	// 40. 구조 없이 쌓이면 — 흩어지고 · 여러 벌 · 어긋남
+	// 40. 주문 · 재고 경계에 같은 기능이 따로 생기면 — 흩어지고 · 여러 벌 · 어긋남
 	{
-		const H = 440;
+		const PH = 196;
+		const H = 64 + PH + 12 + PH + 16;
 		let b = `<defs>${marker('w-s', GRAY)}</defs>`;
-		b += text(16, 30, '구조 없이 쌓인 코드와 데이터', { size: 17, fill: C.text, weight: 700 });
-		b += text(16, 50, '설명을 위한 예시 · ① 에서 ④ 로 시간이 지납니다', { size: 12, fill: C.subtle });
+		b += text(16, 30, '주문과 재고, 같은 기능이 경계마다 따로 생기면', { size: 17, fill: C.text, weight: 700 });
+		b += text(16, 50, '설명을 위한 예시 · ① 에서 ④ 로 시간이 지납니다 · 같은 색은 같은 기능입니다', { size: 12, fill: C.subtle });
 		const panel = (x, y, title, note) =>
-			`<rect x="${x}" y="${y}" width="282" height="174" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>` +
+			`<rect x="${x}" y="${y}" width="282" height="${PH}" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>` +
 			text(x + 12, y + 22, title, { size: 13, fill: C.text, weight: 700 }) +
-			text(x + 12, y + 162, note, { size: 12, fill: C.muted });
-		const box = (x, y, w, name, fill = '#eaf2fc', stroke = BLUE) =>
-			`<rect x="${x}" y="${y}" width="${w}" height="28" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>` +
-			text(x + w / 2, y + 19, name, { size: 12, anchor: 'middle', fill: C.text });
-		// ① 처음
-		b += panel(12, 64, '① 처음', '한 줄로 이어져 잘 돌아갑니다');
-		b += box(40, 96, 70, '화면') + box(116 + 6, 96, 70, '기능') + box(204 + 6, 96, 70, '데이터');
-		b += arrow(110, 110, 120, 110, GRAY, 'w-s') + arrow(192, 110, 208, 110, GRAY, 'w-s');
-		// ② 흩어진다
-		b += panel(306, 64, '② 시간이 지나면', '코드와 데이터가 여기저기 흩어집니다');
-		const sc = [[320, 102, '화면'], [470, 100, '기능'], [400, 128, '데이터'], [330, 170, '기능'], [500, 160, '데이터']];
-		b += `<path d="M352,116 C420,104 440,160 432,142 M502,114 C470,160 390,176 362,184 M464,142 C490,140 520,150 532,160" fill="none" stroke="${GRAY}" stroke-width="1" stroke-dasharray="3 3"/>`;
-		sc.forEach(([x, y, n]) => (b += box(x, y, 64, n, '#f3f4f6', GRAY)));
-		// ③ 여러 벌
-		b += panel(12, 252, '③ 더 지나면', '같은 일 · 같은 뜻이 여러 벌 생깁니다');
-		b += box(28, 284, 96, '할인 계산') + box(160, 300, 96, '할인 계산') + box(60, 326, 96, '할인 계산');
-		b += box(176, 344, 80, '회원 등급', '#fdf1e6', ORANGE);
-		b += box(28, 366, 80, '회원 등급', '#fdf1e6', ORANGE);
-		// ④ 어긋난다
-		b += panel(306, 252, '④ 하나만 고치면', '나머지와 값이 맞지 않게 됩니다');
-		b += box(322, 284, 112, '할인 계산 · 새 규칙', '#e8f5ef', GREEN);
-		b += box(452, 300, 112, '할인 계산 · 옛 규칙', '#fdecec', C.critical);
-		b += box(352, 344, 112, '할인 계산 · 옛 규칙', '#fdecec', C.critical);
-		b += text(444, 296, '≠', { size: 16, anchor: 'middle', fill: C.critical, weight: 700 });
-		b += text(408, 334, '≠', { size: 16, anchor: 'middle', fill: C.critical, weight: 700 });
-		b += text(322, 394, '고친 것', { size: 12, fill: GREEN, weight: 700 }) + text(380, 394, '안 고친 것', { size: 12, fill: C.critical, weight: 700 });
-		out(dir + 'scattered.svg', svg(W, H, '구조 없이 쌓인 코드와 데이터', '설명을 위한 예시. 처음에는 화면 · 기능 · 데이터가 한 줄로 이어져 잘 돌아간다. 시간이 지나면 코드와 데이터가 여기저기 흩어지고, 할인 계산처럼 같은 일을 하는 코드와 회원 등급처럼 같은 뜻의 데이터가 여러 벌 생긴다. 그중 하나만 새 규칙으로 고치면 나머지는 옛 규칙으로 남아 값이 맞지 않는다.', b));
+			text(x + 12, y + PH - 12, note, { size: 12, fill: C.muted });
+		// 경계 — 이름표가 붙은 큰 테두리 (흐려지면 점선)
+		const frame = (x, y, label, color, blur) =>
+			`<rect x="${x}" y="${y}" width="116" height="128" rx="8" fill="none" stroke="${color}" stroke-width="1.5"${blur ? ' stroke-dasharray="5 4"' : ''}/>` +
+			text(x + 10, y + 17, label, { size: 12, fill: color, weight: 700 });
+		// 기능 — 경계 안의 작은 상자 (같은 기능은 같은 이름 · 같은 색)
+		const ORDER = ['#eaf2fc', BLUE], STOCK = ['#fdf1e6', ORANGE];
+		const fbox = (x, y, name, [fill, stroke]) =>
+			`<rect x="${x}" y="${y}" width="96" height="28" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>` +
+			text(x + 48, y + 19, name, { size: 12, anchor: 'middle', fill: C.text });
+		const rbox = (x, y, rule, color) =>
+			`<rect x="${x}" y="${y}" width="96" height="42" rx="6" fill="${STOCK[0]}" stroke="${STOCK[1]}" stroke-width="1.5"/>` +
+			text(x + 48, y + 18, '재고 확인', { size: 12, anchor: 'middle', fill: C.text }) +
+			text(x + 48, y + 35, rule, { size: 12, anchor: 'middle', fill: color, weight: 700 });
+		const at = (px, py) => ({ o: px + 12, s: px + 154, f: py + 34 });
+		// ① 처음 — 경계가 또렷하다
+		{
+			const [px, py] = [12, 64], { o, s, f } = at(px, py);
+			b += panel(px, py, '① 처음', '주문은 재고 쪽에 묻습니다');
+			b += frame(o, f, '주문', BLUE) + frame(s, f, '재고', ORANGE);
+			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + fbox(s + 10, f + 24, '재고 확인', STOCK);
+			b += arrow(o + 108, f + 38, s + 8, f + 38, GRAY, 'w-s');
+		}
+		// ② 시간이 지나면 — 주문 쪽에도 «재고 확인» 이 생긴다
+		{
+			const [px, py] = [306, 64], { o, s, f } = at(px, py);
+			b += panel(px, py, '② 시간이 지나면', '주문 쪽에도 «재고 확인» 이 생깁니다');
+			b += frame(o, f, '주문', BLUE) + frame(s, f, '재고', ORANGE);
+			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + fbox(o + 10, f + 58, '재고 확인', STOCK);
+			b += fbox(s + 10, f + 24, '재고 확인', STOCK);
+		}
+		// ③ 더 지나면 — 여러 벌 · 경계가 흐려진다
+		{
+			const [px, py] = [12, 64 + PH + 12], { o, s, f } = at(px, py);
+			b += panel(px, py, '③ 더 지나면', '«재고 확인» 이 여러 벌 생깁니다');
+			b += frame(o, f, '주문', BLUE, true) + frame(s, f, '재고', ORANGE, true);
+			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + fbox(o + 10, f + 58, '재고 확인', STOCK) + fbox(o + 10, f + 92, '재고 확인', STOCK);
+			b += fbox(s + 10, f + 24, '재고 확인', STOCK) + fbox(s + 10, f + 58, '재고 확인', STOCK);
+		}
+		// ④ 하나만 고치면 — 새 규칙 ≠ 옛 규칙
+		{
+			const [px, py] = [306, 64 + PH + 12], { o, s, f } = at(px, py);
+			b += panel(px, py, '④ 하나만 고치면', '재고 쪽만 고치면 값이 맞지 않습니다');
+			b += frame(o, f, '주문', BLUE, true) + frame(s, f, '재고', ORANGE, true);
+			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + rbox(o + 10, f + 58, '옛 규칙', C.critical);
+			b += rbox(s + 10, f + 58, '새 규칙', GREEN);
+			b += text(px + 141, f + 85, '≠', { size: 16, anchor: 'middle', fill: C.critical, weight: 700 });
+		}
+		out(dir + 'scattered.svg', svg(W, H, '주문과 재고, 같은 기능이 경계마다 따로 생기면', '설명을 위한 예시. 처음에는 주문 경계에 «주문 받기», 재고 경계에 «재고 확인» 이 있고 주문은 재고 쪽에 묻는다. 시간이 지나면 주문 경계 안에도 «재고 확인» 이 따로 생긴다. 더 지나면 «재고 확인» 이 여러 벌 생기고 경계가 흐려진다. 재고 쪽 «재고 확인» 만 새 규칙으로 고치면 주문 쪽은 옛 규칙으로 남아 값이 맞지 않는다.', b));
 	}
 
 	// 38. 문구 하나를 넣을 수 있는 자리 — 장면 · 끊는 자리 · 갈림
@@ -1749,7 +1772,7 @@ const W = 600;
 
 	// 39. 세 가지가 맡는 일
 	{
-		const H = 380;
+		const H = 396;
 		let b = `<defs>${marker('w-g', GREEN)}</defs>`;
 		b += text(16, 30, '맡는 일은 저마다 다릅니다', { size: 17, fill: C.text, weight: 700 });
 		b += node(16, 56, 180, 76, '#eaf2fc', BLUE, '컨텍스트 엔지니어링', '지금 이 일에 필요한 것을');
@@ -1758,11 +1781,12 @@ const W = 600;
 		b += text(300, 120, '역할을 알 수 있게 둡니다', { size: 12, anchor: 'middle', fill: C.muted });
 		b += node(404, 56, 180, 76, '#eaf2fc', BLUE, '하네스 엔지니어링', '언제 넣을지 · 쓸 도구를');
 		b += text(494, 120, '정합니다', { size: 12, anchor: 'middle', fill: C.muted });
-		b += node(110, 180, 380, 58, '#f3f4f6', GRAY, '기준 — 코드와 기준 문서', '이력을 함께 쌓고 서로 대조합니다');
-		b += node(110, 286, 380, 58, '#e8f5ef', GREEN, '사람 — 통찰이 필요한 판단', '어디서 끊을지 — 다음에 올 변경을 보고 내립니다');
-		b += arrow(300, 284, 300, 240, GREEN, 'w-g');
-		b += arrow(106, 178, 106, 134, GREEN, 'w-g') + arrow(300, 178, 300, 134, GREEN, 'w-g') + arrow(494, 178, 494, 134, GREEN, 'w-g');
-		b += `<line x1="106" y1="178" x2="494" y2="178" stroke="${GREEN}" stroke-width="1.5"/>`;
+		b += node(110, 196, 380, 58, '#f3f4f6', GRAY, '기준 — 코드와 기준 문서', '이력을 함께 쌓고 서로 대조합니다');
+		b += node(110, 302, 380, 58, '#e8f5ef', GREEN, '사람 — 통찰이 필요한 판단', '어디서 끊을지 — 다음에 올 변경을 보고 내립니다');
+		b += arrow(300, 302, 300, 258, GREEN, 'w-g');
+		// 기준 상자 윗변 가운데에서 줄기가 올라가, 두 단 사이 가운데 높이에서 갈라져 세 상자로 들어간다
+		b += `<path d="M300,196 V164 M106,164 H494" fill="none" stroke="${GREEN}" stroke-width="1.5"/>`;
+		b += arrow(106, 164, 106, 136, GREEN, 'w-g') + arrow(300, 164, 300, 136, GREEN, 'w-g') + arrow(494, 164, 494, 136, GREEN, 'w-g');
 		b += text(16, H - 12, '어느 하나만으로는 끝나지 않습니다', { size: 12 });
 		out(dir + 'three-roles.svg', svg(W, H, '각각 맡는 일', '컨텍스트 엔지니어링은 지금 이 일에 필요한 것을 컨텍스트 창에, 세컨드 브레인은 문서의 자리와 이름을, 하네스 엔지니어링은 언제 넣을지와 쓸 도구를 맡는다. 그 아래에는 코드와 기준 문서라는 기준이 있고, 맨 아래에서 사람이 코드를 어디서 끊을지처럼 통찰이 필요한 판단을 내린다.', b));
 	}
