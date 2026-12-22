@@ -93,4 +93,47 @@ rr skip-empty $'post: x\n\nReview-Skip: x '; expect 1 node $g "$b..HEAD" "$d"
 rr drop "$r1a"; p=$(git -C "$d" rev-parse HEAD); n=20; rr_w true ''; rr_c 'edit: x 사실 뺌'; expect 0 node $g "$p..HEAD" "$d"
 rr same-time 'post: x 초안'; i=0; for m in "$r1a" "$r1b" "$r2a" "$r2b" "$r3a" "$r3b"; do i=$((i+1)); rr_r "$m" "a$i"; done; expect 1 node $g "$b..HEAD" "$d"
 expect 2 node $g HEAD..HEAD "$d"
+# 그림 겹침 가드(LEDGER G-SVG-OVERLAP · ADR-0012) — 빨강 표본 = where-to-cut 그림 ① 고치기 전(f1a59c3) · 초록 = 지금 · 짓는 표본 여덟
+g=scripts/guards/svg-overlap.mjs
+git show f1a59c3:src/content/blog/where-to-cut/scattered.svg > "$tmp/svg-old.svg" 2>/dev/null
+expect 1 node $g "$tmp/svg-old.svg"
+expect 0 node $g src/content/blog/where-to-cut/scattered.svg
+svg() { printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><rect x="100" y="50" width="100" height="60" fill="none" stroke="#000" stroke-width="1.5"/>%s</svg>\n' "$2" > "$tmp/svg-$1.svg"; echo "$tmp/svg-$1.svg"; }
+expect 0 node $g "$(svg stem '<line x1="200" y1="80" x2="260" y2="80" stroke="#000" stroke-width="1.5"/>')"                               # 줄기가 상자 변에서 나감
+expect 0 node $g "$(svg touch '<line x1="20" y1="80" x2="97.7" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"       # 머리 끝이 테두리 바깥에 맞닿음
+expect 0 node $g "$(svg apart '<line x1="20" y1="80" x2="94" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"          # 떨어짐
+expect 1 node $g "$(svg head '<line x1="20" y1="80" x2="102" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"          # 머리가 테두리를 건넘
+expect 1 node $g "$(svg back '<line x1="201" y1="80" x2="209" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"         # 짧은 화살표 머리 뒤가 출발 상자 테두리를 건넘
+expect 1 node $g "$(svg start '<line x1="198" y1="80" x2="260" y2="80" stroke="#000" stroke-width="1.5" marker-start="url(#a)"/>')" # marker-start 도 잰다
+expect 1 node $g "$(svg crossing '<line x1="150" y1="20" x2="150" y2="180" stroke="#000" stroke-width="1.5"/>')"                          # 글자 칸을 세로로 꿰뚫음(묶음 상자 가로지름은 group 표본)
+expect 1 node $g "$(svg parallel '<path d="M80,40 V52 H198" fill="none" stroke="#000" stroke-width="1.5"/>')"                           # 테두리에 나란히 붙어 달림
+expect 1 node $g "$(svg boxes '<rect x="190" y="60" width="50" height="30" fill="none" stroke="#000" stroke-width="1.5"/>')"              # 상자끼리 엇갈림
+expect 1 node $g "$(svg nomark '<line x1="20" y1="80" x2="60" y2="80" stroke="#000" marker-end="url(#zz)"/>')"                         # 없는 머리
+expect 1 node $g "$(svg deep '<line x1="20" y1="80" x2="150" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"           # 화살표가 글자 칸 안 깊이 박힘
+expect 1 node $g "$(svg through '<line x1="20" y1="80" x2="280" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"       # 글자 칸을 꿰뚫음
+expect 0 node $g "$(svg leave '<line x1="150" y1="80" x2="150" y2="140" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"      # 칸 안에서 나가는 화살표(six-steps 꼴)
+expect 0 node $g "$(svg group '<rect x="120" y="65" width="40" height="30" fill="none" stroke="#000" stroke-width="1"/><line x1="20" y1="58" x2="280" y2="58" stroke="#000" stroke-width="1.5"/>')"   # 묶음 상자(칸을 품음)는 가로질러도 됨
+expect 0 node $g "$(svg white '<path d="M80,40 V52 H198" fill="none" stroke="#ffffff" stroke-width="2"/>')"                           # 흰 선 = 테두리 지우개
+expect 1 node $g "$(svg run25 '<path d="M100,40 V51.5 H125" fill="none" stroke="#000" stroke-width="1.5"/>')"                         # 나란 25px
+expect 0 node $g "$(svg run16 '<path d="M100,40 V51.5 H116" fill="none" stroke="#000" stroke-width="1.5"/>')"                         # 나란 16px(RUN 20 아래)
+expect 1 node $g "$(svg gap1 '<rect x="202" y="50" width="40" height="60" fill="none" stroke="#000" stroke-width="1.5"/>')"             # 상자 테두리 0.5px 떨어짐(GAP 1 안)
+expect 1 node $g "$(svg curve '<path d="M20,10 Q80,10 102,80" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"   # 곡선 끝 머리
+expect 1 node $g "$(svg bulge '<path d="M20,60 C150,60 150,100 20,100" fill="none" stroke="#000" stroke-width="1.5"/>')"                # 곡선이 글자 칸 안으로 불룩 들어감(끝점은 둘 다 밖)
+expect 1 node $g "$(svg poly '<polyline points="20,10 20,80 102,80" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')" # polyline 머리
+expect 1 node $g "$(svg subs '<path d="M10,10 L40,10 M20,80 L102,80" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')" # 둘째 하위 경로 끝 머리
+expect 1 node $g "$(svg zero '<path d="M20,80 H102 L102,80" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>')"     # 0 길이 마지막 마디
+expect 2 node $g "$(svg style '<line x1="20" y1="80" x2="102" y2="80" style="stroke:#000" marker-end="url(#a)"/>')"                    # 못 읽는 꼴 — style
+expect 2 node $g "$(svg gstroke '<g stroke="#000"><line x1="20" y1="80" x2="102" y2="80"/></g>')"                                       # 못 읽는 꼴 — <g> 상속
+expect 2 node $g "$(svg quote "<line x1='20' y1='80' x2='102' y2='80' stroke='#000'/>")"                                               # 못 읽는 꼴 — 작은따옴표
+expect 0 node $g "$(svg comment '<!-- <line x1="20" y1="80" x2="102" y2="80" stroke="#000" marker-end="url(#a)"/> -->')"               # 주석 안 선
+# --changed: 더한 그림 · 이름 바꾼 그림 · 대문자 확장자(임시 저장소)
+sr="$tmp/svg-repo"; git init -q "$sr"; git -C "$sr" -c user.name=t -c user.email=t@t commit -q --allow-empty -m base; sb=$(git -C "$sr" rev-parse HEAD)
+cp "$tmp/svg-head.svg" "$sr/새 그림.svg"; git -C "$sr" add -A; git -C "$sr" -c user.name=t -c user.email=t@t commit -q -m add
+expect 1 node $g --changed "$sb..HEAD" "$sr"
+sb=$(git -C "$sr" rev-parse HEAD); git -C "$sr" mv "새 그림.svg" "옮긴 그림.SVG"; git -C "$sr" -c user.name=t -c user.email=t@t commit -q -m mv
+expect 1 node $g --changed "$sb..HEAD" "$sr"
+expect 1 node $g --changed f1a59c3^..f1a59c3
+expect 0 node $g --changed HEAD..HEAD
+expect 2 node $g --changed nope..HEAD
+expect 2 node $g
 exit $fail

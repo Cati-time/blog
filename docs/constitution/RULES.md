@@ -218,7 +218,7 @@ flowchart TB
 
 ### 9-1. 가드 진입점 (M4)
 
-- `scripts/localci.sh` 하나 — `localci_ci`(`npm ci --no-audit --no-fund` → `npm run build` — PR `check.yml` 과 같은 명령) · `localci_guards`(check-tokens · check-posts · R-BLOG-LAYER · R-BLOG-BASE-URL 가드 · 가드 짝 시험 `test-guards.sh` · 문서만 회차 짝 가드 `docs-glob.sh` — WORKFLOW 칸 13-1 · 용어 결정 등록 가드 `wording-decision.sh` — R-BLOG-WORDING · 빌드 길에도 듦) · 문장 검수 세 회차 가드 `review-rounds.mjs`(빌드 길 · WORKFLOW 칸 2-1) · 글 레인 덧(바뀐 글마다 `check:seo -- <slug> --strict` · `check:wording --strict`) · 발행 기준 `check:seo`(전체 · 오류만 · 회차마다 — 사이트 핵심 키워드 머리 · JSON-LD · llms 포함 · ADR-0006).
+- `scripts/localci.sh` 하나 — `localci_ci`(`npm ci --no-audit --no-fund` → `npm run build` — PR `check.yml` 과 같은 명령) · `localci_guards`(check-tokens · check-posts · R-BLOG-LAYER · R-BLOG-BASE-URL 가드 · 가드 짝 시험 `test-guards.sh` · 문서만 회차 짝 가드 `docs-glob.sh` — WORKFLOW 칸 13-1 · 용어 결정 등록 가드 `wording-decision.sh` — R-BLOG-WORDING · 빌드 길에도 듦 · 그림 겹침 가드 `svg-overlap.mjs` — 그 착지에서 바뀐 그림만 · WORKFLOW 칸 16 «그림» · ADR-0012) · 문장 검수 세 회차 가드 `review-rounds.mjs`(빌드 길 · WORKFLOW 칸 2-1) · 글 레인 덧(바뀐 글마다 `check:seo -- <slug> --strict` · `check:wording --strict`) · 발행 기준 `check:seo`(전체 · 오류만 · 회차마다 — 사이트 핵심 키워드 머리 · JSON-LD · llms 포함 · ADR-0006).
 
 ### 9-2. 섹터 맵 (M5)
 
