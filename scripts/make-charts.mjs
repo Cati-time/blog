@@ -1648,65 +1648,61 @@ const W = 600;
 		(sub ? text(x + w / 2, y + 42, sub, { size: 12, anchor: 'middle', fill: C.muted }) : '');
 	const dir = 'src/content/blog/where-to-cut/';
 
-	// 40. 주문 · 재고 경계에 같은 기능이 따로 생기면 — 흩어지고 · 여러 벌 · 어긋남
+	// 40. 주문에도 재고에도 들어갈 수 있는 로직 — 어디에 넣어도 말이 됨 · 양쪽에 따로 생김 · 한쪽만 고치면 어긋남
 	{
-		const PH = 196;
-		const H = 64 + PH + 12 + PH + 16;
+		const PH = 170;
+		const P3 = PH + 22;
+		const H = 64 + (PH + 12) * 2 + P3 + 16;
 		let b = `<defs>${marker('w-s', GRAY)}</defs>`;
-		b += text(16, 30, '주문과 재고, 같은 기능이 경계마다 따로 생기면', { size: 17, fill: C.text, weight: 700 });
-		b += text(16, 50, '설명을 위한 예시 · ① 에서 ④ 로 시간이 지납니다 · 같은 색은 같은 기능입니다', { size: 12, fill: C.subtle });
-		const panel = (x, y, title, note) =>
-			`<rect x="${x}" y="${y}" width="282" height="${PH}" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>` +
-			text(x + 12, y + 22, title, { size: 13, fill: C.text, weight: 700 }) +
-			text(x + 12, y + PH - 12, note, { size: 12, fill: C.muted });
-		// 경계 — 이름표가 붙은 큰 테두리 (흐려지면 점선)
-		const frame = (x, y, label, color, blur) =>
-			`<rect x="${x}" y="${y}" width="116" height="128" rx="8" fill="none" stroke="${color}" stroke-width="1.5"${blur ? ' stroke-dasharray="5 4"' : ''}/>` +
-			text(x + 10, y + 17, label, { size: 12, fill: color, weight: 700 });
-		// 기능 — 경계 안의 작은 상자 (같은 기능은 같은 이름 · 같은 색)
-		const ORDER = ['#eaf2fc', BLUE], STOCK = ['#fdf1e6', ORANGE];
-		const fbox = (x, y, name, [fill, stroke]) =>
-			`<rect x="${x}" y="${y}" width="96" height="28" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>` +
-			text(x + 48, y + 19, name, { size: 12, anchor: 'middle', fill: C.text });
-		const rbox = (x, y, rule, color) =>
-			`<rect x="${x}" y="${y}" width="96" height="42" rx="6" fill="${STOCK[0]}" stroke="${STOCK[1]}" stroke-width="1.5"/>` +
-			text(x + 48, y + 18, '재고 확인', { size: 12, anchor: 'middle', fill: C.text }) +
-			text(x + 48, y + 35, rule, { size: 12, anchor: 'middle', fill: color, weight: 700 });
-		const at = (px, py) => ({ o: px + 12, s: px + 154, f: py + 34 });
-		// ① 처음 — 경계가 또렷하다
+		b += text(16, 30, '주문에도 재고에도 들어갈 수 있는 로직', { size: 17, fill: C.text, weight: 700 });
+		b += text(16, 50, '설명을 위한 예시 · 위에서 아래로 시간이 지납니다 · 같은 색은 같은 로직입니다', { size: 12, fill: C.subtle });
+		const panel = (y, title, h = PH) =>
+			`<rect x="12" y="${y}" width="576" height="${h}" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>` +
+			text(28, y + 24, title, { size: 13, fill: C.text, weight: 700 });
+		// 경계 — 이름표가 붙은 큰 테두리 (세 단계 내내 같은 색 · 실선)
+		const OX = 28, SX = 392, FW = 180, FH = 112;
+		const frame = (x, y, label, color) =>
+			`<rect x="${x}" y="${y}" width="${FW}" height="${FH}" rx="8" fill="none" stroke="${color}" stroke-width="1.8"/>` +
+			text(x + 12, y + 19, label, { size: 13, fill: color, weight: 700 });
+		const ORDER = ['#eaf2fc', BLUE], STOCK = ['#fdf1e6', ORANGE], HOLD = ['#e8f5ef', GREEN];
+		const box = (x, y, w, lines, [fill, stroke], sub) => {
+			const h = lines.length > 1 ? 44 : 28;
+			let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+			s += text(x + w / 2, y + 19, lines[0], { size: 12, anchor: 'middle', fill: C.text, weight: lines.length > 1 ? 700 : 400 });
+			if (lines[1]) s += text(x + w / 2, y + 36, lines[1], { size: 12, anchor: 'middle', fill: sub || C.text, weight: sub ? 700 : 400 });
+			return s;
+		};
+		const BW = 156, bx = (fx) => fx + (FW - BW) / 2;
+		// ① 어디에 넣어도 말이 됩니다
 		{
-			const [px, py] = [12, 64], { o, s, f } = at(px, py);
-			b += panel(px, py, '① 처음', '주문은 재고 쪽에 묻습니다');
-			b += frame(o, f, '주문', BLUE) + frame(s, f, '재고', ORANGE);
-			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + fbox(s + 10, f + 24, '재고 확인', STOCK);
-			b += arrow(o + 108, f + 38, s + 8, f + 38, GRAY, 'w-s');
+			const y = 64, f = y + 40;
+			b += panel(y, '① 어디에 넣어도 말이 됩니다');
+			b += frame(OX, f, '주문', BLUE) + frame(SX, f, '재고', ORANGE);
+			b += box(bx(OX), f + 30, BW, ['주문 받기'], ORDER) + box(bx(SX), f + 30, BW, ['남은 수량'], STOCK);
+			b += box(238, f + 34, 124, ['물건 잡아 두기', '결제 전까지 10분'], HOLD);
+			// 양쪽 어디로든 갈 수 있다 — 점선 화살표 하나씩
+			const dash = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${GRAY}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#w-s)"/>`;
+			b += dash(234, f + 56, bx(OX) + BW + 6, f + 44) + dash(366, f + 56, bx(SX) - 6, f + 44);
 		}
-		// ② 시간이 지나면 — 주문 쪽에도 «재고 확인» 이 생긴다
+		// ② 정하지 않으면 양쪽에 따로 생깁니다
 		{
-			const [px, py] = [306, 64], { o, s, f } = at(px, py);
-			b += panel(px, py, '② 시간이 지나면', '주문 쪽에도 «재고 확인» 이 생깁니다');
-			b += frame(o, f, '주문', BLUE) + frame(s, f, '재고', ORANGE);
-			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + fbox(o + 10, f + 58, '재고 확인', STOCK);
-			b += fbox(s + 10, f + 24, '재고 확인', STOCK);
+			const y = 64 + PH + 12, f = y + 40;
+			b += panel(y, '② 정하지 않으면 양쪽에 따로 생깁니다');
+			b += frame(OX, f, '주문', BLUE) + frame(SX, f, '재고', ORANGE);
+			b += box(bx(OX), f + 28, BW, ['주문 받기'], ORDER) + box(bx(OX), f + 64, BW, ['물건 잡아 두기 · 10분'], HOLD);
+			b += box(bx(SX), f + 28, BW, ['남은 수량'], STOCK) + box(bx(SX), f + 64, BW, ['물건 잡아 두기 · 10분'], HOLD);
 		}
-		// ③ 더 지나면 — 여러 벌 · 경계가 흐려진다
+		// ③ 한쪽만 고치면 어긋납니다
 		{
-			const [px, py] = [12, 64 + PH + 12], { o, s, f } = at(px, py);
-			b += panel(px, py, '③ 더 지나면', '«재고 확인» 이 여러 벌 생깁니다');
-			b += frame(o, f, '주문', BLUE, true) + frame(s, f, '재고', ORANGE, true);
-			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + fbox(o + 10, f + 58, '재고 확인', STOCK) + fbox(o + 10, f + 92, '재고 확인', STOCK);
-			b += fbox(s + 10, f + 24, '재고 확인', STOCK) + fbox(s + 10, f + 58, '재고 확인', STOCK);
+			const y = 64 + (PH + 12) * 2, f = y + 40;
+			b += panel(y, '③ 한쪽만 고치면 어긋납니다', P3);
+			b += frame(OX, f, '주문', BLUE) + frame(SX, f, '재고', ORANGE);
+			b += box(bx(OX), f + 28, BW, ['주문 받기'], ORDER) + box(bx(OX), f + 62, BW, ['물건 잡아 두기', '30분으로 고침'], HOLD, GREEN);
+			b += box(bx(SX), f + 28, BW, ['남은 수량'], STOCK) + box(bx(SX), f + 62, BW, ['물건 잡아 두기', '아직 10분'], HOLD, C.critical);
+			b += text(300, f + 92, '≠', { size: 22, anchor: 'middle', fill: C.critical, weight: 700 });
+			b += text(28, f + FH + 24, '10분 뒤 재고가 물건을 풀어, 손님이 결제하는 사이 다른 손님이 사 갑니다', { size: 12, fill: C.critical, weight: 700 });
 		}
-		// ④ 하나만 고치면 — 새 규칙 ≠ 옛 규칙
-		{
-			const [px, py] = [306, 64 + PH + 12], { o, s, f } = at(px, py);
-			b += panel(px, py, '④ 하나만 고치면', '재고 쪽만 고치면 값이 맞지 않습니다');
-			b += frame(o, f, '주문', BLUE, true) + frame(s, f, '재고', ORANGE, true);
-			b += fbox(o + 10, f + 24, '주문 받기', ORDER) + rbox(o + 10, f + 58, '옛 규칙', C.critical);
-			b += rbox(s + 10, f + 58, '새 규칙', GREEN);
-			b += text(px + 141, f + 85, '≠', { size: 16, anchor: 'middle', fill: C.critical, weight: 700 });
-		}
-		out(dir + 'scattered.svg', svg(W, H, '주문과 재고, 같은 기능이 경계마다 따로 생기면', '설명을 위한 예시. 처음에는 주문 경계에 «주문 받기», 재고 경계에 «재고 확인» 이 있고 주문은 재고 쪽에 묻는다. 시간이 지나면 주문 경계 안에도 «재고 확인» 이 따로 생긴다. 더 지나면 «재고 확인» 이 여러 벌 생기고 경계가 흐려진다. 재고 쪽 «재고 확인» 만 새 규칙으로 고치면 주문 쪽은 옛 규칙으로 남아 값이 맞지 않는다.', b));
+		out(dir + 'scattered.svg', svg(W, H, '주문에도 재고에도 들어갈 수 있는 로직', '설명을 위한 예시. 결제 전까지 물건을 다른 사람에게 팔리지 않게 10분 동안 잡아 두는 로직은 주문 쪽에 넣어도, 재고 쪽에 넣어도 말이 된다. 어디에 둘지 정하지 않으면 주문과 재고 양쪽에 같은 로직이 따로 생긴다. 그중 주문 쪽만 30분으로 고치면 재고 쪽은 아직 10분이라, 10분 뒤 재고가 물건을 풀어 손님이 결제하는 사이 다른 손님이 사 간다.', b));
 	}
 
 	// 38. 문구 하나를 넣을 수 있는 자리 — 장면 · 끊는 자리 · 갈림
