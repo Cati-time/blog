@@ -1,11 +1,11 @@
 ---
 title: 'AI 에게 맡길 수 없는 판단 — 통찰이 필요한 자리'
 description: 'AI 에이전트가 다시 쓰일 코드를 쓰게 하려면 무엇이 필요할까요. 아키텍처를 첫 번째 보장으로 두고, 컨텍스트 엔지니어링 · 세컨드 브레인 · 하네스 엔지니어링이 각각 맡는 일과 한계를 정리합니다. 사람에게 남는 일은 코드를 어디서 끊을지처럼 통찰이 필요한 자리에서 내리는 판단입니다.'
-pubDate: 2026-12-18
+pubDate: 2026-12-22
 category: ax
 platform: harness
 tags: ['ai-agent', 'harness', 'architecture']
-draft: true
+draft: false
 ---
 
 > **함께 읽으면 좋은 글**
