@@ -1058,7 +1058,7 @@ const W = 600;
 			['약관 동의', [0, 0, 0, 1]], ['기기 활성화', [0, 0, 0, 1]],
 		];
 		let b = text(16, 30, '공유 컴포넌트 10개, 닫힌 형태는 2개', { size: 18, fill: C.text, weight: 700 });
-		b += text(16, 50, '표준을 정하기 직전 · 칸 = 그 컴포넌트의 공개 인터페이스에 해당 형태가 있음', { size: 12, fill: C.subtle });
+		b += text(16, 50, '표준을 정하기 직전(11월 초) · 칸 = 그 컴포넌트의 공개 인터페이스에 해당 형태가 있음', { size: 12, fill: C.subtle });
 		const X0 = 150, CW = 110, RH = 34, Y0 = 96;
 		cols.forEach((c, j) => (b += text(X0 + j * CW + CW / 2, Y0 - 12, c, { size: 11.5, anchor: 'middle', fill: j === 0 ? GREEN : C.muted, weight: 700 })));
 		rows.forEach(([n, v], i) => {
@@ -1079,7 +1079,7 @@ const W = 600;
 	{
 		const H = 330;
 		let b = `<defs>${marker('j-b', BLUE)}${marker('j-g', GREEN)}${marker('j-gray', GRAY)}</defs>`;
-		b += text(16, 30, '경계는 두 가지 형태로만', { size: 18, fill: C.text, weight: 700 });
+		b += text(16, 30, '경계는 삽입형과 호출형으로만', { size: 18, fill: C.text, weight: 700 });
 		b += text(16, 50, 'feature 사이의 경계에만 표준을 두고, 안쪽 UI 는 자유', { size: 12, fill: C.subtle });
 		// 삽입형
 		b += text(150, 84, '삽입형 — RouteEntry', { size: 13.5, anchor: 'middle', fill: C.text, weight: 700 });
@@ -1103,9 +1103,10 @@ const W = 600;
 		b += text(518, 220, 'module 이 판정', { size: 10.5, anchor: 'middle', fill: C.muted });
 		b += arrow(444, 230, 466, 230, GREEN, 'j-g');
 		b += text(450, 290, 'Overlay — 팝업 · 토스트 · 로딩', { size: 11.5, anchor: 'middle', fill: C.muted });
+		b += text(450, 310, 'Render · dispatch 는 필요한 것만 둔다', { size: 11.5, anchor: 'middle', fill: C.muted });
 		b += `<line x1="300" x2="300" y1="74" y2="300" stroke="${C.grid}"/>`;
 		out(dir + 'two-joints.svg',
-			svg(W, H, '경계는 두 가지 형태로만', '삽입형은 다른 feature 의 화면을 화면 A 의 자리(Slot)에 RouteEntry.Render(navigation, modifier) 로 통째로 넣는다. 호출형은 화면 A 의 ViewModel 이 sideEffect 로 시점을 알리면 Route 가 dispatch(Request) 로 feature B 에 요청하고, feature B 는 Render(modifier) 로 그리며 보일지는 module 이 판정한다.', b));
+			svg(W, H, '경계는 삽입형과 호출형으로만', '삽입형은 다른 feature 의 화면을 화면 A 의 자리(Slot)에 RouteEntry.Render(navigation, modifier) 로 통째로 넣는다. 호출형은 화면 A 의 ViewModel 이 sideEffect 로 시점을 알리면 Route 가 dispatch(Request) 로 feature B 에 요청하고, feature B 는 Render(modifier) 로 그리며 보일지는 module 이 판정한다. Render 와 dispatch 는 필요한 것만 둔다.', b));
 	}
 
 	// 21. 코치마크 전과 후
@@ -1113,10 +1114,10 @@ const W = 600;
 		const H = 360;
 		let b = `<defs>${marker('c-r', RED)}${marker('c-g', GREEN)}${marker('c-gray', GRAY)}</defs>`;
 		b += text(16, 30, '코치마크 — 전과 후', { size: 18, fill: C.text, weight: 700 });
-		b += text(16, 50, '쓰는 화면은 «언제» 만 말하고, 보일지는 module 이 정한다', { size: 12, fill: C.subtle });
+		b += text(16, 50, '쓰는 화면은 «언제» 만 말하고, 보일지는 module 이 판정한다', { size: 12, fill: C.subtle });
 		// 전
 		b += text(150, 84, '전', { size: 14, anchor: 'middle', fill: C.text, weight: 700 });
-		b += node(20, 100, 120, 44, tint.feature, BLUE, '쓰는 화면 ×5', '헤더 · 하트 · 플로팅');
+		b += node(20, 100, 120, 44, tint.feature, BLUE, '쓰는 쪽 파일 5개', '헤더 · 하트 · 플로팅');
 		b += node(170, 100, 120, 64, '#fdf0e8', ORANGE, '코치마크', 'show · dismiss ·');
 		b += text(230, 152, 'consume · …', { size: 10.5, anchor: 'middle', fill: C.muted });
 		b += arrow(142, 116, 166, 116, RED, 'c-r');
@@ -1139,9 +1140,9 @@ const W = 600;
 		b += node(R + 150, 266, 120, 44, '#e8f5ef', GREEN, 'CoachmarkView', '상태 없음');
 		b += arrow(R + 122, 288, R + 146, 288, GREEN, 'c-g');
 		b += `<line x1="300" x2="300" y1="74" y2="320" stroke="${C.grid}"/>`;
-		b += text(16, H - 14, '마이그레이션용 메서드 1개는 홈 화면 조각까지 남긴다 · 골든마스터 테스트 단언은 그대로', { size: 11.5, fill: C.muted });
+		b += text(16, H - 14, '11월 초 기준 · 마이그레이션용 메서드 1개는 홈 화면 조각까지 남긴다 · 골든마스터 테스트 단언은 그대로', { size: 11.5, fill: C.muted });
 		out(dir + 'coachmark-before-after.svg',
-			svg(W, H, '코치마크 — 전과 후', '전: 쓰는 화면 다섯 곳이 코치마크의 show · dismiss · consume 같은 명령형 메서드를 10곳에서 부르고, 컴포넌트가 노출 판정을 다시 하고, Render(kind) 가 ViewModel 을 쥐고 직접 그렸다. 후: 쓰는 화면은 dispatch(Request) 한 경로로 요청만 보내고, 보일지는 module 이 판정하며, 그림은 쓰는 화면 안 앵커 Slot 에서 상태 없는 CoachmarkView 가 그린다. 마이그레이션용 메서드 1개는 홈 화면 조각까지 남는다.', b));
+			svg(W, H, '코치마크 — 전과 후', '전: 쓰는 쪽 파일 다섯 개가 코치마크의 show · dismiss · consume 같은 명령형 메서드를 10곳에서 부르고, 컴포넌트가 노출 판정을 다시 하고, Render(kind) 가 ViewModel 을 쥐고 직접 그렸다. 후: 쓰는 화면은 dispatch(Request) 한 경로로 요청만 보내고, 보일지는 module 이 판정하며, 그림은 쓰는 화면 안 앵커 Slot 에서 상태 없는 CoachmarkView 가 그린다. 마이그레이션용 메서드 1개는 홈 화면 조각까지 남는다.', b));
 	}
 
 	// 22. 제공 함수 하나
@@ -1155,16 +1156,16 @@ const W = 600;
 		roots.forEach(([n, s], i) => (b += node(30, 100 + i * 56, 240, 44, '#fdf0e8', ORANGE, n, s)));
 		b += text(150, 282, '빠뜨려도 NoOp 이 조용히 아무것도 안 그림', { size: 11, anchor: 'middle', fill: RED, weight: 700 });
 		const R = 320;
-		b += text(R + 130, 84, '후 — 모든 루트가 한 함수를 부름', { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
+		b += text(R + 130, 84, '바꾼 규칙 — 모든 루트가 한 함수를 부름', { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
 		roots.forEach(([n], i) => {
 			b += node(R, 100 + i * 56, 100, 44, tint.feature, BLUE, n, '');
-			b += arrow(R + 102, 122 + i * 56, R + 146, 178, GREEN, 'p-g');
+			b += arrow(R + 102, 122 + i * 56, R + 146, 162 + i * 16, GREEN, 'p-g');
 		});
 		b += node(R + 150, 150, 110, 56, '#e8f5ef', GREEN, '제공 함수', 'app 이 가짐');
 		b += text(R + 130, 282, '그 밖에서 제공하면 규칙 위반', { size: 11, anchor: 'middle', fill: C.muted });
 		b += `<line x1="300" x2="300" y1="74" y2="290" stroke="${C.grid}"/>`;
 		out(dir + 'provision-function.svg',
-			svg(W, H, '한 번만 제공에서 제공 함수 하나로', '전: Compose 루트마다 공유 컴포넌트를 따로 제공해서, 한 루트에서 빠뜨려도 NoOp 기본값이 조용히 아무것도 그리지 않았다. 후: 모든 루트가 app 이 가진 제공 함수 하나를 부르고, 그 밖에서 제공하면 규칙 위반이다.', b));
+			svg(W, H, '한 번만 제공에서 제공 함수 하나로', '전: Compose 루트마다 공유 컴포넌트를 따로 제공해서, 한 루트에서 빠뜨려도 NoOp 기본값이 조용히 아무것도 그리지 않았다. 바꾼 규칙: 모든 루트가 app 이 가진 제공 함수 하나를 부르고, 그 밖에서 제공하면 규칙 위반이다.', b));
 	}
 }
 
