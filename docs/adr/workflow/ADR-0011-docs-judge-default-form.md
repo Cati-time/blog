@@ -1,6 +1,6 @@
 # ADR-0011: 문서만 회차 판별을 기본 꼴로 — `*.md` + 예외 `src/*` · `public/*`
 
-- **상태**: 제안 — 법제처 심사 청 대기(감독 경유)
+- **상태**: 채택 — 법제처 T-009875 적합(심사 `c08a9d8`) · 사용자 합의 불요(canon 칸 13 MUST 에 맞춤 · 새 정책 0)
 - **날짜**: 2026-12-22
 - **범위**: WORKFLOW(칸 13-1) · 레포 선언 `scripts/localci.sh` · 짝 가드 `scripts/guards/docs-glob.sh` · 짝 시험 `scripts/guards/test-guards.sh`
 - **관련**: 레인 티켓 T-009862 · 민원과 남김 T-009449 · ADR-0002(이 ADR 이 그 «안 A» 를 갈음) · localci `2a08fba`(T-002765 · 법제처 T-003813) · CHANGELOG 2026-12-22
