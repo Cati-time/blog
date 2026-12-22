@@ -1076,7 +1076,7 @@ const W = 600;
 	{
 		const H = 330;
 		let b = `<defs>${marker('j-b', BLUE)}${marker('j-g', GREEN)}${marker('j-gray', GRAY)}</defs>`;
-		b += text(16, 30, '경계는 두 가지 형태로만', { size: 18, fill: C.text, weight: 700 });
+		b += text(16, 30, '경계는 삽입형과 호출형으로만', { size: 18, fill: C.text, weight: 700 });
 		b += text(16, 50, 'feature 사이의 경계에만 표준을 두고, 안쪽 UI 는 자유', { size: 12, fill: C.subtle });
 		// 삽입형
 		b += text(150, 84, '삽입형 — RouteEntry', { size: 13.5, anchor: 'middle', fill: C.text, weight: 700 });
@@ -1103,7 +1103,7 @@ const W = 600;
 		b += text(450, 310, 'Render · dispatch 는 필요한 것만 둔다', { size: 11.5, anchor: 'middle', fill: C.muted });
 		b += `<line x1="300" x2="300" y1="74" y2="300" stroke="${C.grid}"/>`;
 		out(dir + 'two-joints.svg',
-			svg(W, H, '경계는 두 가지 형태로만', '삽입형은 다른 feature 의 화면을 화면 A 의 자리(Slot)에 RouteEntry.Render(navigation, modifier) 로 통째로 넣는다. 호출형은 화면 A 의 ViewModel 이 sideEffect 로 시점을 알리면 Route 가 dispatch(Request) 로 feature B 에 요청하고, feature B 는 Render(modifier) 로 그리며 보일지는 module 이 판정한다. Render 와 dispatch 는 필요한 것만 둔다.', b));
+			svg(W, H, '경계는 삽입형과 호출형으로만', '삽입형은 다른 feature 의 화면을 화면 A 의 자리(Slot)에 RouteEntry.Render(navigation, modifier) 로 통째로 넣는다. 호출형은 화면 A 의 ViewModel 이 sideEffect 로 시점을 알리면 Route 가 dispatch(Request) 로 feature B 에 요청하고, feature B 는 Render(modifier) 로 그리며 보일지는 module 이 판정한다. Render 와 dispatch 는 필요한 것만 둔다.', b));
 	}
 
 	// 21. 코치마크 전과 후
