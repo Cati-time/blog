@@ -885,7 +885,8 @@ const W = 600;
 		let b = defs('d');
 		b += text(16, 30, '의존은 한 방향으로만', { size: 18, fill: C.text, weight: 700 });
 		b += text(16, 50, '허용되는 화살표는 하나 · 건너뛰기와 거꾸로는 기계가 막는다', { size: 12, fill: C.subtle });
-		const X = 40, Wd = 200;
+		// 왼쪽 여백 66 — 바깥으로 휜 점선과 상자 사이에 «거꾸로» 글자가 통째로 들어간다
+		const X = 66, Wd = 174;
 		b += layer(X, 78, Wd, 54, tint.feature, BLUE, '화면 계층', 'feature · controller');
 		b += layer(X, 192, Wd, 54, tint.module, GREEN, '상태 · 업무 계층', 'module · service');
 		b += layer(X, 306, Wd, 54, tint.io, ORANGE, '데이터 계층', 'data · repository');
@@ -899,10 +900,10 @@ const W = 600;
 		b += text(X + Wd + 58, 214, '건너뛰기', { size: 11.5, fill: RED, weight: 700 });
 		b += text(X + Wd + 58, 230, '화면 → 데이터', { size: 11, fill: C.muted });
 		// 거꾸로
-		b += curve(`M${X},333 C${X - 34},290 ${X - 34},150 ${X - 5},110`, RED, 'd-r', '5 4');
-		b += xmark(X - 26, 219);
-		b += text(X - 34, 246, '거꾸로', { size: 11.5, fill: RED, weight: 700 });
-		b += text(X + 8, 392, '거꾸로: 아래 계층이 위 계층을 import (예: 도메인이 서비스를, 서비스가 컨트롤러의 요청 클래스를)', { size: 11, fill: C.muted });
+		b += curve(`M${X},333 C${X - 58},290 ${X - 58},150 ${X - 5},110`, RED, 'd-r', '5 4');
+		b += xmark(X - 44, 219);
+		b += text(X - 21, 246, '거꾸로', { size: 11.5, anchor: 'middle', fill: RED, weight: 700 });
+		b += text(48, 392, '거꾸로: 아래 계층이 위 계층을 import (예: 도메인이 서비스를, 서비스가 컨트롤러의 요청 클래스를)', { size: 11, fill: C.muted });
 		// 누가 막나
 		const TX = 384;
 		b += text(TX, 92, '누가 막나', { size: 13, fill: C.text, weight: 700 });
