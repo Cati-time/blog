@@ -62,5 +62,6 @@ localci_guards() {
     bash scripts/guards/test-guards.sh || exit 24
     bash scripts/guards/docs-glob.sh || exit 25
     bash scripts/guards/wording-decision.sh "$pre..HEAD" || exit 26
+    node scripts/guards/svg-overlap.mjs --changed "$pre..HEAD" || exit 27   # 그림 겹침 — 이 묶음에서 바뀐 그림만 막는다(이미 있던 그림은 --report 로 보고만 · ADR-0012)
   ) >>"$log" 2>&1
 }
