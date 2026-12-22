@@ -44,7 +44,7 @@ draft: true
 
 feature 를 담는 쪽(app)도 마찬가지였습니다. 아래는 테스트를 뺀 제품 코드만 센 값입니다.
 
-- app 이 feature 의 구현 모듈을 직접 import 하는 줄이 제품 코드에서 **106줄** 있었습니다. 공개 인터페이스(api 모듈)만 봐야 하는데 안쪽을 보고 있었습니다.
+- app 이 feature 의 구현 모듈을 직접 import 하는 줄이 제품 코드에서 **102줄** 있었습니다. 공개 인터페이스(api 모듈)만 봐야 하는데 안쪽을 보고 있었습니다.
 - Compose 화면 루트(`setContent` · `ComposeView`)가 있는 파일이 **app 에 13개, feature 에 1개** 있었습니다.
 - 공유 컴포넌트를 `CompositionLocal` 로 제공하는 파일도 **19개** 였습니다.
 
@@ -142,7 +142,7 @@ interface XxxComponent {
 
 | 무엇 | 11월 초 | 12월 22일 |
 | --- | --- | --- |
-| app 이 feature 구현을 직접 import 하는 줄 | 106줄 | 39줄 |
+| app 이 feature 구현을 직접 import 하는 줄 | 102줄 | 35줄 |
 | feature 구현끼리 옆으로 의존하는 선 | 12개 | 6개 |
 | 코치마크에 남겨 둔 마이그레이션용 메서드 | 1개 | 0개 |
 | 공유 컴포넌트 | 10개 | 12개 |
