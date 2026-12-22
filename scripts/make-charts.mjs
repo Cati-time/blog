@@ -1682,7 +1682,8 @@ const W = 600;
 			b += box(238, f + 34, 124, ['물건 잡아 두기', '결제 전까지 10분'], HOLD);
 			// 양쪽 어디로든 갈 수 있다 — 점선 화살표 하나씩
 			const dash = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${GRAY}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#w-s)"/>`;
-			b += dash(234, f + 56, bx(OX) + BW + 6, f + 44) + dash(366, f + 56, bx(SX) - 6, f + 44);
+			// 수평 · 머리 끝이 테두리(두께 1.8) 바깥 4px 앞에서 멈춤 — 머리는 선 끝에서 약 1px 더 나감
+			b += dash(233, f + 56, OX + FW + 6, f + 56) + dash(367, f + 56, SX - 6, f + 56);
 		}
 		// ② 정하지 않으면 양쪽에 따로 생깁니다
 		{
