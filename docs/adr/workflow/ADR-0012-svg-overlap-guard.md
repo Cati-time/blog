@@ -1,6 +1,6 @@
 # ADR-0012: 그림 겹침 가드 — 화살표 머리 · 선 · 상자가 테두리에 겹치면 막는다
 
-- **상태**: 제안 — 법제처 심사 청 대기(감독 경유)
+- **상태**: 채택 — 법제처 T-009906 적합(심사 `fbde20c`) · 착지 main-cicd@`8b0983d`
 - **날짜**: 2026-12-22
 - **범위**: RULES §9-1 · WORKFLOW 칸 16 «그림» · 가드 `scripts/guards/svg-overlap.mjs` · `scripts/localci.sh`(`localci_guards` exit 27) · 짝 시험 `scripts/guards/test-guards.sh` · 대장 `docs/gates/LEDGER.md`
 - **관련**: 레인 티켓 T-009900 · 법제처 심사 T-009906 · 사용자 결정 2026-12-22 «검사 넣어» · 원천 사고 where-to-cut 그림 ①(`f1a59c3` 의 `scattered.svg`)
