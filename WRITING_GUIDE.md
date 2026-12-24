@@ -354,7 +354,7 @@ val state by viewModel.uiState.collectAsStateWithLifecycle()
 **터미널**
 
 ```bash
-git add src/content/blog/compose-state && git commit -m "post: Compose 상태 관리 정리" && git push -u origin post/compose-state
+git add src/content/blog/compose-state && git commit -m "post: Compose 상태 관리 정리" && git push -u origin feat/compose-state
 ```
 
 푸시 후 터미널에 나오는 링크나 GitHub 저장소 페이지에서 PR 을 만듭니다.

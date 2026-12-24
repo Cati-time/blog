@@ -34,9 +34,10 @@ npm run dev
 | Node.js(`.nvmrc` 의 판) 와 의존성 | `node -v` · `ls node_modules/.bin/astro` | Node 를 깔고 `./scripts/setup.sh` |
 | 로컬 CI 러너 `localci` | `command -v localci` | 팀 하네스 설치 안내를 따른다. 그 전에는 `npm run build` 로 확인하고 PR 로 올린다 |
 | 티켓 시스템 `svts` · 헌법 조회 `law` | `command -v svts law` | 팀 하네스 설치 안내를 따른다 |
+| 기계 차례표 `machine-budget`(빌드 · 시험을 줄 세움) | `machine-budget status` | 팀 하네스 설치 안내를 따른다 |
 | 방문 자료 도구 `data-pass` 와 구글 로그인 | `data-pass status --json` | 도구의 `SETUP.md` 순서대로 — 로그인은 사람이 직접 한다. 방문 자료를 볼 때만 필요하다 |
 
-설치본이 뒤처졌는지는 저장소를 처음 열 때와 `docs/constitution/CANON_VERSION` 이 올랐을 때 잰다.
+설치본이 뒤처졌는지는 저장소를 처음 열 때, `docs/constitution/CANON_VERSION` 이 올랐을 때, 팀 하네스의 새 판 알림을 받았을 때 잰다.
 
 ## 글 쓰는 흐름
 
