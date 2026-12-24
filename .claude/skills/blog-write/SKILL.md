@@ -47,7 +47,7 @@ description: >-
 git status -sb && git branch --show-current && ls node_modules >/dev/null 2>&1 && echo deps-ok || echo "deps-missing → ./scripts/setup.sh"
 ```
 
-- `main` 위라면 글 브랜치를 만든다: `git switch -c post/<slug>` (팀은 PR 로 발행한다)
+- `main` 위라면 글 브랜치를 만든다: `git switch -c feat/<slug>` (팀은 PR 로 발행한다)
 - 커밋 안 된 남의 변경이 있으면 건드리지 말고 알린다. 의존성이 없으면 `./scripts/setup.sh`.
 
 ### 1. 문서를 받는다
@@ -121,7 +121,7 @@ localci gate           # 게이트(build · 가드) — 미리보기 dev 서버�
 git add src/content/blog/<slug> && git commit -m "post: <제목>"
 ```
 
-- push 하지 않는다. 올리는 법을 알려 준다: GitHub Desktop **Publish branch → Create Pull Request**, 또는 `git push -u origin post/<slug>` 후 PR.
+- push 하지 않는다. 올리는 법을 알려 준다: GitHub Desktop **Publish branch → Create Pull Request**, 또는 `git push -u origin feat/<slug>` 후 PR.
 - 사용자가 **"발행"** 이라고 하면 `WRITING_GUIDE.md` §7-1 체크리스트를 확인해 표로 보여 주고 `draft: false` 로 바꿔 커밋한다.
 
 ---
