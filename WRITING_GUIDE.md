@@ -116,11 +116,11 @@ npm run build && npm run preview
 
 `main` 에 바로 올리면 즉시 공개 배포되므로 **글마다 브랜치를 만들어** PR 로 올립니다.
 
-- GitHub Desktop: **Current Branch → New Branch** → 이름 `post/<slug>` (예: `post/compose-state`)
+- GitHub Desktop: **Current Branch → New Branch** → 이름 `feat/<slug>` (예: `feat/compose-state` · 이미 낸 글을 고칠 때는 `fix/<slug>`)
 - 터미널:
 
 ```bash
-git switch main && git pull && git switch -c post/compose-state
+git switch main && git pull && git switch -c feat/compose-state
 ```
 
 ### 4-2. 글 파일 생성
@@ -347,14 +347,14 @@ val state by viewModel.uiState.collectAsStateWithLifecycle()
 **GitHub Desktop**
 
 1. 왼쪽 **Changes** 에서 바뀐 파일 확인
-2. 아래 Summary 에 `post: Compose 상태 관리 정리` 입력 → **Commit to post/compose-state**
+2. 아래 Summary 에 `post: Compose 상태 관리 정리` 입력 → **Commit to feat/compose-state**
 3. 위쪽 **Publish branch**
 4. **Create Pull Request** → 브라우저에서 PR 작성 → 리뷰어 지정
 
 **터미널**
 
 ```bash
-git add src/content/blog/compose-state && git commit -m "post: Compose 상태 관리 정리" && git push -u origin post/compose-state
+git add src/content/blog/compose-state && git commit -m "post: Compose 상태 관리 정리" && git push -u origin feat/compose-state
 ```
 
 푸시 후 터미널에 나오는 링크나 GitHub 저장소 페이지에서 PR 을 만듭니다.
@@ -518,7 +518,7 @@ Claude Code 를 쓰면 명령어를 외우지 않고 **말로** 포스팅할 수
 
 **⑤ 미리보기로 읽기** — 보고서의 주소를 브라우저로 열고 **원본과 나란히** 읽어 봅니다. 초안이라 내 컴퓨터에서만 보입니다.
 
-**⑥ 커밋** — "커밋해줘" 라고 하면 `post: 제목` 으로 커밋합니다. 필요하면 글 브랜치(`post/<slug>`)도 Claude 가 만듭니다.
+**⑥ 커밋** — "커밋해줘" 라고 하면 `post: 제목` 으로 커밋합니다. 필요하면 글 브랜치(`feat/<slug>`)도 Claude 가 만듭니다.
 
 **⑦ PR 은 직접** — Claude 는 push 하지 않습니다. GitHub Desktop 에서 **Publish branch → Create Pull Request** ([7-2](#7-2-커밋하고-pr-올리기)). 리뷰 후 머지되면 1~2분 뒤 공개됩니다.
 
@@ -546,7 +546,7 @@ Claude 는 명령을 실행하거나 파일을 바꾸기 전에 **허용할지**
 | `npm run import …` | 문서를 글로 변환 | 허용 |
 | `npm run check:posts …` · `npm run build` | 검사 · 빌드 | 허용 (자주 나오면 "항상 허용") |
 | `astro dev --background` · `astro dev stop` | 미리보기 켜기·끄기 | 허용 |
-| `git switch -c post/…` · `git add` · `git commit` | 글 브랜치 · 커밋 | 내용을 확인하고 허용 |
+| `git switch -c feat/…` · `git add` · `git commit` | 글 브랜치 · 커밋 | 내용을 확인하고 허용 |
 | `git push` | 공개 배포로 이어짐 | Claude 규칙상 요청하지 않습니다. 나오면 **거절** |
 | 저장소 밖 파일 삭제·수정 | — | **거절** |
 
