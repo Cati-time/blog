@@ -1,6 +1,6 @@
 # ADR-0014: canon 0.47.0 판 올림 · 0.46.0 감수가 남긴 권고
 
-- **상태**: 제안 — 법제처 심사 전
+- **상태**: 채택 — 법제처 T-011736 적합(심사 3ef3057) · 착지 main-cicd@6f82a0c
 - **날짜**: 2026-12-26
 - **범위**: RULES 판 줄 · WORKFLOW · AMENDMENT · 게이트 돌봄 흐름 · `CANON_VERSION` · `AGENTS.md` 표지 · 안내 문서 하나 · 스킬 둘
 - **관련**: 레인 티켓 T-011720 · 보급 T-011719(보급 한 장 harness `desks/guide/pages/canon-0.47.0-supply.md`@d6b7727c2) · 권고 T-011157(감수 기록 harness `desks/guide/audits/2026-12-25-blog-0.46.0.md`@75332f506 4 절) · canon 공포 harness `main-cicd`@e465e2601 · 앞 판 ADR-0013 · CHANGELOG 2026-12-26
@@ -120,13 +120,13 @@
 
 ### ⑸ 시험한 줄과 옮긴 줄(C347)
 
-- 시험한 줄 0 · 옮긴 줄 81. 이 수는 아래 꼴 판정의 규칙 문장 수다. canon 문장을 뜻 그대로 옮긴 것과 레포 값을 채운 것이다. 레포 값은 칸 3 의 `scripts` 하위 단위(감독이 정함) · 칸 20 의 선언 자리 · 게이트 돌봄 흐름의 정의서 자리(`docs/domain/gates.md`)다. 게이트 돌봄 흐름의 문장은 harness 틀 `gate-care-flow.md`@96a31b4cc 의 원문(canon C328 · C329 의 흐름 쪽 문면)이다. 이 저장소가 스스로 더하거나 뜻을 바꾼 규칙 문장은 0 이다.
+- 시험한 줄 0 · 옮긴 줄 82. 이 수는 아래 꼴 판정의 규칙 문장 수다. canon 문장을 뜻 그대로 옮긴 것과 레포 값을 채운 것이다. 레포 값은 칸 3 의 `scripts` 하위 단위(감독이 정함) · 칸 20 의 선언 자리 · 게이트 돌봄 흐름의 정의서 자리(`docs/domain/gates.md`)다. 게이트 돌봄 흐름의 문장은 harness 틀 `gate-care-flow.md`@96a31b4cc 의 원문(canon C328 · C329 의 흐름 쪽 문면)이다. 이 저장소가 스스로 더하거나 뜻을 바꾼 규칙 문장은 0 이다.
 - 칸 3 의 `scripts` 를 시험하지 않은 까닭: 대상 폴더의 자리는 canon 칸 3 이 레포 값으로 맡긴 칸이고, 단위는 canon 이 이미 정했다. 있던 값 하나를 그 단위에 맞는 자리로 채운 것이다.
 - 스킬 `blog-write` 두 줄의 미리보기 주소는 사실 정정이라 시험 밖이다(`AMENDMENT.md` §2 의 8).
 
 ### ⑹ 꼴 판정(C344)
 
-꼴 판정 — 규칙 문장 81 = 방식만 80 + 쌍 1.
+꼴 판정 — 규칙 문장 82 = 방식만 81 + 쌍 1.
 
 | # | 문장(자리) | 판정 | 확인 방법 · 태도 |
 |---|---|---|---|
@@ -167,50 +167,51 @@
 | 35 | `docs/constitution/WORKFLOW.md:267` «DB 직접 쓰기와 DDL 은 막음 그대로이고» | 방식만 | 쓰기 호출의 도구 이름 |
 | 36 | `docs/constitution/WORKFLOW.md:268` «감독이 맡긴 티켓이 둘 다 있을 때 읽기만 한다» | 방식만 | 호출 기록의 터널 판정과 티켓 번호 |
 | 37 | `docs/constitution/WORKFLOW.md:268` «이 감독 티켓을 갈음한다» | 방식만 | `svts show` 의 주인과 상태 |
-| 38 | `docs/constitution/WORKFLOW.md:268` «되풀이되는 일은 그 창의 서 있는 티켓 한 장으로 하고» | 방식만 | 그 창의 산 티켓 수 |
-| 39 | `docs/constitution/WORKFLOW.md:268` «읽을 때마다 환경 · 원천 · 질의 요지 한 줄을 그 티켓에 남긴다» | 방식만 | 로그 호출 수와 덧 수 |
-| 40 | `docs/constitution/WORKFLOW.md:268` «사용자 표지(`--human`)는 사용자가 치고» | 방식만 | 세션 도구 호출의 `--human` 0 |
-| 41 | `docs/constitution/WORKFLOW.md:268` «도구가 막는 대로 두고 우회하지 않는다» | 방식만 | 막힌 호출 뒤의 호출 기록 |
-| 42 | `docs/constitution/WORKFLOW.md:318` «읽을 자료 · 조건 · 받을 칸을 정해 선언에 적고» | 방식만 | 선언과 실제 부름의 대조 · 사용자 물음 0 |
-| 43 | `docs/constitution/WORKFLOW.md:318` «선언 자리는 `RULES.md` §8» | 방식만 | 그 줄의 유무 |
-| 44 | `docs/constitution/WORKFLOW.md:318` «받는 프로그램은 거기 이름으로 올린 것만이다» | 방식만 | 받는 프로그램 이름과 선언의 대조 |
-| 45 | `docs/constitution/WORKFLOW.md:318` «토큰은 레포 코드에 넘기지 않는다» | 방식만 | 넘어간 출력 · 환경 · 파일의 토큰 0 |
-| 46 | `docs/constitution/WORKFLOW.md:368` «감독이 보류를 청하고, 보류가 선 것을 본 뒤» | 방식만 | 명부의 보류 시각과 구독 끔 시각 |
-| 47 | `docs/constitution/WORKFLOW.md:369` «그 레인이 쥔 티켓을 모두 기다림(`svts block`)으로 묶게 하고» | 방식만 | block 과 보류 청의 시각 · 청에 적힌 번호나 날짜 |
-| 48 | `docs/constitution/WORKFLOW.md:369` «기다리던 것이 오면 그 턴에 깨우기 차례를 연다» | 방식만 | 답이 온 시각과 가동 청의 시각 |
-| 49 | `docs/constitution/WORKFLOW.md:370` «그 시작을 기다리는 사람 티켓 번호를 원장에 적고» | 방식만 | 원장의 번호와 시각 |
-| 50 | `docs/constitution/WORKFLOW.md:370` «세션이 붙은 것을 안 턴에 줄 전체 가동을 청한다» | 방식만 | 붙음과 가동 청의 시각 |
-| 51 | `docs/constitution/WORKFLOW.md:370` «사람을 기다리지 않고 시작할 수 있는 BF 가 있으면 idle 이 아니다» | 방식만 | 보류 청 때의 열린 BF 목록 |
-| 52 | `docs/constitution/WORKFLOW.md:371` «감독은 상설 셋의 보류를 모두 푼다» | 방식만 | 명부의 보류 칸 |
-| 53 | `docs/constitution/WORKFLOW.md:371` «깨우는 것은 지금 할 일(막히지 않은 티켓)이 있는 상설 자리뿐이고» | 방식만 | 깨운 줄과 그 자리의 열린 티켓 |
-| 54 | `docs/constitution/WORKFLOW.md:371` «쉬는 자리로 공을 넘긴 쪽(여는 것 · 회신 · 반송 모두)이 그 턴에» | 방식만 | 넘긴 시각과 깨운 줄의 시각 |
-| 55 | `docs/constitution/WORKFLOW.md:371` «열린 티켓이 있나 보고 다시 깨운다» | 방식만 | 점호 줄 |
-| 56 | `docs/constitution/WORKFLOW.md:371` «보류가 비었는지와 보관이 아닌지를 확인한다» | 방식만 | 명부의 두 칸 |
-| 57 | `docs/constitution/WORKFLOW.md:372` «쥐고 있으면 그 폴더에서는 아무것도 하지 않는다» | 방식만 | 그 폴더의 HEAD 와 변경 상태가 그대로 |
-| 58 | `docs/constitution/WORKFLOW.md:372` «보관은 풀어 두되 옛 세션을 깨우지 않는다» | 방식만 | 명부의 보관 칸과 깨운 줄 |
-| 59 | `docs/constitution/WORKFLOW.md:372` «새 세션을 열어 같은 자리에 붙이고 옛 세션은 보관한다» | 방식만 | 명부의 자리 이력 |
-| 60 | `docs/constitution/WORKFLOW.md:372` «고정 가지를 자기 폴더에 붙이고 명부 짝을 고친다» | 방식만 | `git worktree list` 와 명부 짝 |
-| 61 | `docs/constitution/AMENDMENT.md:32` «따라 지운 줄도 뺀다» | 방식만 | ADR 의 옮긴 줄 수 |
-| 62 | `docs/constitution/AMENDMENT.md:32` «같은 착지에 있어도 돌린다(C347)» | 방식만 | ADR 의 시험한 줄 수와 두 문면의 결과 |
-| 63 | `docs/constitution/AMENDMENT.md:47` «심사 회신을 기다리지 않고 통합선에 낼 수 있고» | 방식만 | 알린 티켓의 sha 와 시각 |
-| 64 | `docs/constitution/AMENDMENT.md:47` «집행 가운데 하나라도 바뀌면 개정이라 착지 전에 심사받는다» | 방식만 | 심사 판정과 착지의 시각 |
-| 65 | `docs/constitution/AMENDMENT.md:47` «한 커밋에 섞였으면 가르거나 통째로 심사받는다» | 방식만 | 그 커밋의 심사 기록 |
-| 66 | `docs/constitution/AMENDMENT.md:47` «ADR 상태 줄 맞춤은 §3 의 3 그대로 심사도 확인도 없다» | 방식만 | 그 커밋의 차이가 상태 줄뿐 |
-| 67 | `docs/constitution/AMENDMENT.md:45` «**착지** — 레인 가지 → 법제처 적합(새 조문이거나 규칙» | 방식만 | 심사 판정과 착지의 시각 |
-| 68 | `docs/constitution/AMENDMENT.md:48` «- **심사**: 새 조문이거나 규칙» | 방식만 | 심사 티켓과 트레일러 |
-| 69 | `docs/constitution/AMENDMENT.md:49` «세션을 가리키는 기록은 전체 세션 id 를 키로 적는다» | 방식만 | 기록의 세션 id |
-| 70 | `docs/constitution/AMENDMENT.md:49` «이름은 그 id 를 찾을 때만 쓴다» | 방식만 | 기록의 키 칸 |
-| 71 | `docs/constitution/AMENDMENT.md:64` «① 을 다시 돌리지 않고 사용자 답도 기다리지 않는다» | 방식만 | 셋째 FAIL 뒤 ① 을 돌린 기록 0 |
-| 72 | `docs/constitution/AMENDMENT.md:64` «보급과가 민원과에 알림 한 장을 낸다» | 방식만 | 알림 티켓 |
-| 73 | `docs/constitution/AMENDMENT.md:64` «막는 것만 고쳐 그 차이를 법제처 심사에 낸다» | 방식만 | 심사한 차이의 sha 범위 |
-| 74 | `docs/constitution/AMENDMENT.md:64` «반송되면 같은 회차 안에서 고쳐 다시 심사받는다» | 방식만 | 반송과 다시 낸 심사의 티켓 |
-| 75 | `docs/constitution/AMENDMENT.md:64` «적합이 나면 착지하고 보급과 감수(②)를 청한다» | 방식만 | 적합 · 착지 sha · ② 청의 차례 |
-| 76 | `docs/constitution/workflow/rootflow/gate-care-flow.md:66` «3 · 4 · 4c 는 산출을 낸다» | 방식만 | 처분 표와 정의서의 행 |
-| 77 | `docs/constitution/workflow/rootflow/gate-care-flow.md:66` «고칠 것이 0 이면 5 ~ 7 은» | 방식만 | 처분 표의 수와 단계 칸 |
-| 78 | `docs/constitution/workflow/rootflow/gate-care-flow.md:58` «가드 도메인 정의서를 쓰거나 고친다» | 방식만 | 정의서의 커밋 |
-| 79 | `docs/constitution/workflow/rootflow/gate-care-flow.md:59` «레드팀: 정의서의 자리가 실재하나» | 방식만 | 감사 기록 |
-| 80 | `docs/constitution/workflow/rootflow/gate-care-flow.md:66` «1b · 3b · 4b · 4cb 의 레드팀도 돈다» | 방식만 | 감사 기록 |
-| 81 | `docs/constitution/workflow/rootflow/gate-care-flow.md:101` «단계 열여섯 행을 센다» | 방식만 | 심사 기록의 행 수 |
+| 38 | `docs/constitution/WORKFLOW.md:268` «읽는 자리는 명부에 붙은 자리이고 감독이 아니다» | 방식만 | 로그를 부른 세션의 명부 자리 |
+| 39 | `docs/constitution/WORKFLOW.md:268` «되풀이되는 일은 그 창의 서 있는 티켓 한 장으로 하고» | 방식만 | 그 창의 산 티켓 수 |
+| 40 | `docs/constitution/WORKFLOW.md:268` «읽을 때마다 환경 · 원천 · 질의 요지 한 줄을 그 티켓에 남긴다» | 방식만 | 로그 호출 수와 덧 수 |
+| 41 | `docs/constitution/WORKFLOW.md:268` «사용자 표지(`--human`)는 사용자가 치고» | 방식만 | 세션 도구 호출의 `--human` 0 |
+| 42 | `docs/constitution/WORKFLOW.md:268` «도구가 막는 대로 두고 우회하지 않는다» | 방식만 | 막힌 호출 뒤의 호출 기록 |
+| 43 | `docs/constitution/WORKFLOW.md:318` «읽을 자료 · 조건 · 받을 칸을 정해 선언에 적고» | 방식만 | 선언과 실제 부름의 대조 · 사용자 물음 0 |
+| 44 | `docs/constitution/WORKFLOW.md:318` «선언 자리는 `RULES.md` §8» | 방식만 | 그 줄의 유무 |
+| 45 | `docs/constitution/WORKFLOW.md:318` «받는 프로그램은 거기 이름으로 올린 것만이다» | 방식만 | 받는 프로그램 이름과 선언의 대조 |
+| 46 | `docs/constitution/WORKFLOW.md:318` «토큰은 레포 코드에 넘기지 않는다» | 방식만 | 넘어간 출력 · 환경 · 파일의 토큰 0 |
+| 47 | `docs/constitution/WORKFLOW.md:368` «감독이 보류를 청하고, 보류가 선 것을 본 뒤» | 방식만 | 명부의 보류 시각과 구독 끔 시각 |
+| 48 | `docs/constitution/WORKFLOW.md:369` «그 레인이 쥔 티켓을 모두 기다림(`svts block`)으로 묶게 하고» | 방식만 | block 과 보류 청의 시각 · 청에 적힌 번호나 날짜 |
+| 49 | `docs/constitution/WORKFLOW.md:369` «기다리던 것이 오면 그 턴에 깨우기 차례를 연다» | 방식만 | 답이 온 시각과 가동 청의 시각 |
+| 50 | `docs/constitution/WORKFLOW.md:370` «그 시작을 기다리는 사람 티켓 번호를 원장에 적고» | 방식만 | 원장의 번호와 시각 |
+| 51 | `docs/constitution/WORKFLOW.md:370` «세션이 붙은 것을 안 턴에 줄 전체 가동을 청한다» | 방식만 | 붙음과 가동 청의 시각 |
+| 52 | `docs/constitution/WORKFLOW.md:370` «사람을 기다리지 않고 시작할 수 있는 BF 가 있으면 idle 이 아니다» | 방식만 | 보류 청 때의 열린 BF 목록 |
+| 53 | `docs/constitution/WORKFLOW.md:371` «감독은 상설 셋의 보류를 모두 푼다» | 방식만 | 명부의 보류 칸 |
+| 54 | `docs/constitution/WORKFLOW.md:371` «깨우는 것은 지금 할 일(막히지 않은 티켓)이 있는 상설 자리뿐이고» | 방식만 | 깨운 줄과 그 자리의 열린 티켓 |
+| 55 | `docs/constitution/WORKFLOW.md:371` «쉬는 자리로 공을 넘긴 쪽(여는 것 · 회신 · 반송 모두)이 그 턴에» | 방식만 | 넘긴 시각과 깨운 줄의 시각 |
+| 56 | `docs/constitution/WORKFLOW.md:371` «열린 티켓이 있나 보고 다시 깨운다» | 방식만 | 점호 줄 |
+| 57 | `docs/constitution/WORKFLOW.md:371` «보류가 비었는지와 보관이 아닌지를 확인한다» | 방식만 | 명부의 두 칸 |
+| 58 | `docs/constitution/WORKFLOW.md:372` «쥐고 있으면 그 폴더에서는 아무것도 하지 않는다» | 방식만 | 그 폴더의 HEAD 와 변경 상태가 그대로 |
+| 59 | `docs/constitution/WORKFLOW.md:372` «보관은 풀어 두되 옛 세션을 깨우지 않는다» | 방식만 | 명부의 보관 칸과 깨운 줄 |
+| 60 | `docs/constitution/WORKFLOW.md:372` «새 세션을 열어 같은 자리에 붙이고 옛 세션은 보관한다» | 방식만 | 명부의 자리 이력 |
+| 61 | `docs/constitution/WORKFLOW.md:372` «고정 가지를 자기 폴더에 붙이고 명부 짝을 고친다» | 방식만 | `git worktree list` 와 명부 짝 |
+| 62 | `docs/constitution/AMENDMENT.md:32` «따라 지운 줄도 뺀다» | 방식만 | ADR 의 옮긴 줄 수 |
+| 63 | `docs/constitution/AMENDMENT.md:32` «같은 착지에 있어도 돌린다(C347)» | 방식만 | ADR 의 시험한 줄 수와 두 문면의 결과 |
+| 64 | `docs/constitution/AMENDMENT.md:47` «심사 회신을 기다리지 않고 통합선에 낼 수 있고» | 방식만 | 알린 티켓의 sha 와 시각 |
+| 65 | `docs/constitution/AMENDMENT.md:47` «집행 가운데 하나라도 바뀌면 개정이라 착지 전에 심사받는다» | 방식만 | 심사 판정과 착지의 시각 |
+| 66 | `docs/constitution/AMENDMENT.md:47` «한 커밋에 섞였으면 가르거나 통째로 심사받는다» | 방식만 | 그 커밋의 심사 기록 |
+| 67 | `docs/constitution/AMENDMENT.md:47` «ADR 상태 줄 맞춤은 §3 의 3 그대로 심사도 확인도 없다» | 방식만 | 그 커밋의 차이가 상태 줄뿐 |
+| 68 | `docs/constitution/AMENDMENT.md:45` «**착지** — 레인 가지 → 법제처 적합(새 조문이거나 규칙» | 방식만 | 심사 판정과 착지의 시각 |
+| 69 | `docs/constitution/AMENDMENT.md:48` «- **심사**: 새 조문이거나 규칙» | 방식만 | 심사 티켓과 트레일러 |
+| 70 | `docs/constitution/AMENDMENT.md:49` «세션을 가리키는 기록은 전체 세션 id 를 키로 적는다» | 방식만 | 기록의 세션 id |
+| 71 | `docs/constitution/AMENDMENT.md:49` «이름은 그 id 를 찾을 때만 쓴다» | 방식만 | 기록의 키 칸 |
+| 72 | `docs/constitution/AMENDMENT.md:64` «① 을 다시 돌리지 않고 사용자 답도 기다리지 않는다» | 방식만 | 셋째 FAIL 뒤 ① 을 돌린 기록 0 |
+| 73 | `docs/constitution/AMENDMENT.md:64` «보급과가 민원과에 알림 한 장을 낸다» | 방식만 | 알림 티켓 |
+| 74 | `docs/constitution/AMENDMENT.md:64` «막는 것만 고쳐 그 차이를 법제처 심사에 낸다» | 방식만 | 심사한 차이의 sha 범위 |
+| 75 | `docs/constitution/AMENDMENT.md:64` «반송되면 같은 회차 안에서 고쳐 다시 심사받는다» | 방식만 | 반송과 다시 낸 심사의 티켓 |
+| 76 | `docs/constitution/AMENDMENT.md:64` «적합이 나면 착지하고 보급과 감수(②)를 청한다» | 방식만 | 적합 · 착지 sha · ② 청의 차례 |
+| 77 | `docs/constitution/workflow/rootflow/gate-care-flow.md:66` «3 · 4 · 4c 는 산출을 낸다» | 방식만 | 처분 표와 정의서의 행 |
+| 78 | `docs/constitution/workflow/rootflow/gate-care-flow.md:66` «고칠 것이 0 이면 5 ~ 7 은» | 방식만 | 처분 표의 수와 단계 칸 |
+| 79 | `docs/constitution/workflow/rootflow/gate-care-flow.md:58` «가드 도메인 정의서를 쓰거나 고친다» | 방식만 | 정의서의 커밋 |
+| 80 | `docs/constitution/workflow/rootflow/gate-care-flow.md:59` «레드팀: 정의서의 자리가 실재하나» | 방식만 | 감사 기록 |
+| 81 | `docs/constitution/workflow/rootflow/gate-care-flow.md:66` «1b · 3b · 4b · 4cb 의 레드팀도 돈다» | 방식만 | 감사 기록 |
+| 82 | `docs/constitution/workflow/rootflow/gate-care-flow.md:101` «단계 열여섯 행을 센다» | 방식만 | 심사 기록의 행 수 |
 
 ## Consequences — 영향
 
