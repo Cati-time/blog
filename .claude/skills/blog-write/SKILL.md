@@ -113,7 +113,7 @@ npm run build          # 토큰 → 글 → 타입 검사 → 빌드
 localci gate           # 게이트(build · 가드) — 미리보기 dev 서버는 로컬 CI 큐로(WORKFLOW 칸 15 V1)
 ```
 
-미리보기: `http://localhost:4321/blog/posts/<slug>/` — 초안도 로컬에서는 보인다. 사용자에게 **원본과 나란히 열어 비교**해 보라고 권한다.
+미리보기: `<서버 주소>/blog/posts/<slug>/` — 서버 주소는 띄운 서버가 알려 준 값이다(`npx astro dev status` 로도 본다). 레인 미리보기 대역은 3310 ~ 3319(WORKFLOW 칸 15 V1)이고, 앱 미리보기(`.claude/launch.json`)는 지금 4321 로 뜬다. 초안도 로컬에서는 보인다. 사용자에게 **원본과 나란히 열어 비교**해 보라고 권한다.
 
 ### 7. 커밋 · 발행
 
@@ -135,6 +135,6 @@ git add src/content/blog/<slug> && git commit -m "post: <제목>"
 - 걷어낸 스타일: style N · class N · 껍데기 태그 N    뺀 요소: script N …
 - 이미지: 복사 N (설명 없음 N — 제안: "…")
 - 검사: 오류 0 · 경고 N  — 결정이 필요한 것: (사설 IP·이메일·로컬 링크 …)
-- 미리보기: http://localhost:4321/blog/posts/<slug>/
+- 미리보기: <띄운 서버가 알려 준 주소>/blog/posts/<slug>/
 - 다음: 커밋 완료, PR 만 올리면 됩니다 / "발행" 이라고 하시면 초안을 해제합니다
 ```
