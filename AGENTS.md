@@ -1,3 +1,5 @@
+> ⚠ 헌법과 다름 — 일부 줄이 «행동 한 줄 + 주소» 꼴이 아니다 · canon 0.47.0 `WORKFLOW.md` §0 규칙 14(C208) · 줄일 목록 `docs/constitution/RULES.md` §5 의 C208 행 · 다시 쓸 때 고친다
+
 ## Development
 
 dev 서버는 직접 띄우지 않고 로컬 CI 큐로 띄운다(전역 규칙 · WORKFLOW 칸 15 V1 · 포트 3310 ~ 3319). 손으로 볼 때만 `astro dev --background` · `astro dev stop` · `astro dev status` · `astro dev logs`.
