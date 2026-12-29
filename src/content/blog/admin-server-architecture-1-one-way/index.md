@@ -69,7 +69,7 @@ service 폴더 안에는 usecase 가 있습니다. 인터페이스 29개와 구�
 | **usecase** | 도메인 객체(엔티티 · 값 객체)만 받고 돌려주며 업무 규칙을 판단 | repository · 트랜잭션 · 다른 서비스 호출 |
 | **service** | repository 에서 읽어 usecase 에 넘기고 결과를 저장, 트랜잭션과 다른 서비스 호출 | — |
 
-DDD 의 말로 하면 usecase 는 도메인 서비스에 가깝습니다. 폴더는 service 아래에 있지만 규칙 문서는 usecase 를 도메인 계층으로 읽습니다. 방향 가드만 아직 폴더 이름대로 service 로 읽습니다.
+DDD 용어로 하면 usecase 는 도메인 서비스에 가깝습니다. 폴더는 service 아래에 있지만 규칙 문서는 usecase 를 도메인 계층으로 간주합니다. 방향 가드만 아직 폴더 이름대로 service 로 인식합니다.
 
 ### 배너에서 먼저 옮겨 봤다
 

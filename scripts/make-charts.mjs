@@ -1234,7 +1234,7 @@ const W = 600;
 		b += no(ny + 30, 'controller 가 repository · domain 을 바로 쓰기');
 		b += text(16, ny + 56, '설정 · 보안 · 로깅(107)은 계층 밖 — 가드가 분석하지 않고 리뷰로 본다', { size: 11.5, fill: C.muted });
 		out(dir1 + 'layers.svg',
-			svg(W, H, '어드민 서버의 계층', '자바 파일 1,418개 기준. controller(442) → service(524, usecase 포함) → repository(88) → domain(138) 순서로 아래로만 의존하고, service 는 domain 을 바로 써도 된다. client(60)는 다른 서비스로 가는 어댑터로 service 와 같은 높이에 있고, exception 리프(59)은 오류 코드 · 예외로 모든 계층이 쓸 수 있지만 다른 계층을 부르지 않는다. 위로 가는 의존과 controller 가 repository · domain 을 바로 쓰는 것은 금지다. 설정 · 보안 · 로깅 107개는 계층 밖이라 가드가 분석하지 않는다.', b));
+			svg(W, H, '어드민 서버의 계층', '자바 파일 1,418개 기준. controller(442) → service(524, usecase 포함) → repository(88) → domain(138) 순서로 아래로만 의존하고, service 는 domain 을 바로 써도 된다. client(60)는 다른 서비스로 가는 어댑터로 service 와 같은 높이에 있고, exception 리프(59)는 오류 코드 · 예외로 모든 계층이 쓸 수 있지만 다른 계층을 부르지 않는다. 위로 가는 의존과 controller 가 repository · domain 을 바로 쓰는 것은 금지다. 설정 · 보안 · 로깅 107개는 계층 밖이라 가드가 분석하지 않는다.', b));
 	}
 
 	// 24. 거꾸로 가던 의존 19건
