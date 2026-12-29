@@ -1,11 +1,11 @@
 ---
 title: '어드민 서버 아키텍처 ① — 의존은 아래로만'
 description: 'AI 에이전트가 코드를 많이 쓰는 어드민 서버의 지금 구조입니다. controller → service → repository → domain 한 방향 계층, DTO 를 controller 에서 바꾸는 이유, usecase 와 service 의 경계, DDD 를 어디까지 쓰는지.'
-pubDate: 2026-11-08
+pubDate: 2026-12-29
 category: architecture
 platform: backend
 tags: ['backend', 'spring', 'architecture', 'layered-architecture', 'ddd', 'ai-agent']
-draft: true
+draft: false
 ---
 
 > **어드민 서버 아키텍처 시리즈**
