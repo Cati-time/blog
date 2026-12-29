@@ -1191,13 +1191,13 @@ const W = 600;
 		const H = 560;
 		let b = `<defs>${marker('a-g', GREEN)}${marker('a-gray', GRAY)}</defs>`;
 		b += text(16, 30, '어드민 서버의 계층', { size: 18, fill: C.text, weight: 700 });
-		b += text(16, 50, '의존은 아래로만 · 괄호는 파일 수(자바 파일 1,321개 기준)', { size: 12, fill: C.subtle });
+		b += text(16, 50, '의존은 아래로만 · 괄호는 파일 수(자바 파일 1,418개 기준)', { size: 12, fill: C.subtle });
 		const L = 16, LW = 340, LH = 70, GAP = 30;
 		const rows = [
-			['controller (412)', 'HTTP 입출력 · 요청 검증 · 요청 → 서비스 DTO 변환', 'top', GRAY],
-			['service (476)', '업무 흐름 조율 · 트랜잭션 경계 · 엔티티 ↔ DTO', 'feature', BLUE],
-			['repository (82)', 'JPA · QueryDSL 로 저장 · 조회', 'module', GREEN],
-			['domain (127)', '엔티티 · 값 · 도메인 규칙 · 도메인 예외', 'io', ORANGE],
+			['controller (442)', 'HTTP 입출력 · 요청 검증 · 요청 → 서비스 DTO 변환', 'top', GRAY],
+			['service (524)', '업무 흐름 조율 · 트랜잭션 경계 · 엔티티 ↔ DTO', 'feature', BLUE],
+			['repository (88)', 'JPA · QueryDSL 로 저장 · 조회', 'module', GREEN],
+			['domain (138)', '엔티티 · 값 · 도메인 규칙', 'io', ORANGE],
 		];
 		const Y0 = 80;
 		rows.forEach(([n, s, k, st], i) => {
@@ -1213,14 +1213,18 @@ const W = 600;
 		b += text(L + 282, sy + 27, 'usecase 포함', { size: 11, anchor: 'middle', fill: BLUE, weight: 700 });
 		// client — service 와 같은 높이
 		b += box(392, sy, 192, LH, tint.feature, BLUE, { dash: '6 4' });
-		b += text(408, sy + 28, 'client (63)', { size: 14, fill: C.text, weight: 700 });
+		b += text(408, sy + 28, 'client (60)', { size: 14, fill: C.text, weight: 700 });
 		b += text(408, sy + 50, '다른 서비스로 가는 어댑터', { size: 11.5, fill: C.muted });
 		b += arrow(L + LW + 2, sy + LH / 2, 388, sy + LH / 2, GREEN, 'a-g');
-		// exception 잎
+		// exception 리프
 		const ey = Y0 + 3 * (LH + GAP);
+		// service → domain — 건너뛰어도 되는 길
+		b += `<path d="M${L + LW + 1},${sy + LH - 12} H374 V${ey + 14} H${L + LW + 4}" fill="none" stroke="${GREEN}" stroke-width="1.8" marker-end="url(#a-g)"/>`;
+		b += text(384, sy + LH + 62, 'service 는 domain 을', { size: 12, fill: C.muted });
+		b += text(384, sy + LH + 78, '바로 써도 된다', { size: 12, fill: C.muted });
 		b += box(392, ey, 192, LH, tint.core, GRAY, { dash: '4 3' });
-		b += text(408, ey + 28, 'exception 잎 (59)', { size: 14, fill: C.text, weight: 700 });
-		b += text(408, ey + 50, '오류 코드 · 예외 — 아무도 안 부름', { size: 11.5, fill: C.muted });
+		b += text(408, ey + 28, 'exception 리프 (59)', { size: 14, fill: C.text, weight: 700 });
+		b += text(408, ey + 50, '계층을 부르지 않는 오류 코드', { size: 11.5, fill: C.muted });
 		b += arrow(L + LW + 2, ey + LH / 2, 388, ey + LH / 2, GRAY, 'a-gray', '4 3');
 		b += text(488, ey - 10, '모든 계층이 쓸 수 있다', { size: 11, anchor: 'middle', fill: C.muted });
 		// 금지
@@ -1228,18 +1232,18 @@ const W = 600;
 		const no = (y, s) => xmark(25, y - 4) + text(42, y, s, { size: 12, fill: C.text });
 		b += no(ny + 6, '위로 가는 의존 — domain → service, client → controller 등');
 		b += no(ny + 30, 'controller 가 repository · domain 을 바로 쓰기');
-		b += text(16, ny + 56, '설정 · 보안 · 로깅(102)은 계층 밖 — 가드가 분석하지 않고 리뷰로 본다', { size: 11.5, fill: C.muted });
+		b += text(16, ny + 56, '설정 · 보안 · 공통 유틸 등(107)은 계층 밖 — 가드가 검사하지 않아 리뷰로 본다', { size: 11.5, fill: C.muted });
 		out(dir1 + 'layers.svg',
-			svg(W, H, '어드민 서버의 계층', '자바 파일 1,321개 기준. controller(412) → service(476, usecase 포함) → repository(82) → domain(127) 순서로 아래로만 의존한다. client(63)는 다른 서비스로 가는 어댑터로 service 와 같은 높이에 있고, exception 잎(59)은 오류 코드 · 예외로 모든 계층이 쓸 수 있지만 다른 계층을 부르지 않는다. 위로 가는 의존과 controller 가 repository · domain 을 바로 쓰는 것은 금지다. 설정 · 보안 · 로깅 102개는 계층 밖이라 가드가 분석하지 않는다.', b));
+			svg(W, H, '어드민 서버의 계층', '자바 파일 1,418개 기준. controller(442) → service(524, usecase 포함) → repository(88) → domain(138) 순서로 아래로만 의존하고, service 는 domain 을 바로 써도 된다. client(60)는 다른 서비스로 가는 어댑터로 service 와 같은 레벨에 있고, exception 리프(59)는 오류 코드 · 예외로 모든 계층이 쓸 수 있지만 다른 계층을 부르지 않는다. 위로 가는 의존과 controller 가 repository · domain 을 바로 쓰는 것은 금지다. 설정 · 보안 · 공통 유틸 등 107개는 계층 밖이라 가드가 검사하지 않는다.', b));
 	}
 
 	// 24. 거꾸로 가던 의존 19건
 	{
 		const data = [
 			['domain → service', 9, '조율 코드가 domain 에 있었다'],
-			['domain → client', 6, '같은 조율 코드가 바깥도 불렀다'],
+			['domain → client', 6, '같은 조율 코드가 외부도 불렀다'],
 			['service → controller', 3, '서비스 DTO 가 요청 클래스를 받았다'],
-			['client → controller', 1, '바깥 응답이 화면 응답 클래스를 썼다'],
+			['client → controller', 1, '외부로 보내는 응답이 화면 응답 클래스를 썼다'],
 		];
 		const H = 330, L = 168, max = 10, pw = 250;
 		let b = text(16, 30, '거꾸로 가던 의존 19건 → 0', { size: 18, fill: C.text, weight: 700 });
@@ -1255,19 +1259,19 @@ const W = 600;
 		b += `<line x1="16" x2="${W - 16}" y1="292" y2="292" stroke="${C.grid}"/>`;
 		b += text(16, 316, '같은 날 controller → domain 직접 참조 49곳도 정리 — 대부분 오류 코드 enum · 안 쓰는 import', { size: 11.5, fill: C.muted });
 		out(dir2 + 'reverse-imports.svg',
-			svg(W, H, '거꾸로 가던 의존 19건', '계층 규칙과 가드를 넣은 날 정리한 거꾸로 가던 의존 19건. domain → service 9건과 domain → client 6건은 domain 패키지에 있던 조율 코드 때문이었고, service → controller 3건은 서비스 DTO 가 controller 요청 클래스를 받아서, client → controller 1건은 바깥 응답이 화면 응답 클래스를 써서 생겼다. 지금 가드 위반은 0이다. 같은 날 controller 가 domain 을 바로 참조하던 49곳도 정리했는데 대부분 오류 코드 enum 과 안 쓰는 import 였다.', b));
+			svg(W, H, '거꾸로 가던 의존 19건', '계층 규칙과 가드를 넣은 날 정리한 거꾸로 가던 의존 19건. domain → service 9건과 domain → client 6건은 domain 패키지에 있던 조율 코드 때문이었고, service → controller 3건은 서비스 DTO 가 controller 요청 클래스를 받아서, client → controller 1건은 외부로 보내는 응답이 화면 응답 클래스를 써서 생겼다. 지금 가드 위반은 0이다. 같은 날 controller 가 domain 을 바로 참조하던 49곳도 정리했는데 대부분 오류 코드 enum 과 안 쓰는 import 였다.', b));
 	}
 
 	// 25. AI 공동 작성 커밋과 규칙이 들어온 때
 	{
-		const data = [['6월', 17, ['코딩 규약']], ['7월', 2], ['8월', 13], ['9월', 2], ['10월', 76, ['규칙 문서', '첫 규칙 · 가드']], ['11월', 24, ['8일까지']]];
+		const data = [['6월', 17, ['코딩 규약']], ['7월', 2], ['8월', 13], ['9월', 2], ['10월', 76, ['규칙 문서', '첫 규칙 · 가드']], ['11월', 151, ['usecase 경계', '도메인 구조']], ['12월', 88, ['22일까지']]];
 		const H = 380, L = 48, R = 16, T = 100, B = 44;
-		const pw = W - L - R, ph = H - T - B, max = 80;
+		const pw = W - L - R, ph = H - T - B, max = 200;
 		const y = (v) => T + ph - (v / max) * ph;
 		const step = pw / data.length, bw = step - 24;
 		let b = text(16, 30, 'AI 공동 작성 커밋 — 달마다', { size: 18, fill: C.text, weight: 700 });
 		b += text(16, 50, '2026년 · 커밋에 AI 공동 작성 표시가 있는 것만 · 표시 없는 AI 작업은 빠짐', { size: 12, fill: C.subtle });
-		for (const g of [0, 20, 40, 60, 80]) {
+		for (const g of [0, 60, 120]) {
 			b += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="${C.grid}" stroke-width="1"/>`;
 			b += text(L - 6, y(g) + 4, String(g), { size: 12, anchor: 'end', fill: C.subtle });
 		}
@@ -1280,7 +1284,7 @@ const W = 600;
 			(ev ?? []).forEach((line, k) => (b += text(cx, top + 12 + k * 14, line, { size: 11.5, anchor: 'middle', fill: C.muted })));
 		});
 		out(dir3 + 'ai-commits.svg',
-			svg(W, H, 'AI 공동 작성 커밋 — 달마다', '2026년 어드민 서버에서 AI 공동 작성 표시가 있는 커밋 수. 6월 17(첫 AI 커밋과 같은 날 코딩 규약 문서), 7월 2, 8월 13, 9월 2, 10월 76(규칙 문서 뼈대, 첫 규칙과 가드), 11월 8일까지 24. 모두 134개이고, 표시 없는 AI 작업은 빠져 있다.', b));
+			svg(W, H, 'AI 공동 작성 커밋 — 달마다', '2026년 어드민 서버에서 AI 공동 작성 표시가 있는 커밋 수. 6월 17(첫 AI 커밋과 같은 날 코딩 규약 문서), 7월 2, 8월 13, 9월 2, 10월 76(규칙 문서 뼈대, 첫 규칙과 가드), 11월 151(usecase 경계, 도메인 구조 규칙), 12월 22일까지 88. 모두 349개이고, 표시 없는 AI 작업은 빠져 있다.', b));
 	}
 }
 
