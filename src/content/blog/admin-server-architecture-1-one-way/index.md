@@ -21,9 +21,9 @@ draft: true
 
 시리즈에 나오는 «지금» 숫자는 모두 2026년 12월 22일의 통합 브랜치에서 센 값입니다. 이 글은 지금의 구조와 그 이유를, [②편](../admin-server-architecture-2-what-went-wrong/) 은 거꾸로 가던 의존과 그것을 고친 사례를, [③편](../admin-server-architecture-3-how-we-moved/) 은 규칙 문서에 규칙이 하나도 없던 때부터 가드가 생기기까지를 다룹니다.
 
-## 네 계층과 의존 방향
+## 계층과 의존 방향
 
-![어드민 서버의 계층. 자바 파일 1,418개 기준으로 controller(442) → service(524, usecase 포함) → repository(88) → domain(138) 순서로 아래로만 의존하고, service 는 domain 을 바로 써도 된다. client(60)는 다른 서비스로 가는 어댑터로 service 와 같은 높이에 있고, exception 리프(59)은 모든 계층이 쓰지만 다른 계층을 부르지 않는다. 위로 가는 의존과 controller 가 repository · domain 을 바로 쓰는 것은 금지다](./layers.svg)
+![어드민 서버의 계층. 자바 파일 1,418개 기준으로 controller(442) → service(524, usecase 포함) → repository(88) → domain(138) 순서로 아래로만 의존하고, service 는 domain 을 바로 써도 된다. client(60)는 다른 서비스로 가는 어댑터로 service 와 같은 높이에 있고, exception 리프(59)는 모든 계층이 쓰지만 다른 계층을 부르지 않는다. 위로 가는 의존과 controller 가 repository · domain 을 바로 쓰는 것은 금지다](./layers.svg)
 
 | 계층 | 파일 | 하는 일 |
 | --- | --- | --- |
@@ -32,19 +32,19 @@ draft: true
 | **repository** | 88 | 저장과 조회(JpaRepository · QueryDSL) |
 | **domain** | 138 | 엔티티, 값, 도메인 규칙(어긋나면 예외를 던진다) |
 
-계층이 아닌 곳이 셋 더 있습니다.
+이 밖에 계층이 아닌 곳은 아래와 같습니다.
 
 - **client**(60): 다른 내부 서비스를 부르는 어댑터입니다. service 와 같은 높이에 있고, service 가 부릅니다.
 - **exception 리프**(59): 오류 코드와 예외 타입입니다. 모든 계층이 쓸 수 있지만, 이 리프는 어떤 계층도 부르지 않습니다. 리프를 따로 둔 이유는 [②편](../admin-server-architecture-2-what-went-wrong/) 에 있습니다.
 - **계층 밖**(107): 설정, 보안, 로깅입니다. 가드가 방향을 분석하지 않고 리뷰로 봅니다.
 
-규칙은 한 문장입니다. **계층 의존은 아래로만 갑니다.** 위로 가는 것과, controller 가 service 를 건너뛰고 repository 나 domain 을 바로 쓰는 것은 금지입니다. 반면 service 가 domain 을 바로 쓰는 것은 허용합니다. service 는 엔티티를 DTO 로 바꾸는 일을 맡아 domain 을 바로 참조합니다.
+규칙은 이렇습니다. **계층 의존은 아래로만 갑니다.** 위로 가는 것과, controller 가 service 를 건너뛰고 repository 나 domain 을 바로 쓰는 것은 금지입니다. 반면 service 가 domain 을 바로 쓰는 것은 허용합니다. service 는 엔티티를 DTO 로 바꾸는 일을 맡아 domain 을 바로 참조합니다.
 
-왜 한 방향일까요. 화살표가 한쪽으로만 흐르면 아래 계층을 바꿀 때 영향이 위로만 퍼집니다. 위를 바꿀 때는 아래가 모릅니다. 양쪽으로 흐르면 어디를 고쳐도 반대쪽을 같이 봐야 합니다. 이 저장소는 AI 에이전트가 코드를 많이 쓰는 곳이라, «조심해서 쓰겠지» 대신 규칙으로 막아 둡니다. 이 생각은 [왜 아키텍처인가](../why-architecture-in-ai-era/) 에 더 자세히 적었습니다.
+왜 한 방향일까요. 화살표가 한쪽으로만 흐르면 아래 계층을 바꿀 때 영향이 위로만 퍼지고, 위를 바꿀 때는 아래가 모릅니다. 양쪽으로 흐르면 어디를 고쳐도 반대쪽을 같이 봐야 합니다. 이 저장소는 AI 에이전트가 코드를 많이 쓰는 곳이라, «조심해서 쓰겠지» 대신 규칙으로 막아 둡니다. 이 생각은 [왜 아키텍처인가](../why-architecture-in-ai-era/) 에 더 자세히 적었습니다.
 
 ## 요청 객체는 어디서 서비스 DTO 로 바꾸나
 
-규칙에는 한 줄이 더 있습니다. **요청 객체를 서비스 DTO 로 바꾸는 일은 controller 쪽이 맡고, 서비스 DTO 는 controller 의 요청 타입을 받지 않습니다.**
+규칙에는 이런 줄도 있습니다. **요청 객체를 서비스 DTO 로 바꾸는 일은 controller 쪽이 맡고, 서비스 DTO 는 controller 의 요청 타입을 받지 않습니다.**
 
 ```java
 // controller 쪽 요청 클래스가 스스로 서비스 DTO 로 바뀐다
@@ -97,7 +97,7 @@ public Banner create(Long characterId, Long min, Long max) {
 }
 ```
 
-옮기고 나니 규칙 테스트에 repository mock 이 필요 없어졌습니다. 도메인 객체를 만들어 넘기면 됩니다. 트랜잭션 위치를 다시 보면서, 다른 서비스를 부르는 이미지 업로드도 트랜잭션을 열기 전에 끝내도록 바꿨습니다. API 와 오류 코드는 그대로입니다.
+옮기고 나니 규칙 테스트에 repository mock 이 필요 없어졌고, 도메인 객체를 만들어 넘기게 되었습니다. 트랜잭션 위치를 다시 보면서, 다른 서비스를 부르는 이미지 업로드도 트랜잭션을 열기 전에 끝내도록 바꿨습니다. API 와 오류 코드는 그대로입니다.
 
 대가도 있습니다. usecase 셋을 옮기는 데 테스트까지 20개 파일이 바뀌었고, 874줄이 늘고 582줄이 줄었습니다. 저장 순서와 조회 횟수처럼 usecase 안에 있던 것을 service 쪽 테스트로 다시 확인해야 했습니다.
 
@@ -119,7 +119,7 @@ public Banner create(Long characterId, Long min, Long max) {
 
 ## 정리
 
-- 계층은 controller → service → repository → domain 넷이고, **의존은 아래로만** 갑니다. client 는 service 옆, 오류 코드는 모두가 쓰지만 스스로는 어떤 계층도 부르지 않는 리프에 둡니다.
+- 계층은 controller → service → repository → domain 이고, **의존은 아래로만** 갑니다. client 는 service 옆, 오류 코드는 모두가 쓰지만 스스로는 어떤 계층도 부르지 않는 리프에 둡니다.
 - 요청 → 서비스 DTO 변환은 **controller 쪽** 이 합니다. 서비스 DTO 가 요청 타입을 받으면 거꾸로 가는 의존이 됩니다.
 - usecase 는 도메인 객체로 업무 규칙만 판단하고, repository · 트랜잭션 · 다른 서비스 호출은 service 가 맡습니다. **경계는 정했지만 옛 코드는 아직 다 옮기지 못했습니다.**
 - 애그리거트는 지금 코드를 표로 적어 둔 단계입니다. 경계와 불변식은 도메인을 알게 된 만큼 채웁니다.
