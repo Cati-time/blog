@@ -1,5 +1,5 @@
 ---
-title: '안드로이드 아키텍처 ③ — 어떻게 옮겨 왔나'
+title: '안드로이드 앱 아키텍처 ③ — 출시를 멈추지 않고 구조 옮기기'
 description: 'UseCase 를 직접 부르던 화면에서 module Store 가 SSOT 를 관리하는 구조까지, 한 화면 · 한 도메인씩 AI 에이전트와 Business Flow · Subflow 로 옮긴 과정과 규칙이 검사가 되기까지를 저장소의 숫자와 커밋으로 봅니다.'
 pubDate: 2026-10-13
 category: architecture
@@ -8,8 +8,8 @@ tags: ['android', 'architecture', 'business-flow', 'subflow', 'refactoring', 'ai
 draft: false
 ---
 
-> **안드로이드 아키텍처 시리즈**
-> [① 지금의 구조 — SSOT 는 한 곳에](../android-architecture-1-one-truth/) · [② 새로 만들고 고치기](../android-architecture-2-build-and-fix/) · ③ 어떻게 옮겨 왔나 — Subflow 로 (이 글)
+> **안드로이드 앱 아키텍처 시리즈**
+> [① 왜 SSOT 를 한 곳에 두나](../android-architecture-1-one-truth/) · [② 기능 추가와 버그 수정이 어떻게 달라졌나](../android-architecture-2-build-and-fix/) · ③ 출시를 멈추지 않고 구조 옮기기 (이 글)
 
 ## 한 줄로
 

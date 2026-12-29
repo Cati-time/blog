@@ -1,5 +1,5 @@
 ---
-title: '안드로이드 아키텍처 ① — SSOT 는 한 곳에'
+title: '안드로이드 앱 아키텍처 ① — 왜 SSOT 를 한 곳에 두나'
 description: '우리 안드로이드 앱의 층 구조가 왜 이렇게 생겼는지, 규칙 하나하나를 «SSOT 는 한 곳» 이라는 원칙에서 풀어 봅니다. AI 에이전트와 함께 일하는 앱 저장소의 구조 이야기입니다.'
 pubDate: 2026-10-07
 category: architecture
@@ -8,8 +8,8 @@ tags: ['android', 'architecture', 'ssot', 'redux', 'design-system']
 draft: false
 ---
 
-> **안드로이드 아키텍처 시리즈**
-> ① 지금의 구조 — SSOT 는 한 곳에 (이 글) · [② 새로 만들고 고치기](../android-architecture-2-build-and-fix/) · [③ 어떻게 옮겨 왔나 — Subflow 로](../android-architecture-3-how-we-moved/)
+> **안드로이드 앱 아키텍처 시리즈**
+> ① 왜 SSOT 를 한 곳에 두나 (이 글) · [② 기능 추가와 버그 수정이 어떻게 달라졌나](../android-architecture-2-build-and-fix/) · [③ 출시를 멈추지 않고 구조 옮기기](../android-architecture-3-how-we-moved/)
 
 ## 한 줄로
 

@@ -94,7 +94,7 @@ draft: false
 | 결과물 | 세션 목록, Supervisor 이력, Supervisor 절 |
 | 완료 기준 | 공통 규칙 쪽과 티켓 왕복 1회. 하루 넘게 열려 있는 요청 0 |
 
-Supervisor 세션을 첫 Business Flow 보다 **먼저** 두는 데는 이유가 있습니다. Supervisor 는 여러 Business Flow 를 조정하기 전에, 먼저 **저장소가 공통 규칙의 새 버전을 받는 담당 세션** 입니다. 담당 세션이 없는 저장소로 보낸 개정은 받을 사람이 없어 그대로 묵습니다. Supervisor 와 작업 세션을 여러 개 띄웠을 때 먼저 막히는 곳은 [에이전트를 늘리면 무엇이 먼저 막히나](../agent-bottlenecks/) 에 따로 적었습니다.
+Supervisor 세션을 첫 Business Flow 보다 **먼저** 두는 데는 이유가 있습니다. Supervisor 는 여러 Business Flow 를 조정하기 전에, 먼저 **저장소가 공통 규칙의 새 버전을 받는 담당 세션** 입니다. 담당 세션이 없는 저장소로 보낸 개정은 받을 사람이 없어 그대로 묵습니다. Supervisor 와 작업 세션을 여러 개 띄웠을 때 먼저 막히는 곳은 [AI 에이전트를 병렬로 늘리면 무엇이 먼저 막히나](../agent-bottlenecks/) 에 따로 적었습니다.
 
 ### S3. 현재 버전을 한 번에 받는다
 
