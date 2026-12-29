@@ -1,11 +1,11 @@
 ---
 title: '어드민 서버 아키텍처 ③ — 규칙 0개에서 가드까지'
 description: 'AI 에이전트가 코드를 많이 쓰기 시작한 어드민 서버에 규칙과 가드가 들어온 순서를 봅니다. 규칙이 하나도 없던 규칙 문서, 첫 규칙과 가드를 같은 날 넣은 이유, 빌드 없이 도는 텍스트 가드를 고른 까닭, 정했지만 아직 옮기지 못한 것.'
-pubDate: 2026-11-08
+pubDate: 2026-12-29
 category: architecture
 platform: backend
 tags: ['backend', 'spring', 'architecture', 'ai-agent', 'guard']
-draft: true
+draft: false
 ---
 
 > **어드민 서버 아키텍처 시리즈**
