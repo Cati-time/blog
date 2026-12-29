@@ -1,5 +1,5 @@
 ---
-title: '웹 어드민 아키텍처 ① — 계층마다 모르는 것'
+title: '프론트엔드 아키텍처 설계 ① — React 웹 어드민을 네 계층으로 나눈 이유'
 description: 'AI 에이전트가 코드를 많이 쓰는 사내 운영 도구, 웹 어드민의 지금 구조를 설명합니다. app → feature → module → data 네 계층, 상태를 세 단계로 나눠 두는 이유, 화면 하나를 끝까지 따라가 보기, 그리고 권한 · 서버 상태처럼 웹이라서 내린 결정.'
 pubDate: 2026-10-30
 category: architecture
@@ -8,10 +8,10 @@ tags: ['web', 'react', 'recoil', 'architecture', 'state-management', 'ai-agent']
 draft: false
 ---
 
-> **웹 어드민 아키텍처 시리즈**
-> ① 지금의 구조 — 계층마다 모르는 것 (이 글) · [② 새로 만들고 고치기](../web-admin-architecture-2-build-and-fix/) · [③ 어떻게 옮겨 왔나](../web-admin-architecture-3-how-we-moved/)
+> **프론트엔드 아키텍처 설계 시리즈**
+> ① React 웹 어드민을 네 계층으로 나눈 이유 (이 글) · [② React 웹 어드민에 기능 추가하고 화면 지우기](../web-admin-architecture-2-build-and-fix/) · [③ React 웹 어드민을 조각으로 나눠 옮기기](../web-admin-architecture-3-how-we-moved/)
 >
-> 같은 생각을 안드로이드 앱에 적용한 이야기는 [안드로이드 아키텍처 시리즈](../android-architecture-1-one-truth/) 에 있습니다.
+> 같은 생각을 안드로이드 앱에 적용한 이야기는 [안드로이드 앱 아키텍처 시리즈](../android-architecture-1-one-truth/) 에 있습니다.
 
 ## 한 줄로
 
@@ -111,4 +111,4 @@ ESLint 는 경고만 내도록 돌립니다. 실제로 막는 것은 `CI=true np
 
 다음 편에서는 이 구조로 실제 기능을 만들고, 화면 하나를 제거한 사례를 봅니다.
 
-[② 새로 만들고 고치기 →](../web-admin-architecture-2-build-and-fix/)
+[② React 웹 어드민에 기능 추가하고 화면 지우기 →](../web-admin-architecture-2-build-and-fix/)

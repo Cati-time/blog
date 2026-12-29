@@ -1,5 +1,5 @@
 ---
-title: '안드로이드 아키텍처 ② — 새로 만들고 고치기'
+title: '안드로이드 앱 아키텍처 ② — 기능 추가와 버그 수정이 어떻게 달라졌나'
 description: 'SSOT 를 한 곳에 둔 구조로 새 기능을 만들고, 버그를 고치고, 정책을 바꾸고, 로그와 분석 이벤트를 다룰 때, 또 AI 에이전트에게 일을 맡길 때 무엇이 달라졌는지 저장소의 숫자와 커밋으로 봅니다. 대가도 함께 적습니다.'
 pubDate: 2026-10-08
 category: architecture
@@ -8,8 +8,8 @@ tags: ['android', 'architecture', 'testing', 'maintenance', 'ai-agent']
 draft: false
 ---
 
-> **안드로이드 아키텍처 시리즈**
-> [① 지금의 구조 — SSOT 는 한 곳에](../android-architecture-1-one-truth/) · ② 새로 만들고 고치기 (이 글) · [③ 어떻게 옮겨 왔나 — Subflow 로](../android-architecture-3-how-we-moved/)
+> **안드로이드 앱 아키텍처 시리즈**
+> [① 왜 SSOT 를 한 곳에 두나](../android-architecture-1-one-truth/) · ② 기능 추가와 버그 수정이 어떻게 달라졌나 (이 글) · [③ 출시를 멈추지 않고 구조 옮기기](../android-architecture-3-how-we-moved/)
 
 ## 한 줄로
 

@@ -8,7 +8,7 @@ tags: ['android', 'compose', 'architecture', 'interface', 'refactoring']
 draft: false
 ---
 
-> 이 글은 [안드로이드 아키텍처 시리즈](../android-architecture-1-one-truth/) 다음 이야기입니다. 시리즈가 «도메인 상태를 한 곳에서 관리하는 구조» 를 다뤘다면, 이번에는 그 위의 **화면(UI) 계층**, 그중에서도 feature 와 feature 사이의 경계 이야기입니다.
+> 이 글은 [안드로이드 앱 아키텍처 시리즈](../android-architecture-1-one-truth/) 다음 이야기입니다. 시리즈가 «도메인 상태를 한 곳에서 관리하는 구조» 를 다뤘다면, 이번에는 그 위의 **화면(UI) 계층**, 그중에서도 feature 와 feature 사이의 경계 이야기입니다.
 
 <!-- site-keyword-skip: 본문에 키워드 주제 없음 -->
 

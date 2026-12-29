@@ -1,5 +1,5 @@
 ---
-title: '웹 어드민 아키텍처 ② — 새로 만들고 고치기'
+title: '프론트엔드 아키텍처 설계 ② — React 웹 어드민에 기능 추가하고 화면 지우기'
 description: '웹 어드민 구조에서 실제 기능을 만들고 화면을 제거한 두 사례를 계층별로 따라갑니다. 쓰기 버튼을 권한으로 숨기고 검사를 자동화하기, 화면 하나 지우기, 그리고 규칙과 가드가 실제로 잡은 문제들.'
 pubDate: 2026-10-30
 category: architecture
@@ -8,8 +8,8 @@ tags: ['web', 'react', 'recoil', 'architecture', 'permission']
 draft: false
 ---
 
-> **웹 어드민 아키텍처 시리즈**
-> [① 지금의 구조 — 계층마다 모르는 것](../web-admin-architecture-1-structure/) · ② 새로 만들고 고치기 (이 글) · [③ 어떻게 옮겨 왔나](../web-admin-architecture-3-how-we-moved/)
+> **프론트엔드 아키텍처 설계 시리즈**
+> [① React 웹 어드민을 네 계층으로 나눈 이유](../web-admin-architecture-1-structure/) · ② React 웹 어드민에 기능 추가하고 화면 지우기 (이 글) · [③ React 웹 어드민을 조각으로 나눠 옮기기](../web-admin-architecture-3-how-we-moved/)
 
 ## 한 줄로
 
@@ -91,4 +91,4 @@ draft: false
 
 다음 편에서는 1년 전 구조에서 여기까지 어떻게 옮겨 왔는지, 숫자와 되돌린 시도를 함께 봅니다.
 
-[③ 어떻게 옮겨 왔나 →](../web-admin-architecture-3-how-we-moved/)
+[③ React 웹 어드민을 조각으로 나눠 옮기기 →](../web-admin-architecture-3-how-we-moved/)

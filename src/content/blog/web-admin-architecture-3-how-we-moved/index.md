@@ -1,5 +1,5 @@
 ---
-title: '웹 어드민 아키텍처 ③ — 어떻게 옮겨 왔나'
+title: '프론트엔드 아키텍처 설계 ③ — React 웹 어드민을 조각으로 나눠 옮기기'
 description: '1년 전 웹 어드민 코드와 지금 코드를 같은 기준으로 세어 비교합니다. 기능 하나씩 AI 에이전트와 조각으로 나눠 옮긴 방식, 되돌린 시도 다섯, 그리고 줄지 않은 것과 아직 남은 것.'
 pubDate: 2026-10-30
 category: architecture
@@ -8,8 +8,8 @@ tags: ['web', 'react', 'refactoring', 'architecture', 'migration', 'ai-agent']
 draft: false
 ---
 
-> **웹 어드민 아키텍처 시리즈**
-> [① 지금의 구조 — 계층마다 모르는 것](../web-admin-architecture-1-structure/) · [② 새로 만들고 고치기](../web-admin-architecture-2-build-and-fix/) · ③ 어떻게 옮겨 왔나 (이 글)
+> **프론트엔드 아키텍처 설계 시리즈**
+> [① React 웹 어드민을 네 계층으로 나눈 이유](../web-admin-architecture-1-structure/) · [② React 웹 어드민에 기능 추가하고 화면 지우기](../web-admin-architecture-2-build-and-fix/) · ③ React 웹 어드민을 조각으로 나눠 옮기기 (이 글)
 
 ## 한 줄로
 
@@ -90,4 +90,4 @@ feature 가 data 를 직접 부르는 예외는 규칙을 켠 날 168개 파일�
 - `component/` 203 → 2, 네트워크 유틸 직접 사용 35 → 1, 테스트 1 → 511. 같은 기준으로 센 값입니다.
 - 되돌린 것이 다섯 번 있었고, **큰 파일은 오히려 늘었습니다.** 아직 옮기는 중입니다.
 
-같은 일을 안드로이드에서 한 이야기는 [안드로이드 아키텍처 ③ — 어떻게 옮겨 왔나](../android-architecture-3-how-we-moved/) 에 있습니다.
+같은 일을 안드로이드에서 한 이야기는 [안드로이드 앱 아키텍처 ③ — 출시를 멈추지 않고 구조 옮기기](../android-architecture-3-how-we-moved/) 에 있습니다.
