@@ -29,10 +29,10 @@ const fm = (src) => {
 
 // 사이트 핵심 키워드(R-BLOG-SEO) — 글에 드러난 키워드 · 한 덩이 글에서 몇 번 나오나
 // 건너뜀 표지(R-BLOG-SEO · 법제처 T-003385) — 글 주제와 무관해 키워드를 넣으면 무관 삽입이 되는 글: <!-- site-keyword-skip: <까닭> -->
-// 까닭이 «받은 문서» 면(R-BLOG-VERBATIM · T-013859) 본문이나 제목을 고쳐야 풀리는 경고도 건너뛰고, 무엇을 건너뛰었는지 출력에 적는다. 오류와 설명 · 태그 · alt 는 그대로 본다
+// 본문 첫 줄이 까닭 «받은 문서» 또는 «받은 문서 — …» 인 표지면(R-BLOG-VERBATIM · T-013859) 본문이나 제목을 고쳐야 풀리는 경고도 건너뛰고, 무엇을 건너뛰었는지 출력에 적는다. 오류와 설명 · 태그 · alt 는 그대로 본다
 const skipped = [];
-const isReceived = (why) => /^받은 문서(?![\p{L}\p{N}])/u.test(why ?? '');
-const skipMark = (src) => blankCode(src).match(/<!--\s*site-keyword-skip:([^]*?)-->/)?.[1].trim();
+const isReceived = (src) => /^<!-- site-keyword-skip: 받은 문서(?: — [^\n]+?)? -->/.test(src.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^(?:[ \t]*\n)+/, ''));
+const skipMark = (src) => src.match(/<!--\s*site-keyword-skip:([^]*?)-->/)?.[1].trim();
 const kwNames = SITE_KEYWORDS.map((k) => k.name).join(' · ');
 const kwHits = (text) => SITE_KEYWORDS.filter((k) => k.match.some((m) => text.includes(m)));
 const kwCount = (text) => SITE_KEYWORDS.reduce((n, k) => n + k.match.reduce((a, m) => a + text.split(m).length - 1, 0), 0);
@@ -49,7 +49,7 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 // 원문만 보는 점검 — 발행 글과 초안이 같이 쓴다
 const checkSource = (slug, src, f) => {
 	const skip = skipMark(src);
-	const received = isReceived(skip);
+	const received = isReceived(src);
 	const passed = [];
 	/** 본문이나 제목을 고쳐야 풀리는 경고 — 받은 문서면 적어만 둔다 */
 	const warnText = (short, m) => (received ? passed.push(short) : warn(slug, m));
