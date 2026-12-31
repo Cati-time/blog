@@ -113,7 +113,7 @@ npm run build          # 토큰 → 글 → 타입 검사 → 빌드
 localci gate           # 게이트(build · 가드) — 미리보기 dev 서버는 로컬 CI 큐로(WORKFLOW 칸 15 V1)
 ```
 
-미리보기: `<서버 주소>/blog/posts/<slug>/` — 서버 주소는 띄운 서버가 알려 준 값이다(`npx astro dev status` 로도 본다). 레인 미리보기 대역은 3310 ~ 3319(WORKFLOW 칸 15 V1)이고, 앱 미리보기(`.claude/launch.json`)는 지금 4321 로 뜬다. 초안도 로컬에서는 보인다. 사용자에게 **원본과 나란히 열어 비교**해 보라고 권한다.
+미리보기: `<서버 주소>/blog/posts/<slug>/` — 서버 주소는 `npx astro dev status` 가 알려 준 값이다(시작 화면에 찍히는 주소는 `/blog` 까지 들어 있어 그대로 붙이면 겹친다). Claude 는 서버를 로컬 CI 입구로만 띄우고, 포트는 레인 미리보기 대역 3310 ~ 3319(WORKFLOW 칸 15 V1)에서 고른다. 앱 미리보기(`.claude/launch.json` · 사람이 앱에서 띄운다)는 3315 로 뜬다. 띄울 때 찍힌 pid 를 적어 두고, `npx astro dev status` 의 pid 가 그것과 같을 때만 `npx astro dev stop` 으로 끈다. 다르거나 «already running» 이 찍혔으면 남의 서버라 끄지 않는다. 초안도 로컬에서는 보인다. 사용자에게 **원본과 나란히 열어 비교**해 보라고 권한다.
 
 ### 7. 커밋 · 발행
 
@@ -135,6 +135,6 @@ git add src/content/blog/<slug> && git commit -m "post: <제목>"
 - 걷어낸 스타일: style N · class N · 껍데기 태그 N    뺀 요소: script N …
 - 이미지: 복사 N (설명 없음 N — 제안: "…")
 - 검사: 오류 0 · 경고 N  — 결정이 필요한 것: (사설 IP·이메일·로컬 링크 …)
-- 미리보기: <띄운 서버가 알려 준 주소>/blog/posts/<slug>/
+- 미리보기: <`npx astro dev status` 가 알려 준 주소>/blog/posts/<slug>/
 - 다음: 커밋 완료, PR 만 올리면 됩니다 / "발행" 이라고 하시면 초안을 해제합니다
 ```

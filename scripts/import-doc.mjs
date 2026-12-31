@@ -19,7 +19,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path';
 import domino from '@mixmark-io/domino';
 import TurndownService from 'turndown';
 import gfmPlugin from 'turndown-plugin-gfm';
-import { CATEGORIES, PLATFORMS, platformsOf } from '../site.config.mjs';
+import { CATEGORIES, PLATFORMS, SITE, platformsOf } from '../site.config.mjs';
 
 // ── 인자 ─────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
@@ -533,5 +533,10 @@ console.log(
 		? `  본문 대조  ✔ 원본과 일치 — 단어 ${wordCount}개, 글자·문장부호 ${a.length}자가 같은 순서 (공백만 다를 수 있음)`
 		: `  본문 대조  ✖ 원본 ${a.length}자 / 결과 ${b.length}자 — ${diffMsg}`,
 );
-console.log(`\n다음: npm run check:posts -- ${opt.slug}   ·   미리보기 http://localhost:4321/blog/posts/${opt.slug}/`);
+console.log(`\n다음: npm run check:posts -- ${opt.slug}`);
+// 포트는 서버가 뜰 때 정해지므로 숫자를 적지 않는다(scripts/import-doc/SDD.md D1)
+console.log(
+	`미리보기: npx astro dev status 가 알려 주는 주소 뒤에 ${SITE.base}/posts/${opt.slug}/ 를 붙여 엽니다. ` +
+		'서버가 없으면 사람은 npm run dev, Claude 는 blog-write 스킬 6 의 길로 띄웁니다',
+);
 process.exit(same ? 0 : 3);

@@ -94,7 +94,7 @@ cd blog && ./scripts/setup.sh
 npm run dev
 ```
 
-브라우저에서 **http://localhost:4321/blog/** 를 엽니다. 주소 끝의 `/blog/` 까지 입력해야 합니다. 실제 사이트 주소가 `…github.io/blog/` 이라 로컬도 같은 경로를 씁니다.
+브라우저에서 **http://localhost:4321/blog/** 를 엽니다. 4321 을 다른 프로그램이 쓰고 있으면 다른 포트로 뜨니, 터미널에 다른 주소가 찍히면 그 주소를 엽니다. 주소 끝의 `/blog/` 까지 입력해야 합니다. 실제 사이트 주소가 `…github.io/blog/` 이라 로컬도 같은 경로를 씁니다.
 
 - 글 파일을 저장하면 브라우저가 자동으로 새로고침됩니다.
 - **초안(`draft: true`)도 로컬에서는 보입니다.** 목록에 노란 "초안" 표시가 붙습니다. 실제 사이트에는 나오지 않습니다.
@@ -610,7 +610,7 @@ Claude 는 명령을 실행하거나 파일을 바꾸기 전에 **허용할지**
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `localhost:4321` 에 404 | 주소에 `/blog/` 가 빠짐 | http://localhost:4321/blog/ 로 접속 |
+| `localhost:4321` 에 404 | 주소에 `/blog/` 가 빠짐 | http://localhost:4321/blog/ 로 접속. 그래도 404 면 터미널에 찍힌 주소의 포트를 확인 |
 | `npm: command not found` | Node.js 미설치 | [2-2](#2-2-필요한-도구) 참고 후 `./scripts/setup.sh` |
 | `Unsupported engine` / Node 버전 오류 | Node 22.12 미만 | `brew upgrade node` 또는 `nvm install && nvm use` |
 | 빌드 에러 `category: Invalid option` | 분류 오타 | `ax` / `architecture` 중 하나로 |
