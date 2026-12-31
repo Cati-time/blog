@@ -155,7 +155,7 @@ flowchart TB
 
 ### R-BLOG-BF-SYNC — 코드를 바꾸면 BF 산출물도 같은 변경에서
 - **뜻**: 코드(`src/` · `scripts/` · 설정)를 바꾸는 변경은 그 코드가 속한 기능의 BF 산출물(WORKFLOW 칸 3 «코드 BF 산출» — `ARCHITECTURE.md` · `BDD.md` · `SDD.md` · 계획서)을 확인한다. BF 안(Execute)이든 밖(fix · 작은 수정 · 손 수정)이든 같다. 어긋나면 같은 변경(같은 커밋 · 같은 슬라이스)에서 산출물을 고친다. 완료 보고에는 셋 중 하나를 적는다 — «고침: 어느 문서 · 어느 절 · 왜» · «확인함 — 어긋남 0» · «산출물 없음». 계약(끝 상태)이 바뀌면 정지점 규칙 1(감독에게 묻기)로 간다. RULES 구조 그래프는 이 조로 고치지 않고 헌법 개정으로 올린다. 있는 산출물을 확인하고 고치라는 조이지, 없는 산출물을 새로 만들라는 조가 아니다. 소급하지 않는다 — 다음에 그 코드를 바꿀 때 적용한다(canon C319 · canon WORKFLOW 칸 2 책임 6).
-- **집행**: 리뷰 — 감독이 코드 레인 완료 보고의 «BF 산출물 확인» 칸(위 셋 중 하나)을 닫기 전에 대조한다. 기계 검사는 **집행 대기**(§5 간극 — 주인 감독 · 확인 날짜 늦어도 2027-01-18 · 그동안 사람 눈). 까닭: 바뀐 코드가 어느 기능의 산출물에 속하는지 가를 자리 표가 아직 없다. 코드 BF 산출 파일은 2026-12-31 통합선 cd2372e 에서 10 개다(`find . \( -name BDD.md -o -name SDD.md -o -name '*_PLAN.md' \) -not -path './node_modules/*' -not -path './docs/constitution/*' | wc -l` → 10).
+- **집행**: 리뷰 — 감독이 코드 레인 완료 보고의 «BF 산출물 확인» 칸(위 셋 중 하나)을 닫기 전에 대조한다. 기계 검사는 **집행 대기**(§5 간극 — 주인 감독 · 확인 날짜 늦어도 2027-01-18 · 그동안 사람 눈). 까닭: 바뀐 코드가 어느 기능의 산출물에 속하는지 가를 자리 표가 아직 없다. 코드 BF 산출 파일은 2027-01-01 통합선 3eb11f1 에서 16 개다(`find . \( -name BDD.md -o -name SDD.md -o -name '*_PLAN.md' \) -not -path './node_modules/*' -not -path './docs/constitution/*' | wc -l` → 16).
 - **어긋나면**: 감독이 닫지 않고 되묻는다. 착지 뒤 드러나면 같은 기능의 다음 변경이 먼저 맞춘다.
 
 ### R-BLOG-VERBATIM — 받은 문서는 본문 그대로
@@ -206,6 +206,7 @@ flowchart TB
 | PR 검사 | `.github/workflows/check.yml`(`npm ci` → `npm run build`) | 로컬 CI 와 같은 명령 |
 | 저장소 설정(Pages · Discussions 등) | `gh api` | 바꾸기 전 사용자 확인 · 조회는 바로 |
 | Giscus · GA | 댓글 · 분석(외부) | 설정 정본 `site.config.mjs` |
+| IndexNow | 배포 뒤 바뀐 글 주소를 `api.indexnow.org` 로 알림(`deploy.yml` 의 `notify` → `scripts/indexnow/submit.mjs`) | 나가는 것은 공개된 주소와 공개된 키뿐 · 진짜 주소로는 GitHub Actions 안에서만 보낸다 |
 | 원천 저장소 | 글의 사실(다른 레포) | 읽기만 · 조사 · 사실 확인은 그 레포 세션에 |
 
 ## 8. 로그 · 오류 · 텔레메트리 (M7 · M8 · telemetry)

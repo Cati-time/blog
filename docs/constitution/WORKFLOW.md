@@ -124,7 +124,7 @@
 | 헌법 | `docs/constitution/` · `docs/adr/` |
 | 안내 | `WRITING_GUIDE.md` · `docs/claude-management.md` · `docs/design-tokens.md` |
 | BF 대상 폴더(값) | `src/` 아래 바꾸는 층 폴더 하나 — RULES §1-2 «층 · 역할 처분» 표의 `src/pages` · `src/layouts` · `src/components` · `src/lib` · `src/styles` · `src/data` · `src/content` 가운데 하나, 또는 `scripts` 의 하위 단위 하나(가드 = `scripts/guards` · 그 밖의 도구 = `scripts/<도구 이름>/` — 그 도구를 바꾸는 첫 코드 BF 가 폴더를 만들고 산출을 그 안에 둔다 · 지금 `scripts/` 바로 아래 있는 파일은 옮기지 않는다). 맨 위 `docs/` · 저장소 뿌리는 BF 대상 폴더가 아니다 |
-| 코드 BF 산출 | 바꾸는 층 폴더(BF 대상 폴더) 아래 `ARCHITECTURE.md` · `BDD.md` · `SDD.md` · `*_PLAN.md` — 지금 있는 폴더는 `src/lib` · `scripts/check-posts` · `scripts/import-doc`(2026-12-31 · 통합선 cd2372e · 셈 명령은 `RULES.md` R-BLOG-BF-SYNC) |
+| 코드 BF 산출 | 바꾸는 층 폴더(BF 대상 폴더) 아래 `ARCHITECTURE.md` · `BDD.md` · `SDD.md` · `*_PLAN.md` — 지금 있는 폴더는 `src/lib` · `src/components` · `scripts/check-posts` · `scripts/import-doc` · `scripts/indexnow`(2027-01-01 · 통합선 3eb11f1 · 셈 명령은 `RULES.md` R-BLOG-BF-SYNC) |
 | 도메인 정의서(canon C328) | `docs/domain/<기능>.md` — 기능마다 한 장 · BF 산출이 아니라 남는 정본(소급 없음) |
 | 단일 진입점 표(canon C339) | `docs/constitution/SINGLE_ENTRY.md` |
 | 조문 이행 표(canon C155) | `docs/constitution/CONFORMANCE.md` — 지금 없음(`RULES.md` §5 간극) |
@@ -256,7 +256,7 @@
 | 단 | 이 저장소 | 증거 |
 | --- | --- | --- |
 | V0 | `scripts/localci.sh`(build · 가드 · 글 레인 덧) | 명령 출력 · rc |
-| V1 | 레인 미리보기 dev 서버 · 포트 3310 ~ 3319(bind 로 고름) | 화면 확인 기록 |
+| V1 | 레인 미리보기 dev 서버 · 포트 3310 ~ 3319(bind 로 고름) | 확인 기록 한 줄(아래) |
 | V2 | 통합선 미리보기 · 포트 3300 | 〃 |
 | V3 | 사람 push 뒤 공개 페이지 `https://cati-time.github.io/blog/` | 그 sha 가 배포된 페이지 · `/llms.txt` · 사이트맵 |
 
@@ -277,7 +277,12 @@
   - **운영 로그 읽기**(canon C299 · C354 · MUST): stg · prd 로그는 사람이 연 portfw 터널과 감독이 맡긴 티켓이 둘 다 있을 때 읽기만 한다. 사용자가 읽을 창에서 직접 시켰으면 사용자가 연 산 티켓(주인 `human` · 맡은 자리 = 읽는 자리)이 감독 티켓을 갈음한다. 읽는 자리는 명부에 붙은 자리이고 감독이 아니다. 되풀이되는 일은 그 창의 서 있는 티켓 한 장으로 하고, 읽을 때마다 환경 · 원천 · 질의 요지 한 줄을 그 티켓에 남긴다. 사용자 표지(`--human`)는 사용자가 치고, 세션은 칠 명령 한 줄을 건넨다. 이 갈음은 **집행 대기**다(tool T-011353) — 도구가 그 티켓을 받는 판이 서기 전에는 도구가 막는 대로 두고 우회하지 않는다.
 - **환경 정본**(canon 칸 15 책임 1): 정적 사이트라 다른 서비스 주소 · 계정 · 비밀값이 없다. 한 벌 = `astro.config.mjs`(site · base) + `site.config.mjs`(메뉴 · 분류). GA ID 는 공개 값이다(RULES §8).
 - **시나리오**(책임 2): 정상 흐름 = 홈 → 메뉴(카테고리 · 플랫폼) → 글 → 태그 → 다른 글 링크 · `/llms.txt` · 사이트맵 · 원문 `.md`. 진입 장벽 예외 흐름 = 해당 없음(로그인 · 약관 · 권한 없음). 예외 흐름 = 없는 주소 404 · `draft: true` 글이 목록 · 사이트맵에 없음. 사전 상태 = 해당 없음(상태 없는 정적 빌드). 글 BF 의 장면은 계획 메모 §장면(칸 2 단계 3)이 갖는다.
-- 과도: 위 시나리오를 단마다 도는 확인 기록 양식은 아직 없다 — V1 · V2 는 «화면 확인 기록 = 본 주소 · 결과 한 줄» 로 남기고, 양식은 다음 코드 BF 가 만든다. 첫 코드 BF 셋은 만들지 않고 지나갔다(주인 감독 · 티켓 T-013817 · 확인 날짜: 다음 코드 BF 가 먼저면 그때 · 늦어도 2027-01-18).
+- **확인 기록 한 줄**(ADR-0017 · MUST): 코드를 바꾼 BF 는 V1 · V2 에서 본 것마다 한 줄을 완료 보고의 «확인» 칸에 적는다.
+  - 꼴: `<V1 또는 V2> · <연 주소> · <그 서버의 sha> · <본 것>: <고치기 전 값> → <고친 뒤 값>`. 앞 값은 같은 단에서 잰 것만 적는다 — 새로 만든 것이면 «없음», 그 단에서 안 쟀으면 «안 잼» 이다.
+  - 예(지어낸 값): `V1 · http://localhost:3310/blog/about/ · 1a2b3c4 · 안 뜨는 그림 수: 2 → 0`
+  - 못 본 단은 `<V1 또는 V2> · 못 함 · <까닭>`, 바꾼 것이 서버에서 볼 수 있는 것이 아니면 `<V1 또는 V2> · 해당 없음 · <까닭>` 으로 적는다. 본 것과 못 본 것이 섞였으면 둘 다 적는다.
+  - 글의 V2 는 칸 5 «글 초안» 의 V2 확인 한 줄을 쓴다.
+  - **집행**: 리뷰 — 감독이 코드 BF 보고를 닫기 전에 V1 · V2 줄이 다 있는지 본다. 빠졌으면 닫지 않고 되묻는다.
 
 ## 칸 16 — Subflow 계약 (`wf.subflow`)
 

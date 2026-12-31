@@ -1,7 +1,7 @@
 # 단일 진입점 표 — blog
 
 > 원칙은 `RULES.md` §9-7(`rules.single-entry` · canon C339)이 갖고, 이 문서는 표만 갖는다. 행을 더하거나 고치는 때: 비슷한 것을 새로 찾은 변경 · 담당에 닿은 일을 닫을 때.
-> 수의 기준 ref = `main-cicd`@cd2372e(2026-12-31). 명령은 저장소 뿌리에서 돌린다. 못 센 것은 «안 잼» 으로 적는다.
+> 수의 기준 ref = `main-cicd`@3eb11f1(2027-01-01). 명령은 저장소 뿌리에서 돌린다. 못 센 것은 «안 잼» 으로 적는다.
 
 | 하는 일 | 담당과 입구 | 설계 자리 | 쓰는 쪽이 넘기는 값 | 재는 가드 · 세는 명령 | 어긋난 자리 | 남은 것을 받을 티켓 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,3 +15,4 @@
 | 글 그림 만들기 | `scripts/make-charts.mjs` 의 그 글 구간 | WORKFLOW 칸 16 «그림» | 글 숫자 | 추적 SVG 의 파일 이름이 생성기에 있는지 셈 — `for f in $(git ls-files 'src/content/blog/**/*.svg'); do grep -q -- "$(basename $f .svg)" scripts/make-charts.mjs \|\| echo $f; done`(위와 같이 읽음) | 0(그림 43) | — |
 
 - **따로 두는 것**: 고정 페이지 주소(`posts/` · `tags/` · `about/` · `rss.xml` 등)는 쓰는 자리마다 `BASE_URL` 에 붙여 쓴다. 까닭: 함께 바뀌는 것은 앞머리 하나이고 그것은 `BASE_URL` 이 이미 쥔다(R-BLOG-BASE-URL 가드).
+- **따로 두는 것**: `scripts/indexnow/submit.mjs` 는 글 주소를 스스로 짠다(위 표의 세는 명령은 `src` 만 센다). 까닭: 배포 워크플로에서 도는 스크립트라 Astro 안의 `postUrl` 을 부를 수 없다. 대신 계획 단계에서 새 빌드에 있는 글의 주소를 그 글 페이지의 canonical 과 견주고, 다르면 실패한다. 자동으로 찾은 지운 글은 공개된 `llms.txt` 의 주소를 쓴다. 사람이 `resend` 로 고른 지운 글은 견줄 페이지가 없어 짠 주소를 그대로 보낸다.
