@@ -94,12 +94,12 @@ code() { local d; d=$(rv link "$t" "$m${2//X/[n](../none/)}"); expect "$1" says 
 f='```'
 for at in "$f\nX\n$f" "~~~md\nX\n~~~" "글\n\n    X" "글\n\n\tX" "글\n\n    a\n\n    X" "가 \`X\` 나" "- a\n\n  $f\n  X\n  $f" "- a\n\n      X" "- a\n\n글\n\n    X" "> 글\n>\n>     X" "글\n\n    a\n    X" "글\n\n    - X" "### 제목\n    X" "$f\na\n$f\n    X" "<div>\n\n    X\n\n</div>"; do code 0 "$at" '오류 0' '경고 0'; done
 for at in "X" "글\n    X" "글\n\n   X" "- a\n\n    X" "- a\n이어진 줄\n\n    X" "1. a\n\n    X" "-\ta\n\n      X" "> - a\n>\n>     X" "글[^1]\n\n[^1]: 각주\n\n    X" "글\n\n    a\nX" "글\n\n    a\n\nX" "> 글\n>\n> \tX" "- a\n\n  \tX" "글\n\u00a0\n    X" "-\n  a\n\n    X" "<!--\n$f\n-->\n\nX" "<pre>\n$f\n</pre>\n\nX" "<!--\n\n    X\n-->" "<div>\n>\n    X\n</div>" "[^1]: <!--\n\n        X"; do code 1 "$at" '깨진 글 링크' '짧거나 빈 이미지 alt'; done
-d=$(rv fm "$t" "$m이 함수가 상태를 키운다 [n](../none/)"); sed -i.bak $'2i\\\nd: |\\\n  ```\\\n' "$d/src/content/blog/x/index.md"; expect 1 says '깨진 글 링크' "$d"; expect 1 wo "$d"      # 머리의 펜스는 본문을 가리지 않는다
+d=$(rv fm "$t" "${m}이 함수가 상태를 키운다 [n](../none/)"); sed -i.bak $'2i\\\nd: |\\\n  ```\\\n' "$d/src/content/blog/x/index.md"; expect 1 says '깨진 글 링크' "$d"; expect 1 wo "$d"      # 머리의 펜스는 본문을 가리지 않는다
 said() { local out; out=$(wo_out "$2"); grep -qF -- "$1" <<< "$out"; }
 wo_out() { mkdir -p "$1/scripts"; : > "$1/scripts/make-charts.mjs"; (cd "$1" && node "$root/scripts/check-wording.mjs" x --strict); }
-expect 0 said '[ai-count]' "$(rv cnt "$t" "$m이 방식\`x\`은 둘입니다.")"                                                   # 인라인 코드에 붙여 쓴 말도 본다
-expect 0 said '[version]' "$(rv ver "$t" "$m새\`v2\`판을 냈습니다.")"
-expect 0 said '[ai-E2]' "$(rv e2 "$t" "$m가를 봅니다. 나를 봅니다. 다를 봅니다.\n$f\n# c\n$f\n라를 봅니다. 마를 봅니다.")"            # 코드 줄은 문단 흐름을 끊지 않는다
+expect 0 said '[ai-count]' "$(rv cnt "$t" "${m}이 방식\`x\`은 둘입니다.")"                                                   # 인라인 코드에 붙여 쓴 말도 본다
+expect 0 said '[version]' "$(rv ver "$t" "${m}새\`v2\`판을 냈습니다.")"
+expect 0 said '[ai-E2]' "$(rv e2 "$t" "${m}가를 봅니다. 나를 봅니다. 다를 봅니다.\n$f\n# c\n$f\n라를 봅니다. 마를 봅니다.")"            # 코드 줄은 문단 흐름을 끊지 않는다
 # AI 용 원문의 링크(check-seo --raw-links · src/lib/SDD.md D11) — 인자 = 이름 · 글 x 의 원문 · llms-full 의 본문 · 글 x 의 HTML
 rl() { local d="$tmp/rl-$1"; mkdir -p "$d/posts/x" "$d/posts/한글" "$d/tags/a"; touch "$d/index.html" "$d/posts/한글/index.html" "$d/tags/a/index.html"; printf '%b\n' "$2" > "$d/posts/x.md"; printf '%b\n' "${3:-$ok}" > "$d/llms-full.txt"; printf '%s\n' "${4:-}" > "$d/posts/x/index.html"; echo "$d"; }
 # 깨진 표본은 오류가 꼭 하나여야 1 이다 — 다른 까닭으로 빨간 것을 잡았다고 세지 않는다
