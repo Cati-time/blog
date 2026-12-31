@@ -83,7 +83,7 @@ draft: true
 
 신입 채용이 줄었다는 연구도 있습니다. 미국 기업 28만여 곳을 본 [연구](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5425555) 에서는 생성형 AI 를 도입한 기업의 주니어 고용이 도입하지 않은 기업보다 약 9 % 낮았습니다. 개발자만이 아니라 여러 직종을 함께 본 숫자입니다. 이 차이는 내보냈다기보다 덜 뽑은 영향이 컸고, 시니어 고용은 꺾이지 않았습니다. 스탠퍼드 연구진의 [분석](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) 에서도 AI 의 영향을 많이 받는 직업의 22~25세 고용이, 영향을 덜 받는 또래와 같이 움직였을 때보다 19 % 낮았습니다. 경력자에게서는 그런 격차가 보이지 않았습니다.
 
-회사가 직접 AI 를 이유로 든 경우도 있습니다. 결제 회사 Block 은 2026년 2월 직원을 [40 % 넘게 줄이겠다고](https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590d8k.htm) 발표했고, [주주 서한](https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm) 에 AI 도구를 이유로 적었습니다.
+결제 회사 Block 은 2026년 2월 직원을 [40 % 넘게 줄이겠다고](https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590d8k.htm) 발표했고, [주주 서한](https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm) 에 AI 도구를 이유로 직접 적었습니다.
 
 ## 90 % 를 줄이고도 잘 돌아가는 회사는 못 봤다
 
