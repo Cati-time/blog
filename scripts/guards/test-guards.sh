@@ -92,8 +92,8 @@ expect 1 says '짧거나 빈 이미지 alt' "$(rv alt "$t" "$m$b ![a](./b.png)")
 wo() { local out rc; mkdir -p "$1/scripts"; : > "$1/scripts/make-charts.mjs"; out=$(cd "$1" && node "$root/scripts/check-wording.mjs" x --strict); rc=$?; [ $rc = 1 ] && ! grep -qF '«키운' <<< "$out" && return 9; return $rc; }
 code() { local d; d=$(rv link "$t" "$m${2//X/[n](../none/)}"); expect "$1" says "$3" "$d"; d=$(rv img "$t" "$m${2//X/![a](./b.png)}"); expect "$1" says "$4" "$d"; d=$(rv word "$t" "$m${2//X/이 함수가 상태를 키운다}"); expect "$1" wo "$d"; }
 f='```'
-for at in "$f\nX\n$f" "~~~md\nX\n~~~" "글\n\n    X" "글\n\n\tX" "글\n\n    a\n\n    X" "가 \`X\` 나" "- a\n\n  $f\n  X\n  $f" "- a\n\n      X" "> 글\n>\n>     X"; do code 0 "$at" '오류 0' '경고 0'; done
-for at in "X" "글\n    X" "- a\n\n    X" "- a\n이어진 줄\n\n    X" "1. a\n\n    X" "-\ta\n\n      X" "> - a\n>\n>     X" "글[^1]\n\n[^1]: 각주\n\n    X" "글\n\n    a\nX" "글\n\n    a\n\nX"; do code 1 "$at" '깨진 글 링크' '짧거나 빈 이미지 alt'; done
+for at in "$f\nX\n$f" "~~~md\nX\n~~~" "글\n\n    X" "글\n\n\tX" "글\n\n    a\n\n    X" "가 \`X\` 나" "- a\n\n  $f\n  X\n  $f" "- a\n\n      X" "- a\n\n글\n\n    X" "> 글\n>\n>     X"; do code 0 "$at" '오류 0' '경고 0'; done
+for at in "X" "글\n    X" "글\n\n   X" "- a\n\n    X" "- a\n이어진 줄\n\n    X" "1. a\n\n    X" "-\ta\n\n      X" "> - a\n>\n>     X" "글[^1]\n\n[^1]: 각주\n\n    X" "글\n\n    a\nX" "글\n\n    a\n\nX"; do code 1 "$at" '깨진 글 링크' '짧거나 빈 이미지 alt'; done
 # AI 용 원문의 링크(check-seo --raw-links · src/lib/SDD.md D11) — 인자 = 이름 · 글 x 의 원문 · llms-full 의 본문 · 글 x 의 HTML
 rl() { local d="$tmp/rl-$1"; mkdir -p "$d/posts/x" "$d/posts/한글" "$d/tags/a"; touch "$d/index.html" "$d/posts/한글/index.html" "$d/tags/a/index.html"; printf '%b\n' "$2" > "$d/posts/x.md"; printf '%b\n' "${3:-$ok}" > "$d/llms-full.txt"; printf '%s\n' "${4:-}" > "$d/posts/x/index.html"; echo "$d"; }
 # 깨진 표본은 오류가 꼭 하나여야 1 이다 — 다른 까닭으로 빨간 것을 잡았다고 세지 않는다
