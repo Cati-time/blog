@@ -4,7 +4,7 @@
 
 > canon C328 · 남는 정본. 처음 쓴 BF = T-013797. 글을 쓰는 규칙은 `docs/constitution/RULES.md` R-BLOG-SEO, 검색엔진 등록 절차는 `docs/claude-management.md` §4-1 이 갖는다.
 
-1. **주인인 것**: 우리 글이 검색과 AI 답변에 나오는지 재는 질문 · 재는 법 · 잰 값, 첫 화면에서 모든 글로 가는 링크.
+1. **주인인 것**: 우리 글이 검색과 AI 답변에 나오는지 재는 질문 · 재는 법 · 잰 값, 첫 화면에서 모든 글로 가는 링크, 배포 뒤 바뀐 글 주소를 알리는 일(IndexNow).
 2. **용어**
    - AI 검색 = Claude 의 WebSearch 도구. 도구 설명에 «US-only» 라고 적혀 있어 한국의 구글 · 네이버 결과와 다를 수 있다.
    - 나옴 = 결과 링크에 `cati-time.github.io/blog/posts/<slug>/` 가 있음. 맨 위 주소만 나오면 나온 것이 아니다.
@@ -15,10 +15,11 @@
 | 첫 화면에 공개한 글 모두로 가는 링크가 있다 | `src/pages/index.astro` · `src/components/PostTitles.astro` | S1 |
 | 사이트맵의 첫 화면과 글 목록에 가장 늦은 글 날짜가 있다 | `astro.config.mjs` | S6 |
 | 첫 화면의 글 링크가 공개한 글과 어긋나면 배포 전에 걸린다 | `scripts/check-seo.mjs` | S7 |
+| 배포가 끝나면 새로 냈거나 고쳤거나 지운 글의 주소를 알린다. 초안의 주소는 알리지 않는다. 알림이 실패해도 배포는 성공이다 | `scripts/indexnow/submit.mjs` · `.github/workflows/deploy.yml` 의 `notify` | S1 ~ S9(`scripts/indexnow/BDD.md`) |
 | 질문은 결과를 보기 전에 정하고, 다시 잴 때 바꾸지 않는다. 새 글은 줄을 더한다 | 아래 표 | 해당 없음 — 사람이 하는 절차 |
 
-4. **공개 면**: 아래 시험표.
-5. **받는 것**: 글 목록과 주소(`docs/domain/posts.md`).
+4. **공개 면**: 아래 시험표 · 워크플로를 손으로 돌릴 때의 `resend` 칸(`docs/claude-management.md` §4-1). 바깥으로 부르는 면은 `scripts/indexnow/API.md`.
+5. **받는 것**: 글 목록과 주소 · 글의 원문과 `llms.txt`(`docs/domain/posts.md`).
 6. **주인 아닌 것과 그 주인**: 글의 제목 · 설명 · 첫 답 문단 = 글 레인과 `check:seo` · 색인 요청과 사이트맵 제출 = 사용자(`docs/claude-management.md` §4-1) · 맨 위 주소 = 다른 저장소 `cati-time.github.io`.
 
 ## 시험표
