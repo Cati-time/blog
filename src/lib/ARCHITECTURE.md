@@ -31,7 +31,7 @@ flowchart LR
 | --- | --- | --- |
 | 1 | 초안을 빼는 일은 `getPosts` 한 입구가 한다. 쓰는 쪽은 `drafts` 값만 넘긴다. 안 넘기면 지금처럼 개발 서버에서만 초안을 준다 | 헌법 RULES §9-7(«다른 점을 값으로 넘긴다») · 값의 이름은 에이전트 선택 |
 | 2 | 글 주소는 `postUrl` · `postMdUrl` 이 경로로 주고, 전체 주소가 필요한 `llms.ts` 는 앞에 `SITE.url` 만 붙인다 | 헌법 R-BLOG-BASE-URL · `SINGLE_ENTRY.md` 표 |
-| 3 | `astro.config.mjs` 의 초안 거르기는 따로 둔다. 빌드 설정은 콘텐츠 모음(`astro:content`)이 생기기 전에 읽혀 `getPosts` 를 부를 수 없다 | 티켓 T-011061 «까닭을 적을 후보» |
+| 3 | (T-013820 의 결정 11 이 바꿈) `astro.config.mjs` 의 초안 거르기는 따로 둔다. 빌드 설정은 콘텐츠 모음(`astro:content`)이 생기기 전에 읽혀 `getPosts` 를 부를 수 없다 | 티켓 T-011061 «까닭을 적을 후보» |
 | 4 | 화면 페이지 · 컴포넌트는 고치지 않는다(이미 담당을 부른다). 페이지 가운데는 AI 용 셋과 `rss.xml.js` 만 고친다 | 조사 |
 
 ## 원문의 글 사이 링크 — fix(T-013740 · 계획서 `RAW_LINKS_PLAN.md`)

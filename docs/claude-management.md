@@ -225,7 +225,7 @@ Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKF
 | 목록·분류·태그 페이지 제목(h1)은 글자만 — 글 수는 CSS(`data-count` · `::after`)로 그려 «Android2» 처럼 읽히지 않게 | `global.css` `.page-title[data-count]` |
 | 분류 페이지 검색 설명은 플랫폼마다 다르게(«<플랫폼> <대분류> 글 모음. …») — 화면 문구는 그대로 | `[category]/[...platform].astro` |
 | 글의 발행일 · 수정일 · 분류 · 태그 (`article:*`) | `BaseHead.astro` |
-| 사이트맵 — 글이 있는 분류 페이지만, 글마다 수정일(lastmod) · 첫 화면과 글 목록은 가장 늦은 글 날짜 | `astro.config.mjs` 의 `sitemap({ filter, serialize })` |
+| 사이트맵 — 글이 있는 분류 페이지만, 글마다 수정일(lastmod) · 첫 화면과 글 목록은 가장 늦은 글 날짜 | `astro.config.mjs` 의 `read-built-posts` 와 `sitemap({ filter, serialize })` |
 | 글이 0편인 분류 페이지 · 404 페이지는 «색인하지 말 것» | `noindex` |
 | RSS | `/blog/rss.xml` |
 | 배포가 끝나면 바뀐 글 주소를 빙 · 네이버 등에 알림(IndexNow · 구글은 받지 않음) | `deploy.yml` 의 `notify` → `scripts/indexnow/` |
