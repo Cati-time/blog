@@ -38,7 +38,7 @@ localci_ci() {
     local from='HEAD^1'
     if [ "${LOCALCI_ROUND:-}" = gate ]; then
       from="${LOCALCI_BASE_SHA:-}"
-      git merge-base --is-ancestor "$from" HEAD || { echo "  [blog] 레인 게이트의 기준점을 못 씀(LOCALCI_BASE_SHA=«$from») — 어느 커밋이 이 가지의 것인지 몰라 멈춤"; exit 17; }
+      git merge-base --is-ancestor "$from" HEAD || { echo "  [blog] 레인 게이트의 기준점을 못 씀(LOCALCI_BASE_SHA=«${from}») — 어느 커밋이 이 가지의 것인지 몰라 멈춤"; exit 17; }
       [ "$(git rev-parse "$from^{commit}")" != "$(git rev-parse HEAD)" ] || from='HEAD^1'
     fi
     npm ci --no-audit --no-fund || exit 10
