@@ -41,7 +41,7 @@
 | `README.md` | — | 팀원 진입 문서 · 3분 시작 · Node 22.12 이상 · 문서 지도 | 문서 |
 | `src/content.config.ts` | — | frontmatter 스키마 — category · platform enum · alsoIn · `.refine`(대분류 전용 하위 메뉴) · team · projects 스키마 | 빌드(스키마 위반 = 빌드 중단) |
 | `site.config.mjs` | — | `CATEGORIES` · `PLATFORMS` · `SITE.base` · SEO · GA 정본(AGENTS.md 가 정본이라 명시) | 빌드가 읽음 |
-| `astro.config.mjs` | — | `smartPunctuation: false`(본문 글자 보존) · 사이트맵 필터(초안 · 빈 분류 제외) · `trailingSlash: 'always'` | 빌드 |
+| `astro.config.mjs` | — | `smartPunctuation: false`(본문 글자 보존) · 사이트맵 필터(빈 분류 제외 · 낸 글은 빌드가 만든 페이지 목록에서 읽음) · `trailingSlash: 'always'` | 빌드 |
 | `src/content/team/README.md` · `src/content/projects/README.md` | — | 팀원 · 프로젝트 파일 형식 | 문서 + 스키마 |
 | 스킬 참조 `blog-compose/references/templates.md` · `blog-write/references/conversion.md` | — | 조사 · 사실 확인 요청 양식 · 변환 규칙 | 문서 |
 | `scripts/new-post.mjs` · `import-doc.mjs` · `make-charts.mjs` · `make-og.mjs` · `setup.sh` | — | 글 생성 · 원본 대조 · 그림 · OG 이미지 · 설치 | 명령 |
