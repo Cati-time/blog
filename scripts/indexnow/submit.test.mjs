@@ -33,6 +33,7 @@ before(async () => {
 		seen[path] = (seen[path] ?? 0) + 1;
 		const got = typeof live[path] === 'function' ? live[path](seen[path]) : live[path];
 		if (got === 'hang') return;
+		if (got === 'cut') return req.socket.destroy();
 		if (got === undefined) return res.writeHead(404).end('없음');
 		if (typeof got === 'string') return res.writeHead(200).end(got);
 		res.writeHead(got.status, got.headers).end(got.body ?? '');
@@ -181,7 +182,7 @@ for (const [name, value] of [['없음', undefined], ['빈 값', ''], ['못 읽�
 	});
 test('늦게 열려도 기다렸다 보낸다', async () => {
 	live[`/blog/${KEY}.txt`] = (n) => (n < 3 ? { status: 503 } : KEY);
-	live['/blog/posts/a.md'] = (n) => (n < 4 ? '옛 글' : '글'); live['/blog/posts/a/'] = (n) => (n < 2 ? undefined : '<html>');
+	live['/blog/posts/a.md'] = (n) => (n < 2 ? 'cut' : n < 4 ? '옛 글' : '글'); live['/blog/posts/a/'] = (n) => (n < 2 ? undefined : '<html>');
 	const r = await send([item('a', '글')]);
 	assert.equal(r.rc, 0, r.out); assert.equal(posts.length, 1);
 });
