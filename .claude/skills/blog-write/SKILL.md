@@ -115,6 +115,8 @@ localci gate           # 게이트(build · 가드) — 미리보기 dev 서버�
 
 미리보기: `<서버 주소>/blog/posts/<slug>/` — 서버 주소는 `npx astro dev status` 가 알려 준 값이다(시작 화면에 찍히는 주소는 `/blog` 까지 들어 있어 그대로 붙이면 겹친다). Claude 는 서버를 로컬 CI 입구로만 띄우고, 포트는 레인 미리보기 대역 3310 ~ 3319(WORKFLOW 칸 15 V1)에서 고른다. 앱 미리보기(`.claude/launch.json` · 사람이 앱에서 띄운다)는 3315 로 뜬다. 띄울 때 찍힌 pid 를 적어 두고, `npx astro dev status` 의 pid 가 그것과 같을 때만 `npx astro dev stop` 으로 끈다. 다르거나 «already running» 이 찍혔으면 남의 서버라 끄지 않는다. 초안도 로컬에서는 보인다. 사용자에게 **원본과 나란히 열어 비교**해 보라고 권한다.
 
+초안을 보일 때 `docs/domain/search.md` 시험표에 이 글의 독자 질문 둘을 한 줄로 더하고, 보고에 «고른 검색어 · 더 나은 제목과 설명의 안» 을 적는다. 검색 때문에 본문과 제목을 고치지는 않는다(R-BLOG-SEO «독자의 검색어»).
+
 ### 7. 커밋 · 발행
 
 ```bash
@@ -123,6 +125,7 @@ git add src/content/blog/<slug> && git commit -m "post: <제목>"
 
 - push 하지 않는다. 올리는 법을 알려 준다: GitHub Desktop **Publish branch → Create Pull Request**, 또는 `git push -u origin feat/<slug>` 후 PR.
 - 사용자가 **"발행"** 이라고 하면 `WRITING_GUIDE.md` §7-1 체크리스트를 확인해 표로 보여 주고 `draft: false` 로 바꿔 커밋한다.
+- 공개된 뒤에는 `blog-seo` «발행한 뒤» 를 한다(WORKFLOW 칸 2-1 «검색 노출 점검»).
 
 ---
 

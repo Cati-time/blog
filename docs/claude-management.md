@@ -267,6 +267,8 @@ Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKF
 curl -s https://cati-time.github.io/blog/sitemap-0.xml | grep -o '<loc>' | wc -l
 ```
 
+글마다 하는 노출 점검의 질문과 잰 값은 [docs/domain/search.md](domain/search.md) 가 갖는다(규칙은 WORKFLOW 칸 2-1 «검색 노출 점검»). 아래는 사이트 전체의 점검이다.
+
 그 뒤의 점검은 구글에서 `site:cati-time.github.io/blog` 를 검색해 나온 글 수를 아래 표에 한 줄씩 더한다. `site:` 결과는 대략의 수라, 어긋나 보이면 Search Console 의 «페이지» 를 기준으로 삼는다.
 
 | 날짜 | `site:` 결과 | 사이트맵 |
