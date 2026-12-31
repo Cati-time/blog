@@ -11,7 +11,7 @@
 | 원문의 링크 가운데 우리 사이트로 가는 것은 모두 있는 파일로 간다. 그림과 코드 안 예시는 보지 않는다 | `scripts/check-seo.mjs` 의 원문 링크 항목 | S11 ~ S13 · S15 |
 | 글 페이지에서 다른 글로 가는 링크는 원문에서도 전체 주소로 나간다(글마다 수를 견준다) | 〃 | S11 · S12 |
 | 셀 원문이나 링크가 없으면 통과가 아니다 | 〃 | S14 |
-| 첫 화면에 공개한 글마다 링크가 하나 있고, 없는 글 페이지로 가는 링크가 없다. 사이트맵의 첫 화면과 글 목록에 수정일이 있다 | `scripts/check-seo.mjs` 의 첫 화면 항목 | `src/components/BDD.md` S7 |
+| 첫 화면에 공개한 글마다 링크가 하나 있고, 없는 주소로 가는 링크가 없다. 사이트맵의 첫 화면과 글 목록의 수정일이 가장 늦은 글 날짜와 같다 | `scripts/check-seo.mjs` 의 첫 화면 항목 | `src/components/BDD.md` S7 |
 
 4. **공개 면**: `npm run check:seo`(전체 · 빌드 뒤) · `-- <slug …> [--strict]`(초안) · `-- --raw-links <dist>`(원문 링크만) — 끝값 0 통과 · 1 오류 있음 · 2 `dist` 없음.
 5. **받는 것**: `src/content/blog` 의 글 · 빌드 결과 `dist` · 사이트 주소와 핵심 키워드(`site.config.mjs`) · 코드 가리기(`src/lib/markdown-code.mjs`).
