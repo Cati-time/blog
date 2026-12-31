@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { SITE, SITE_KEYWORDS } from '../site.config.mjs';
-import { blankCode } from '../src/lib/markdown-code.mjs';
+import { blankCode, blankPostCode } from '../src/lib/markdown-code.mjs';
 
 const ROOT = process.cwd();
 const BLOG = join(ROOT, 'src/content/blog');
@@ -70,7 +70,7 @@ const checkSource = (slug, src, f) => {
 	for (const k of SITE_KEYWORDS) if (k.match.reduce((a, m) => a + f.title.split(m).length - 1, 0) > 1) warnText(`제목에 «${k.name}» 되풀이`, `제목에 «${k.name}» 되풀이 — 키워드 채우기`);
 	if (skip) skipped.push(`${slug}: ${skip}${passed.length ? ` — ${passed.join(' · ')}` : ''}`);
 	// 3. 글 사이 링크 — 없는 글 · 초안으로 가는 링크는 발행하면 깨진다. 코드 안의 링크는 문법 예시라 보지 않는다
-	for (const m of blankCode(src).matchAll(/\]\(\.\.\/([a-z0-9-]+)\/\)/g)) {
+	for (const m of blankPostCode(src).matchAll(/\]\(\.\.\/([a-z0-9-]+)\/\)/g)) {
 		const target = join(BLOG, m[1], 'index.md');
 		const together = only.includes(m[1]) && existsSync(target); // 함께 점검하는 초안끼리는 같이 발행된다
 		if (!together && (!existsSync(target) || fm(readFileSync(target, 'utf8')).draft)) err(slug, `깨진 글 링크 ../${m[1]}/ (초안이거나 없음 — 함께 발행하면 슬러그를 같이 주기)`);
@@ -153,7 +153,7 @@ if (only.length) {
 		const src = readFileSync(path, 'utf8');
 		checkSource(slug, src, fm(src));
 		// 코드 안의 ![..](..) 는 문법 예시라 그림이 아니다
-		const prose = blankCode(src);
+		const prose = blankPostCode(src);
 		for (const m of prose.matchAll(/!\[([^\]]*)\]\(/g)) if (m[1].trim().length < 5) warn(slug, '짧거나 빈 이미지 alt');
 	}
 	for (const s of skipped) console.log('  건너뜀 ' + s);

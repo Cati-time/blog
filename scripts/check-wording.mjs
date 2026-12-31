@@ -17,7 +17,7 @@
  *
  * --list : 용어집을 표로 출력한다(glossary.json 의 avoid 를 정규식이 못 잡으면 함께 알린다).
  */
-import { blankCode } from '../src/lib/markdown-code.mjs';
+import { blankPostCode } from '../src/lib/markdown-code.mjs';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -209,7 +209,7 @@ if (files.length === 0) {
 let total = 0;
 for (const file of files) {
 	const lines = readFileSync(file, 'utf8').split('\n');
-	const shown = blankCode(lines.join('\n')).split('\n'); // 코드 안 글자는 빈칸
+	const shown = blankPostCode(lines.join('\n'), '\0').replaceAll('\0', '').split('\n'); // 코드 안 글자는 뺀다 — 빈칸으로 두면 코드에 붙여 쓴 말을 놓친다
 	const out = [];
 	let inFm = lines[0] === '---';
 	const dense = {};
