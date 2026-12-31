@@ -6,7 +6,7 @@
 | 하는 일 | 담당과 입구 | 설계 자리 | 쓰는 쪽이 넘기는 값 | 재는 가드 · 세는 명령 | 어긋난 자리 | 남은 것을 받을 티켓 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 글 목록 읽기 | `src/lib/posts.ts` `getPosts` · `filterPosts` | `RULES.md` §1-2 «lib» 행 | 분류 · 플랫폼 | `git grep -nE "getCollection\('blog'" -- src ':!src/content' ':!src/lib/posts.ts'` | 0 | — |
-| 공개된 글만 고르기(초안 빼기) | `src/lib/posts.ts` `getPosts` — 개발 서버에서는 초안도 준다 | 같은 행 | `drafts`(기본값 = 개발 서버면 참 · 빌드가 내는 `llms` · 원문 쪽은 거짓을 넘긴다) | `git grep -nE "data\.draft\)\|meta\.draft" -- src astro.config.mjs ':!src/content' ':!src/lib/posts.ts'`(표 안이라 `\|` 로 적음 · 돌릴 때는 `\|` 를 `|` 로) | 1 — `astro.config.mjs:24` 가 frontmatter 를 따로 읽어 거른다(빌드 설정은 콘텐츠 모음을 부를 수 없다) | — (`RULES.md` §5 간극) |
+| 공개된 글만 고르기(초안 빼기) | `src/lib/posts.ts` `getPosts` — 개발 서버에서는 초안도 준다 | 같은 행 | `drafts`(기본값 = 개발 서버면 참 · 빌드가 내는 `llms` · 원문 쪽은 거짓을 넘긴다) | `git grep -nE "data\.draft\)\|meta\.draft" -- src astro.config.mjs ':!src/content' ':!src/lib/posts.ts'`(표 안이라 `\|` 로 적음 · 돌릴 때는 `\|` 를 `|` 로) | 1 — `astro.config.mjs:24` 가 frontmatter 를 따로 읽어 거른다(빌드 설정은 콘텐츠 모음을 부를 수 없다) | T-013820 (`RULES.md` §5 간극) |
 | 글 · 메뉴 · 태그 주소 만들기 | `src/lib/posts.ts` `postUrl` · `postMdUrl` · `categoryUrl` · `tagUrl` | R-BLOG-BASE-URL | 글 · 분류 · 태그 | `git grep -nE '(posts\|tags)/\$\{' -- src ':!src/content' ':!src/lib/posts.ts'`(위와 같이 읽음) | 0 | — |
 | 분류 · 플랫폼 목록 | `site.config.mjs` `CATEGORIES` · `PLATFORMS` | R-BLOG-TAXONOMY | 분류 id | 스키마 enum(빌드) — 글의 값만 잰다. 코드에 손으로 적은 이름은 `grep -nE "ax.architecture" scripts/check-posts.mjs` | 0 — `check-posts.mjs` 도 `site.config.mjs` 에서 읽는다 | — |
 | 색 · 글꼴 · 간격 | `src/styles/tokens.css` | R-BLOG-TOKENS · `docs/design-tokens.md` | 토큰 이름 | `node scripts/check-tokens.mjs`(빌드 안) | 0 — 가드 범위 밖(`public/` · 그림 SVG 색)은 안 잼 | — |

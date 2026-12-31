@@ -1,6 +1,6 @@
 # ADR-0016: canon 0.47.0 감수 권고 넷과 코드 BF 착지 뒤의 사실 맞춤
 
-- **상태**: 제안 — 법제처 심사 전
+- **상태**: 채택 — 법제처 T-013818 적합(심사 `82191cb` · 회신의 글을 그대로 넣음)
 - **날짜**: 2026-12-31
 - **범위**: WORKFLOW(칸 3 · 15 · 16 · 18 · 21 · §감독) · RULES(§5 · R-BLOG-TAXONOMY · R-BLOG-BF-SYNC · R-BLOG-SEO) · AMENDMENT(§3 · §4 · §5) · `SINGLE_ENTRY.md` · `AGENTS.md`
 - **관련**: 레인 티켓 T-011775 · 감수 기록 harness `desks/guide/audits/2026-12-26-blog-main-0.47.0.md`@1521b448c «5. 권고» · 선행 ADR-0014 · 같은 회차 ADR-0015 · CHANGELOG 2026-12-31
