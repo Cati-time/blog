@@ -10,7 +10,7 @@
 | 층 | 이 저장소에서 | 문서 자리 |
 | --- | --- | --- |
 | **Subflow** | 결과물을 남기는 작업 하나 — 조사 요청 · 다시 세기 · 그림 · 사실 확인 회차 · 용어 손봄 · 문장 검수 회차 · SEO · GEO · 옮기기 · 발행 확인 · 노출 재기 | 이 문서 칸 16 |
-| **Business Flow** | **글 한 편**의 처음부터 발행까지(루트 플로우) · 코드 변경 한 건(표준 단계) | 이 문서 칸 2 |
+| **Business Flow** | **글 한 편**의 처음부터 발행까지(루트 플로우) · 코드 변경 한 건(표준 단계) · 낸 글 전체의 검색 노출 한 바퀴(루트 플로우) | 이 문서 칸 2 · 검색 노출은 `workflow/rootflow/exposure-flow.md` |
 | **Supervisor** | 여러 글 · 코드 레인 위에서 나누고 · 맡기고 · 지켜보고 · 판정하고 · 닫는다 | 이 문서 §감독 |
 
 - 감독 레인은 **헌법 설치 감수 ② PASS 뒤에 연다**(사용자 선택 2026-11-23 · canon C237 ⑴). 그때까지는 블로그 세션이 요청을 받는다(§감독 과도).
@@ -23,6 +23,7 @@
   | Subflow | 칸 16 | `RULES.md` §6 | 칸 11 |
   | 감독 | §감독 | canon `SUPERVISOR.md` · §감독 | §감독 §7-1 |
   | 게이트 돌봄 | `workflow/rootflow/gate-care-flow.md` | `RULES.md` §9-6 | 같은 장 §7 |
+  | 검색 노출 | `workflow/rootflow/exposure-flow.md` | `RULES.md` R-BLOG-SEO | 같은 장 §7 |
 
 - **약속 장부**(C171 · MUST): 세션마다 자기 몫 약속 장부 하나를 두고, 깨어날 때마다 먼저 읽는다. 사용자가 정한 일과 기한 있는 일이 방금 온 일보다 앞이고, 차례를 바꾸면 사용자에게 한 줄 알린다. 자리 = 감독은 원장 `LANE.md` · 레인은 자기가 쥔 티켓(`svts turn` 목록 · 한 약속은 그 티켓의 덧). 장부 도구와 깨어남 훅은 집행 대기(tool)다.
 
@@ -134,7 +135,7 @@
 | 넘김 문서(canon C306) | `<BF 대상 폴더>/docs/`(canon 기본값) — 지금 0 개 |
 | 보여주기 페이지(canon C165) | 한 대상을 설명하면 `<BF 대상 폴더>/docs/` · 저장소 전체를 설명하는 페이지의 자리는 **공란** — 까닭: 그런 페이지를 낸 적이 없다 · 주인 감독 · 확인 날짜: 첫 페이지가 먼저면 그때 · 늦어도 2027-01-31. 그 전에 낼 일이 생기면 짐작하지 않고 감독에게 묻는다 |
 | 기능 이슈 리스트 | BF 대상 폴더 바로 아래 `ISSUES.md` · `issues/<번호>-<슬러그>.md` · `issues/triage-<날짜>.md` · `issues/<번호>-resolve.md`(canon 칸 3 · C278 · C280 — 지금 0 개) |
-| rootflow 장 | `docs/constitution/workflow/rootflow/` — gate-care 한 장(RULES §9-6). 폴더가 있어도 통합형 그대로다 |
+| rootflow 장 | `docs/constitution/workflow/rootflow/` — gate-care(RULES §9-6) · exposure(칸 1). 폴더가 있어도 통합형 그대로다 |
 | 게이트 대장 | `docs/gates/LEDGER.md`(RULES §9-6) |
 
 - **넘김 문서는 API 마다 셋을 함께 적는다**(canon C306 · MUST): request(자리 · 타입 · 필수 · 뜻) · response(예시 + 필드 뜻) · 스웨거 링크. 스웨거가 없으면 «스웨거 없음 + 까닭» 을 적는다. 넘기는 쪽은 티켓에 «API n · 셋이 다 있는 것 m» 을 적고, 둘이 같을 때 넘긴다. 새로 내는 문서부터 건다. 이 저장소는 내놓는 API 가 없어(`RULES.md` §4 (가)) 다른 레포의 API 를 적은 문서를 넘길 때 걸린다.
@@ -212,6 +213,7 @@
 | Subflow(칸 16 의 행마다) | 품질 | 통과 체크 첫 회 통과율 — `check:seo --strict` · `check:wording --strict` · 사실 확인 막음 0 · build rc(로컬 CI 로그 · 회차 기록) · 반려 수(«반려되는 곳» 칸으로 돌아간 횟수) |
 | Subflow(칸 16 의 행마다) | 속도 · 비용 · 흐름 | 안 잼 — 행마다 시작 · 끝 흔적이 없다(주인 상설 헌법 개정 레인 · 확인 날짜: 사건이 먼저면 그때 · 늦어도 2027-01-31) |
 | Business Flow(코드 · 2-2) | 품질 · 속도 | 로컬 CI `ci_rc` ≠ 0 회차 수 · 착수 → 통합선 착지 커밋 수(git log) · 비용 · 흐름은 안 잼(원천 없음) |
+| Business Flow(검색 노출) | — | `workflow/rootflow/exposure-flow.md` §7 |
 | Supervisor | — | §감독 §7-1 |
 
 - 못 세는 행은 «안 잼 + 까닭» 으로 둔다(canon C246 ⑷).
