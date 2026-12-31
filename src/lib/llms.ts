@@ -1,11 +1,11 @@
 import { SITE, SITE_KEYWORDS } from '../consts';
-import { getCategory, getPlatform, type Post } from './posts';
+import { getCategory, getPlatform, postMdUrl, postUrl, type Post } from './posts';
 
 // AI 가 읽기 좋은 글 본문 — 사람 화면용 HTML 대신 원문 마크다운을 그대로 준다.
 // 이미지 상대 경로(./x.svg)는 원문 저장소 경로라 빌드 주소와 다르다 — 그림은 alt 문장으로 읽힌다.
 export const siteRoot = () => `${SITE.url}${SITE.base.replace(/\/$/, '')}`;
-export const postUrl = (p: Post) => `${siteRoot()}/posts/${p.id}/`;
-export const postMdUrl = (p: Post) => `${siteRoot()}/posts/${p.id}.md`;
+/** 경로(/blog/…) → 전체 주소 */
+const absolute = (path: string) => `${SITE.url}${path}`;
 
 const menus = (p: Post) =>
 	`${getCategory(p.data.category).label} › ${[p.data.platform, ...p.data.alsoIn].map((id) => getPlatform(id).label).join(' · ')}`;
@@ -17,7 +17,7 @@ export function postMarkdown(p: Post): string {
 		'',
 		`> ${p.data.description}`,
 		'',
-		`- 주소: ${postUrl(p)}`,
+		`- 주소: ${absolute(postUrl(p))}`,
 		`- 메뉴: ${menus(p)}`,
 		`- 발행: ${p.data.pubDate.toISOString().slice(0, 10)}${p.data.updatedDate ? ` · 수정: ${p.data.updatedDate.toISOString().slice(0, 10)}` : ''}`,
 		...(p.data.tags.length ? [`- 태그: ${p.data.tags.join(', ')}`] : []),
@@ -40,7 +40,7 @@ export function llmsIndex(posts: Post[]): string {
 		'',
 		'## 글',
 		'',
-		...posts.map((p) => `- [${p.data.title}](${postMdUrl(p)}): ${p.data.description}`),
+		...posts.map((p) => `- [${p.data.title}](${absolute(postMdUrl(p))}): ${p.data.description}`),
 		'',
 	];
 	return lines.join('\n');

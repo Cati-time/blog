@@ -10,10 +10,10 @@ const base = import.meta.env.BASE_URL;
 
 /**
  * 발행된 글을 최신 순으로. 날짜가 같으면 slug 역순 — 시리즈는 마지막 편이 위(③②①).
- * 개발 서버에서는 draft 도 보입니다.
+ * 개발 서버에서는 draft 도 보입니다. 개발 서버에서도 빼야 하면 `drafts: false` 를 넘깁니다.
  */
-export async function getPosts(): Promise<Post[]> {
-	const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+export async function getPosts({ drafts = import.meta.env.DEV }: { drafts?: boolean } = {}): Promise<Post[]> {
+	const posts = await getCollection('blog', ({ data }) => drafts || !data.draft);
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.id.localeCompare(a.id));
 }
 
@@ -39,6 +39,11 @@ export const getPlatform = (id: string) => PLATFORMS.find((p) => p.id === id)!;
 
 export function postUrl(post: Post): string {
 	return `${base}posts/${post.id}/`;
+}
+
+/** 글 원문 마크다운 주소 */
+export function postMdUrl(post: Post): string {
+	return `${base}posts/${post.id}.md`;
 }
 
 export function categoryUrl(category: string, platform?: string): string {
