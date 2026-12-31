@@ -59,20 +59,22 @@
 
 ### 검색어 표
 
-위 시험표는 글마다 묻고, 이 표는 검색어마다 어느 글이 답하는지 적는다. 검색어 하나에 대표 글은 하나다. 대표 글이 아직 없으면 «없음» 이라고 적는다. 물음은 결과를 보기 전에 정했고 다시 잴 때 바꾸지 않는다. 대표 글은 조사(T-013930)의 제안이고, 글의 제목과 내용을 고치는 것은 사용자가 고른 뒤에만 한다.
+위 시험표는 글마다 묻고, 이 표는 검색어마다 어느 글이 답하는지 적는다. 검색어 하나에 대표 글은 하나다. 대표 글이 아직 없으면 «없음» 이라고 적는다. 물음은 결과를 보기 전에 정했고 다시 잴 때 바꾸지 않는다. 대표 글은 모두 제안이다. 사용자가 고르면 «(제안)» 을 뗀다. 글의 제목과 내용을 고치는 것도 사용자가 고른 뒤에만 한다.
 
 | 검색어 | 물음 | 대표 글 |
 | --- | --- | --- |
-| AI 에이전트 | 개발팀이 AI 에이전트를 실무에 도입한 사례 알려 줘 | `business-flow-story` |
-| AI 워크플로우 | AI 워크플로우는 어떻게 설계하면 되나 | `subflow-guide-1-what` |
+| AI 에이전트 | 개발팀이 AI 에이전트를 실무에 도입한 사례 알려 줘 | `business-flow-story` (제안) |
+| AI 워크플로우 | AI 워크플로우는 어떻게 설계하면 되나 | `subflow-guide-1-what` (제안) |
 | AI 하네스 | AI 하네스가 무엇이고 어떻게 만드나 | 없음 — 새 글을 쓸지는 사용자가 정한다 |
-| AX 조직 적용 | AX 를 조직에 적용한 사례 알려 줘 | `backend-ax-automation-rate` |
+| AX 조직 적용 | AX 를 조직에 적용한 사례 알려 줘 | `backend-ax-automation-rate` (제안) |
+
+검색어를 본 자리: 넷 다 사용자가 정했다(2027-01-01). 검색 기록이 없는 구글 자동완성에서 «AI 에이전트» · «AI 워크플로우» · «AI 하네스» 는 봤고 «AX 조직 적용» 은 못 봤다. 가까운 말은 «ax 조직 사례» 와 «ax 적용 사례» 다.
 
 | 잰 날 | 구글 첫 쪽 | 구글 AI 개요의 출처 | Claude | ChatGPT(로그인 없이 · 물음만) | 네이버 |
 | --- | --- | --- | --- | --- | --- |
 | 2027-01-01 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 4 | 안 잼 — Claude 의 브라우저로 들어갈 수 없음 |
 
-- 이 값은 글마다 재는 아래 «잰 기록» 과 따로 적는다. 8 은 검색어 넷과 물음 넷이다. 구글은 서울에서 본 첫 쪽이고 둘째 쪽부터는 보지 않았다. Perplexity 는 물음 하나에 없었고, 둘째부터 가입을 요구해 재지 않는다.
+- 이 값은 글마다 재는 아래 «잰 기록» 과 따로 적는다. 8 은 검색어 넷과 물음 넷이다. 구글은 서울에서 본 첫 쪽이고 둘째 쪽부터는 보지 않았다. 로그인한 계정과 검색 기록에 맞춰진 결과일 수 있다. 자동완성도 검색 기록이 섞이므로, 사람들이 쓰는 말의 근거로는 기록이 없는 상태에서 본 것만 쓴다. Perplexity 는 물음 하나에 없었고, 둘째부터 가입을 요구해 재지 않는다.
 - 다시 재는 날은 아래 «25편을 다시 재는 날» 과 같다. 대표 글을 고쳤으면 고친 글이 공개된 날의 7 일 뒤와 28 일 뒤에 다시 잰다.
 
 ### 새 글의 기록
@@ -90,8 +92,15 @@
 | 2026-12-29 | 안 잼 | 안 잼 | `site:cati-time.github.io` 1개(맨 위 주소) · `site:…/blog` 0 | 안 잼 | 안 잼 | 사이트맵을 처음 제출한 날 |
 | 2026-12-31 | 0 / 75 | 맨 위 주소 하나(세 번 모두) | `site:cati-time.github.io` 2개(맨 위 주소 · `/blog/`) · `site:…/blog/posts` 0 | 2개 · 색인 1 | 안 잼 | 첫 화면을 고치기 전 · 사이트맵 제출 2일 뒤. 구글 값은 감독이 잼(T-013797) |
 | 2027-01-01 | 안 잼 | 안 잼 | 안 잼 | 요청 전에 열하나를 URL 검사: `/blog/` 는 등록됨 · 나머지 열은 «알려지지 않은 URL». 사이트맵은 «가져올 수 없음» | 안 잼 | 색인 생성을 요청한 날(감독 · T-013855): `/blog/` · `/blog/posts/` · 글 아홉 편(아래 «할 일의 차례» 1 의 목록). 같은 날 배포의 알림 단계가 성공으로 끝남 · 보낸 수는 안 잼 |
+| 2027-01-01 01:49 | 안 잼 | 안 잼 | 안 잼 | `/blog/` 를 01:06:54 에 다시 읽음 · 등록됨. `where-to-cut` 은 아직 «알려지지 않은 URL» 이지만 «실제 URL 테스트» 는 «등록할 수 있음» 이다. 사이트맵은 여전히 «가져올 수 없음»(검사 화면에는 «일시적인 처리 오류») | 안 잼 | 색인을 요청한 뒤의 첫 값(감독 · T-013855). 공개된 첫 화면의 글 링크는 25개. 사이트맵 주소는 200 · 형식 정상 · 주소 72개이고, 같은 사이트맵을 다시 제출함. 다른 글은 «실제 URL 테스트» 를 안 함 |
 
-**25편을 다시 재는 날**: 이 줄은 2026-12-31 에 잰 25편을 다시 재는 일에만 쓴다. 새 글은 위 «새 글의 기록» 을 따른다. 첫 화면 링크는 2026-12-31 에 `main` 에 반영돼 공개됐다(글 링크 25개를 공개 주소에서 셈). 그래서 **2027-01-07** 과 **2027-01-28** 에 잰다. 색인 생성은 2027-01-01 에 첫 화면 · 글 목록 · 글 아홉 편만 요청했다(위 «잰 기록»). 나머지 글은 이것이 읽히는지 보고 정한다. 구글은 다시 읽는 데 며칠에서 몇 주가 걸린다고 한다.
+**바퀴마다의 지표**(`exposure-flow.md` §7)
+
+| 바퀴 | 잰 날 | 구글에 등록된 글 / 낸 글 | 질문에 나온 수 / 물은 수 | 28 일째에 다음 줄로 옮겨 간 비율 | 바꾼 글 · 착지한 개정 |
+| --- | --- | --- | --- | --- | --- |
+| 1 (단계 1) | 2027-01-01 | 0 / 26(`site:` 검색으로 봄 · 한 편은 공개 전) | 구글 첫 쪽 0 / 8 · 구글 AI 개요 0 / 8 · Claude 0 / 8 · ChatGPT 0 / 4 · 글마다의 질문은 Claude 0 / 75(2026-12-31) | 안 잼 — 28 일째가 아직 안 옴 | 안 잼 — 아직 바꾸기 전 |
+
+**25편을 다시 재는 날**: 이 줄은 2026-12-31 에 잰 25편을 다시 재는 일에만 쓴다. 새 글은 위 «새 글의 기록» 을 따른다. 첫 화면 링크는 2026-12-31 에 `main` 에 반영돼 공개됐다(글 링크 25개를 공개 주소에서 셈). 그래서 **2027-01-07** 과 **2027-01-28** 에 잰다. 색인 생성은 2027-01-01 에 첫 화면 · 글 목록 · 글 아홉 편만 요청했다(위 «잰 기록»). 나머지 공개 글 16편은 이 결과를 기다리지 않고 2027-01-02 부터 급한 차례로 나눠 요청한다. 나중에 요청한 글은 요청한 날과 다시 잴 날(7 일 뒤 · 28 일 뒤)을 «잰 기록» 의 비고에 따로 적고, 그 글만 그날 다시 잰다. 구글은 다시 읽는 데 며칠에서 몇 주가 걸린다고 한다.
 
 **재는 법 — 글 하나**
 
@@ -155,7 +164,7 @@
 
 효과가 클 것 같은 차례다. 1 과 2 는 레인이 하고(WORKFLOW 칸 2-1 «맡긴 범위»), 나머지는 사용자가 한다.
 
-1. **Search Console URL 검사 → 색인 생성 요청**. `https://cati-time.github.io/blog/` 와 `https://cati-time.github.io/blog/posts/` 를 먼저 한다. 하루에 할 수 있는 수가 정해져 있고, 같은 주소를 거듭 요청해도 빨라지지 않는다([안내](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)). 그다음 글은 이 차례를 권한다: `where-to-cut` · `why-architecture-in-ai-era` · `agent-bottlenecks` · `backend-ax-automation-rate` · `business-flow-story` · `subflow-guide-1-what` · `android-architecture-1-one-truth` · `web-admin-architecture-1-structure` · `admin-server-architecture-1-one-way`(앞에 `https://cati-time.github.io/blog/posts/` 를 붙인다).
+1. **Search Console URL 검사 → 색인 생성 요청**. `https://cati-time.github.io/blog/` 와 `https://cati-time.github.io/blog/posts/` 를 먼저 한다. 하루에 할 수 있는 수가 정해져 있고, 같은 주소를 거듭 요청해도 빨라지지 않는다([안내](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)). 그다음 글은 이 차례를 권한다: `where-to-cut` · `why-architecture-in-ai-era` · `agent-bottlenecks` · `backend-ax-automation-rate` · `business-flow-story` · `subflow-guide-1-what` · `android-architecture-1-one-truth` · `web-admin-architecture-1-structure` · `admin-server-architecture-1-one-way`(앞에 `https://cati-time.github.io/blog/posts/` 를 붙인다). 여기까지는 2027-01-01 에 요청했다. 나머지 공개 글 16편도 요청하고, 차례는 바퀴 계획서(`../blog-notes/plans/exposure-1.md`)에 있다.
 2. **Search Console Sitemaps** 에서 `blog/sitemap-index.xml` 이 «성공» 인지 본다. 같은 곳에서 생성형 AI 기능에 사이트가 포함돼 있는지도 본다.
 3. **네이버 서치어드바이저**(https://searchadvisor.naver.com). 구글과 나란히 한다. 차례는 `docs/claude-management.md` §4-1 의 2번이다: 사이트맵 `https://cati-time.github.io/blog/sitemap-index.xml` 제출 · RSS `https://cati-time.github.io/blog/rss.xml` 제출 · 위 1번의 글 주소로 웹 페이지 수집 요청.
 4. **빙 웹마스터 도구**(https://www.bing.com/webmasters): Search Console 에서 가져오기.
