@@ -26,18 +26,33 @@ localci_start() {
 #   npm run build = check(check-tokens → check-posts → astro check) → astro build.
 #   글 레인 덧: 머지로 바뀐 글(src/content/blog/<slug>/)이 있으면 그 글마다 check:seo --strict · check:wording --strict.
 #   발행 기준 check:seo(전체 · 오류만)는 회차마다 돈다.
-#   용어 결정 등록 가드(R-BLOG-WORDING · ADR-0005): 이 머지가 들인 커밋에 «용어 결정» 이 있는데 용어집 · TERMS 변경 0 이면 실패.
+#   «이 묶음» 의 기준점(T-013856): 러너는 레인을 통합선에 머지하므로 HEAD^1 이다. 레인 게이트는 거꾸로 통합선을 레인에 머지해
+#   HEAD^1..HEAD 가 남의 커밋이 되므로, 전역 러너가 건네는 LOCALCI_BASE_SHA(레인과 통합선의 merge-base)를 쓴다. 없거나 조상이 아니면 멈춘다.
+#   기준점이 HEAD 면 통합선 끝이다(gate --compare · 새 일이 없는 가지) — 러너처럼 마지막에 착지한 묶음을 본다.
+#   용어 결정 등록 가드(R-BLOG-WORDING · ADR-0005): 이 묶음의 커밋에 «용어 결정» 이 있는데 용어집 · TERMS 변경 0 이면 실패.
 localci_ci() {
   local t="$1" log="$2"
   (
     cd "$t" || exit 90
     echo "  [blog] node $(node -v) · npm $(npm -v)"
+    local from='HEAD^1'
+    if [ "${LOCALCI_ROUND:-}" = gate ]; then
+      from="${LOCALCI_BASE_SHA:-}"
+      git merge-base --is-ancestor "$from" HEAD || { echo "  [blog] 레인 게이트의 기준점을 못 씀(LOCALCI_BASE_SHA=«$from») — 어느 커밋이 이 가지의 것인지 몰라 멈춤"; exit 17; }
+      [ "$(git rev-parse "$from^{commit}")" != "$(git rev-parse HEAD)" ] || from='HEAD^1'
+    fi
     npm ci --no-audit --no-fund || exit 10
     npm run build || exit 11
-    bash scripts/guards/wording-decision.sh HEAD^1..HEAD || exit 15
-    node scripts/guards/review-rounds.mjs HEAD^1..HEAD || exit 16   # 문장 검수 세 회차(WORKFLOW 칸 2-1 · ADR-0007) — 글은 문서만 회차에 안 들어 빌드 길에만 건다
+    # 머지 커밋뿐이고 내용도 그대로일 때만 건너뛴다 — 머지 커밋에 숨은 변경은 가드가 «커밋 0» 으로 멈춘다(러너와 같다)
+    local new; new=$(git rev-list --no-merges "$from..HEAD") || exit 17
+    if [ "$from" != 'HEAD^1' ] && [ -z "$new" ] && git diff --quiet "$from" HEAD; then
+      echo "  [blog] 이 가지에 새 커밋 없음($from 뒤) — 용어 결정 · 문장 검수 가드 건너뜀"
+    else
+      bash scripts/guards/wording-decision.sh "$from..HEAD" || exit 15
+      node scripts/guards/review-rounds.mjs "$from..HEAD" || exit 16   # 문장 검수 세 회차(WORKFLOW 칸 2-1 · ADR-0007) — 글은 문서만 회차에 안 들어 빌드 길에만 건다
+    fi
     local slugs
-    slugs=$(git -c core.quotepath=false diff --name-only HEAD^1 HEAD 2>/dev/null \
+    slugs=$(git -c core.quotepath=false diff --name-only "$from" HEAD 2>/dev/null \
       | sed -n 's#^src/content/blog/\([^/]*\)/.*#\1#p' | sort -u | while read -r s; do [ -f "src/content/blog/$s/index.md" ] && echo "$s"; done)
     if [ -n "$slugs" ]; then
       echo "  [blog] 글 레인 덧 · 바뀐 글: $(echo $slugs)"
