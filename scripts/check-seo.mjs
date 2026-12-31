@@ -24,7 +24,7 @@ const warn = (s, m) => warns.push(`${s}: ${m}`);
 const fm = (src) => {
 	const m = src.match(/^---\n([\s\S]*?)\n---/);
 	const get = (k) => (m?.[1].match(new RegExp(`^${k}:\\s*(.*)$`, 'm'))?.[1] ?? '').trim().replace(/^['"]|['"]$/g, '');
-	return { title: get('title'), description: get('description'), draft: get('draft') === 'true', tags: get('tags') };
+	return { title: get('title'), description: get('description'), draft: get('draft') === 'true', tags: get('tags'), date: get('updatedDate') || get('pubDate') };
 };
 
 // 사이트 핵심 키워드(R-BLOG-SEO) — 글에 드러난 키워드 · 한 덩이 글에서 몇 번 나오나
@@ -71,12 +71,22 @@ const checkSource = (slug, src, f) => {
 	}
 };
 
+// 우리 사이트로 가는 링크를 dist 안의 자리로 푼다 — 밖이면 undefined · /blog 밖이면 null · 못 풀면 던진다
+const SITE_ROOT = `${SITE.url}${SITE.base.replace(/\/$/, '')}/`;
+const inSitePath = (href, from) => {
+	const { hostname, pathname: base } = new URL(SITE_ROOT);
+	const url = new URL(href, SITE_ROOT + from);
+	if (url.hostname !== hostname) return undefined;
+	const path = decodeURIComponent(url.pathname);
+	return `${path}/` === base ? '' : path.startsWith(base) ? path.slice(base.length) : null;
+};
+// 목록과 글자 그대로 견준다 — 맥의 파일 시스템은 대소문자를 가르지 않는다
+const distFiles = () => new Set(readdirSync(DIST, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(DIST, join(e.parentPath, e.name))));
+const opens = (files, path) => path !== null && (files.has(path) || files.has(join(path, 'index.html')));
+
 // AI 용 원문의 링크 — 그 파일의 공개 주소로 풀어, 우리 사이트로 가는 것이 dist 에 있는지 본다(규칙 src/lib/SDD.md D11)
 const checkRawLinks = () => {
-	const root = `${SITE.url}${SITE.base.replace(/\/$/, '')}/`;
-	const { hostname, pathname: base } = new URL(root);
-	// 목록과 글자 그대로 견준다 — 맥의 파일 시스템은 대소문자를 가르지 않는다
-	const files = new Set(readdirSync(DIST, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(DIST, join(e.parentPath, e.name))));
+	const files = distFiles();
 	const count = { md: 0, full: 0 };
 	const scan = (file, text, kind) => {
 		const prose = blankCode(text);
@@ -89,19 +99,17 @@ const checkRawLinks = () => {
 			if ((prose[i - 1] === '!' && prose[i - 2] !== '\\') || m[1].startsWith('#')) continue; // 그림 · 같은 글의 절
 			let path;
 			try {
-				const url = new URL(m[1], root + file);
-				if (url.hostname !== hostname) continue;
-				path = decodeURIComponent(url.pathname);
+				path = inSitePath(m[1], file);
 			} catch {
 				err(file, `원문 링크를 풀 수 없음 ${m[1]}`);
 				continue;
 			}
+			if (path === undefined) continue;
 			count[kind]++;
-			const inSite = `${path}/` === base ? '' : path.startsWith(base) ? path.slice(base.length) : null; // /blog 밖이면 깨진 링크
-			if (inSite === null || !(files.has(inSite) || files.has(join(inSite, 'index.html')))) err(file, `원문 링크가 없는 주소로 감 ${m[1]}`);
+			if (!opens(files, path)) err(file, `원문 링크가 없는 주소로 감 ${m[1]}`);
 		}
 	};
-	const postLink = new RegExp(`\\]\\(\\s*<?${root.replace(/[.]/g, '\\.')}posts/[^/)\\s]+/`, 'g');
+	const postLink = new RegExp(`\\]\\(\\s*<?${SITE_ROOT.replace(/[.]/g, '\\.')}posts/[^/)\\s]+/`, 'g');
 	for (const f of files) {
 		if (!/^posts\/[^/]+\.md$/.test(f)) continue;
 		const text = readFileSync(join(DIST, f), 'utf8');
@@ -158,11 +166,13 @@ if (!existsSync(DIST)) {
 
 const slugs = readdirSync(BLOG).filter((d) => existsSync(join(BLOG, d, 'index.md')));
 const published = [];
+const dates = [];
 for (const slug of slugs) {
 	const src = readFileSync(join(BLOG, slug, 'index.md'), 'utf8');
 	const f = fm(src);
 	if (f.draft) continue;
 	published.push(slug);
+	dates.push(Date.parse(f.date));
 	checkSource(slug, src, f);
 	// 4. 빌드 결과
 	const htmlPath = join(DIST, 'posts', slug, 'index.html');
@@ -190,6 +200,25 @@ for (const k of SITE_KEYWORDS) {
 	if (!llms.includes(`${k.name}(${k.en})`)) err('site', `llms.txt 핵심 주제에 «${k.name}» 없음`);
 }
 if (!home.includes('"about":[')) err('site', '홈 JSON-LD about 없음');
+// 첫 화면에서 공개한 글마다 링크 하나 — 검색엔진은 아는 페이지의 링크로 새 글을 찾는다(src/components/SDD.md D6)
+const homeLinks = new Map();
+const files = distFiles();
+for (const [, href] of home.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<a\s[^>]*?href="([^"]*)"/g)) {
+	let path = null;
+	try { path = inSitePath(href, ''); } catch { /* 못 푸는 주소는 없는 주소와 같다 */ }
+	if (path === undefined) continue;
+	if (!opens(files, path)) err('site', `첫 화면의 링크가 없는 주소로 감 ${href}`);
+	const slug = path?.match(/^posts\/([^/]+)\/$/)?.[1];
+	if (slug) homeLinks.set(slug, (homeLinks.get(slug) ?? 0) + 1);
+}
+if (!published.length) err('site', '첫 화면과 견줄 공개한 글이 없음');
+for (const slug of published) if (homeLinks.get(slug) !== 1) err(slug, `첫 화면의 글 링크가 ${homeLinks.get(slug) ?? 0}개(1개여야 함)`);
+// 첫 화면과 글 목록의 수정일 = 가장 늦은 글 날짜(D5)
+const newest = Math.max(...dates.filter((d) => !Number.isNaN(d)));
+for (const path of ['', 'posts/']) {
+	const at = Date.parse(sitemap.split(`<loc>${SITE_ROOT}${path}</loc><lastmod>`)[1]?.split('<')[0] ?? '');
+	if (at !== newest) err('site', `사이트맵의 /${path} 수정일이 가장 늦은 글 날짜와 다름`);
+}
 for (const slug of published) {
 	if (!sitemap.includes(`/posts/${slug}/`)) err(slug, '사이트맵에 없음');
 	if (!llms.includes(`/posts/${slug}.md`)) err(slug, 'llms.txt 목차에 없음');

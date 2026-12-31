@@ -16,7 +16,7 @@ export const SITE = {
 	github: 'https://github.com/Cati-time',
 	email: '',
 
-	// 홈 화면에 보여줄 최근 글 개수
+	// 홈 화면에 보여줄 최근 글 개수 — 나머지는 아래 «지난 글» 에 제목으로 나온다
 	recentPostsCount: 5,
 };
 
