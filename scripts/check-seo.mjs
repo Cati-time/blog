@@ -29,8 +29,10 @@ const fm = (src) => {
 
 // 사이트 핵심 키워드(R-BLOG-SEO) — 글에 드러난 키워드 · 한 덩이 글에서 몇 번 나오나
 // 건너뜀 표지(R-BLOG-SEO · 법제처 T-003385) — 글 주제와 무관해 키워드를 넣으면 무관 삽입이 되는 글: <!-- site-keyword-skip: <까닭> -->
+// 까닭이 «받은 문서» 면(R-BLOG-VERBATIM · T-013859) 본문이나 제목을 고쳐야 풀리는 경고도 건너뛰고, 무엇을 건너뛰었는지 출력에 적는다. 오류와 설명 · 태그 · alt 는 그대로 본다
 const skipped = [];
-const skipMark = (src) => src.match(/<!--\s*site-keyword-skip:([^]*?)-->/)?.[1].trim();
+const isReceived = (why) => /^받은 문서(?![\p{L}\p{N}])/u.test(why ?? '');
+const skipMark = (src) => blankCode(src).match(/<!--\s*site-keyword-skip:([^]*?)-->/)?.[1].trim();
 const kwNames = SITE_KEYWORDS.map((k) => k.name).join(' · ');
 const kwHits = (text) => SITE_KEYWORDS.filter((k) => k.match.some((m) => text.includes(m)));
 const kwCount = (text) => SITE_KEYWORDS.reduce((n, k) => n + k.match.reduce((a, m) => a + text.split(m).length - 1, 0), 0);
@@ -46,23 +48,27 @@ const lead = (src) => {
 const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 // 원문만 보는 점검 — 발행 글과 초안이 같이 쓴다
 const checkSource = (slug, src, f) => {
+	const skip = skipMark(src);
+	const received = isReceived(skip);
+	const passed = [];
+	/** 본문이나 제목을 고쳐야 풀리는 경고 — 받은 문서면 적어만 둔다 */
+	const warnText = (short, m) => (received ? passed.push(short) : warn(slug, m));
 	// 1. 제목 · 설명 — 검색 결과에서 잘리지 않게
-	if (f.title.length > 60) warn(slug, `제목 ${f.title.length}자 — 60자 넘으면 검색 결과에서 잘림`);
+	if (f.title.length > 60) warnText(`제목 ${f.title.length}자`, `제목 ${f.title.length}자 — 60자 넘으면 검색 결과에서 잘림`);
 	if (f.description.length < 40) err(slug, `설명 ${f.description.length}자 — 40자 이상으로(검색 · AI 요약에 쓰임)`);
 	else if (f.description.length > 160) warn(slug, `설명 ${f.description.length}자 — 160자 넘으면 검색 결과에서 잘림(앞 80자에 핵심)`);
 	if (!/\[\s*'/.test(f.tags)) warn(slug, '태그 없음');
 	// 2. 첫 문단 — AI 요약이 앞부분을 많이 쓴다
-	if (!/^## 한 줄로/m.test(src)) warn(slug, '«## 한 줄로» 요약 절 없음(AI · 검색 요약이 앞부분을 씀)');
+	if (!/^## 한 줄로/m.test(src)) warnText('요약 절 없음', '«## 한 줄로» 요약 절 없음(AI · 검색 요약이 앞부분을 씀)');
 	// 2-1. 사이트 핵심 키워드 — 제목 · 설명 하나 이상 + 요약 절 · 첫 단락 하나 이상(R-BLOG-SEO). 채우기는 경고
-	const skip = skipMark(src);
 	if (skip === '') warn(slug, '사이트 핵심 키워드 건너뜀 표지에 까닭 없음 — <!-- site-keyword-skip: <까닭> -->');
-	if (skip) skipped.push(`${slug}: ${skip}`);
-	else {
-		if (!kwHits(`${f.title}\n${f.description}`).length) warn(slug, `사이트 핵심 키워드(${kwNames}) 가 제목 · 설명에 없음 — 글 주제에 맞는 말 하나를 자연스럽게(무관하면 건너뜀 표지 + 까닭)`);
-		if (!kwHits(lead(src)).length) warn(slug, `사이트 핵심 키워드(${kwNames}) 가 «## 한 줄로» · 첫 단락에 없음`);
+	if (!skip || received) {
+		if (!kwHits(`${f.title}\n${f.description}`).length) warnText('제목 · 설명에 핵심 키워드 없음', `사이트 핵심 키워드(${kwNames}) 가 제목 · 설명에 없음 — 글 주제에 맞는 말 하나를 자연스럽게(무관하면 건너뜀 표지 + 까닭)`);
+		if (!kwHits(lead(src)).length) warnText('앞부분에 핵심 키워드 없음', `사이트 핵심 키워드(${kwNames}) 가 «## 한 줄로» · 첫 단락에 없음`);
 	}
 	if (kwCount(f.description) > 3) warn(slug, `설명에 사이트 핵심 키워드 ${kwCount(f.description)}번 — 키워드 채우기(3번 넘음)`);
-	for (const k of SITE_KEYWORDS) if (k.match.reduce((a, m) => a + f.title.split(m).length - 1, 0) > 1) warn(slug, `제목에 «${k.name}» 되풀이 — 키워드 채우기`);
+	for (const k of SITE_KEYWORDS) if (k.match.reduce((a, m) => a + f.title.split(m).length - 1, 0) > 1) warnText(`제목에 «${k.name}» 되풀이`, `제목에 «${k.name}» 되풀이 — 키워드 채우기`);
+	if (skip) skipped.push(`${slug}: ${skip}${passed.length ? ` — ${passed.join(' · ')}` : ''}`);
 	// 3. 글 사이 링크 — 없는 글 · 초안으로 가는 링크는 발행하면 깨진다
 	for (const m of src.matchAll(/\]\(\.\.\/([a-z0-9-]+)\/\)/g)) {
 		const target = join(BLOG, m[1], 'index.md');

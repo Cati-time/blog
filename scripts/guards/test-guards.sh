@@ -67,6 +67,19 @@ root=$PWD
 seo_in() ( cd "$1" && node "$root/scripts/check-seo.mjs" x --strict )
 d=$(kw skip '<!-- site-keyword-skip: 주제가 안드로이드 계층이라 무관 -->'); expect 0 seo_in "$d"
 d=$(kw empty '<!-- site-keyword-skip: -->'); expect 1 seo_in "$d"
+# 받은 문서(R-BLOG-VERBATIM · T-013859) — 본문과 제목을 고쳐야 풀리는 경고만 건너뛰고 무엇을 건너뛰었는지 적는다. 인자 = 이름 · 제목 · 본문 · 태그
+rv() { local d="$tmp/rv-$1"; mkdir -p "$d/src/content/blog/x"; printf -- "---\ntitle: '%s'\ndescription: '안드로이드 앱의 계층을 나눈 까닭과 그 결과를 실제 코드와 숫자로 정리한 글입니다.'\ntags: [%s]\n---\n%b\n" "$2" "${4-'android'}" "$3" > "$d/src/content/blog/x/index.md"; echo "$d"; }
+says() { local out rc; out=$(seo_in "$2"); rc=$?; grep -qF -- "$1" <<< "$out" || return 9; return $rc; }   # 출력에 그 글이 없으면 9
+t='아키텍처 계층 이야기'; long=$(printf '긴 제목 %.0s' {1..13}); m='<!-- site-keyword-skip: 받은 문서 — 본문 그대로 -->\n\n'; b='## 배경\n\n계층을 나눴다.'
+expect 0 says '건너뜀 x: 받은 문서 — 본문 그대로 — 요약 절 없음 · 제목 · 설명에 핵심 키워드 없음 · 앞부분에 핵심 키워드 없음' "$(rv sum "$t" "$m$b")"
+expect 0 says '제목 65자' "$(rv long "$long" "$m$b")"
+expect 0 says '제목에 «하네스» 되풀이' "$(rv twice '하네스 이야기 하네스' "$m$b")"
+expect 1 says '요약 절 없음(AI' "$(rv none "$t" "$b")"                                                             # 직접 쓴 글
+expect 1 says '요약 절 없음(AI' "$(rv other "$t" "<!-- site-keyword-skip: 주제가 무관 -->\n\n$b")"                     # 까닭이 다름
+expect 1 says '요약 절 없음(AI' "$(rv not "$t" "<!-- site-keyword-skip: 받은 문서가 아님 -->\n\n$b")"
+expect 1 says '요약 절 없음(AI' "$(rv code "$t" "\`\`\`html\n$m\`\`\`\n\n$b")"                                        # 코드 안 예시는 표지가 아니다
+expect 1 says '깨진 글 링크' "$(rv link "$t" "$m$b [n](../none/)")"                                                  # 오류는 그대로 막는다
+expect 1 says '태그 없음' "$(rv tag "$t" "$m$b" '')"                                                                  # frontmatter 는 고칠 수 있다
 # AI 용 원문의 링크(check-seo --raw-links · src/lib/SDD.md D11) — 인자 = 이름 · 글 x 의 원문 · llms-full 의 본문 · 글 x 의 HTML
 rl() { local d="$tmp/rl-$1"; mkdir -p "$d/posts/x" "$d/posts/한글" "$d/tags/a"; touch "$d/index.html" "$d/posts/한글/index.html" "$d/tags/a/index.html"; printf '%b\n' "$2" > "$d/posts/x.md"; printf '%b\n' "${3:-$ok}" > "$d/llms-full.txt"; printf '%s\n' "${4:-}" > "$d/posts/x/index.html"; echo "$d"; }
 # 깨진 표본은 오류가 꼭 하나여야 1 이다 — 다른 까닭으로 빨간 것을 잡았다고 세지 않는다
