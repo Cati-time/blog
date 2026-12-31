@@ -23,7 +23,7 @@ cd blog && ./scripts/setup.sh
 npm run dev
 ```
 
-브라우저에서 **http://localhost:4321/blog/** 를 엽니다.
+브라우저에서 **http://localhost:4321/blog/** 를 엽니다. 터미널에 다른 주소가 찍히면 그 주소를 엽니다.
 
 ### 이 저장소에서 일하기 전에
 

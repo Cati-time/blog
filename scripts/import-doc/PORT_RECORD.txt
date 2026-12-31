@@ -12,3 +12,27 @@ $ localci with -- port.sh      # python3 -m http.server 4321 로 4321 을 쥔 �
 {"message":"Dev server running at http://localhost:4322 (pid 86255, uptime 3s, background)","label":"SKIP_FORMAT","level":"info"}
 안내 주소: 404        # curl http://localhost:4321/blog/ 의 상태 코드
 {"message":"Stopped dev server (pid 86255).","label":"SKIP_FORMAT","level":"info"}
+
+고친 뒤 — 같은 날 10:3xZ · 247515f 위 고친 작업 트리 · localci with 로 돌림(임시 초안은 지움)
+4321 은 python3 -m http.server 가 쥠. «표본» 은 받은 화면에 글 제목이 나온 줄 수
+
+== 고치기 전 안내
+다음: npm run check:posts -- probe-doc   ·   미리보기 http://localhost:4321/blog/posts/probe-doc/
+== 고친 뒤 안내
+
+다음: npm run check:posts -- probe-doc
+미리보기: npx astro dev status 가 알려 주는 주소 뒤에 /blog/posts/probe-doc/ 를 붙여 엽니다. 서버가 없으면 사람은 npm run dev, Claude 는 blog-write 스킬 6 의 길로 띄웁니다
+끝값 0
+== 4321 이 찬 때 npm run dev
+{"message":"Dev server running at http://localhost:4322 (pid 71214)\n  Stop:   astro dev stop\n  Status: astro dev status\n  Logs:   astro dev logs","label":"SKIP_FORMAT","level":"info"}
+{"message":"Dev server running at http://localhost:4322 (pid 71214, uptime 0s, background)","label":"SKIP_FORMAT","level":"info"}
+http://localhost:4321/blog/posts/probe-doc/ 404 표본=0
+http://localhost:4322/blog/posts/probe-doc/ 200 표본=2
+{"message":"Stopped dev server (pid 71214).","label":"SKIP_FORMAT","level":"info"}
+== launch.json 의 명령
+npm run dev -- --port 3315
+
+{"message":"Dev server running at http://localhost:3315 (pid 74071)\n  Stop:   astro dev stop\n  Status: astro dev status\n  Logs:   astro dev logs","label":"SKIP_FORMAT","level":"info"}
+{"message":"Dev server running at http://localhost:3315 (pid 74071, uptime 0s, background)","label":"SKIP_FORMAT","level":"info"}
+http://localhost:3315/blog/ 200
+{"message":"Stopped dev server (pid 74071).","label":"SKIP_FORMAT","level":"info"}
