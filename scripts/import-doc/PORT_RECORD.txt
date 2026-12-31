@@ -1,0 +1,14 @@
+미리보기 주소 고장 — 기록 원문 (2026-12-31 08:19Z · 92da9af 위 작업 트리 · Astro 7.3.2)
+뺀 것: 로컬 CI 의 손 게이트 표지 줄과 개인 폴더 경로. 나머지는 출력 그대로다.
+
+$ node scripts/import-doc.mjs doc.md --slug probe-doc --category ax --platform web --force | tail -2
+다음: npm run check:posts -- probe-doc   ·   미리보기 http://localhost:4321/blog/posts/probe-doc/
+
+$ localci with -- port.sh      # python3 -m http.server 4321 로 4321 을 쥔 뒤 npm run dev · npx astro dev status · curl
+> blog@0.0.1 dev
+> astro dev
+
+{"message":"Dev server running at http://localhost:4322 (pid 86255)\n  Stop:   astro dev stop\n  Status: astro dev status\n  Logs:   astro dev logs","label":"SKIP_FORMAT","level":"info"}
+{"message":"Dev server running at http://localhost:4322 (pid 86255, uptime 3s, background)","label":"SKIP_FORMAT","level":"info"}
+안내 주소: 404        # curl http://localhost:4321/blog/ 의 상태 코드
+{"message":"Stopped dev server (pid 86255).","label":"SKIP_FORMAT","level":"info"}
