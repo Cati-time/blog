@@ -8,6 +8,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { SITE, CATEGORIES } from './site.config.mjs';
 
 // ── 사이트맵 정리용: 글 frontmatter 를 가볍게 읽는다 (빌드 설정 단계라 컬렉션 API 를 못 쓴다) ──
+// 초안 거르기의 담당은 src/lib/posts.ts getPosts 다. 여기는 astro:content 가 생기기 전에 읽혀 그것을 부를 수 없어 따로 거른다.
 const BLOG_DIR = './src/content/blog';
 /** @typedef {{ slug: string, category?: string, platform?: string, draft: boolean, date?: string }} PostMeta */
 /** @type {PostMeta[]} */

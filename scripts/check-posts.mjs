@@ -19,6 +19,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
+import { CATEGORIES } from '../site.config.mjs';
 
 const ROOT = process.cwd();
 const BLOG = join(ROOT, 'src/content/blog');
@@ -62,6 +63,8 @@ const STYLE_ATTR = /<[a-z][^>]*\sstyle\s*=/i;
 const CLASS_ATTR = /<[a-z][^>]*\sclass(Name)?\s*=/i;
 const PRIVATE_IP = /\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b/;
 const INTERNAL_HOST = /\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(internal|corp|lan|intra)\b/i;
+// W7 — 블로그 안 주소로 가는 마크다운 절대 링크. 분류 이름은 site.config.mjs 에서 읽는다
+const ROOT_LINK = new RegExp(String.raw`\]\(/(${['posts', 'tags', ...CATEGORIES.map((c) => c.id)].join('|')})/`);
 const EMAIL = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
 
 let errors = 0;
@@ -121,7 +124,7 @@ for (const file of files) {
 		if (EMAIL.test(line)) add('warn', n, 'W5', `이메일 주소 '${line.match(EMAIL)[0]}' — 개인정보라면 지우세요`);
 		if (/(\*\*|__)(?=\S)[^*_]*?[\p{P}\p{S}]\1(?=[\p{L}\p{N}])/u.test(line) || /(?<![*\w])\*(?=\S)[^*]*?[\p{P}\p{S}]\*(?=[\p{L}\p{N}])/u.test(line))
 			add('warn', n, 'W8', '문장부호로 끝나는 강조 뒤에 글자가 붙어 강조가 풀립니다 — <strong>…</strong> 로 쓰거나 띄어 쓰세요');
-		if (/\]\(\/(posts|tags|ax|architecture)\//.test(line) || /href=["']\/(posts|tags)\//.test(line))
+		if (ROOT_LINK.test(line) || /href=["']\/(posts|tags)\//.test(line))
 			add('warn', n, 'W7', '절대 링크에 /blog 가 빠졌습니다 — 다른 글은 ../slug/ 처럼 상대 경로로');
 	});
 
