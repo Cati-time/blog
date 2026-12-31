@@ -237,8 +237,10 @@ Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKF
    - 속성 추가 → **URL 접두어** → **`https://cati-time.github.io/`** (맨 위 주소 — 블로그와 앞으로 만들 페이지를 한 속성으로 본다)
    - 확인 방법 **HTML 태그** → `<meta name="google-site-verification" content="…">` 의 `content` 값을 복사
    - 루트 저장소 `index.html` 의 `<head>` **와** 블로그 `SEO.googleSiteVerification` 에 **같은 값**을 넣고 push → 배포 후(캐시 10분) Search Console 에서 **확인**. 맨 위 페이지가 `/blog/` 로 넘어가서 구글 검증기는 넘어간 뒤의 블로그 첫 페이지에서 태그를 찾는다 — 루트에만 넣었더니 실패했다(2026-10-08). 네이버는 루트의 태그로 확인됐다.
-   - 왼쪽 **Sitemaps** 에 `https://cati-time.github.io/blog/sitemap-index.xml` 제출
-   - **URL 검사** 에 주요 글 주소를 넣고 **색인 생성 요청** — 새 사이트는 이게 가장 빠르다
+   - 왼쪽 **Sitemaps** → «새 사이트맵 추가» 의 입력 칸에 **`blog/sitemap-index.xml`** 을 넣고 제출한다. 앞의 `https://cati-time.github.io/` 는 화면에 이미 붙어 있다
+   - 제출 직후 상태가 «가져올 수 없음» 이고 «마지막으로 읽은 날짜» 가 비어 있으면 아직 읽지 않은 것이다. 다시 제출하지 말고 하루 이틀 기다린다
+   - **URL 검사** 에 글 목록 `https://cati-time.github.io/blog/posts/` 부터 넣고 **색인 생성 요청** 을 누른다. 그다음 주요 글 주소를 넣는다
+   - 여기까지는 제출이다. **아래 «구글 제출이 끝났는지 확인하기» 의 표가 모두 맞아야 끝난다**
 2. **네이버 서치어드바이저** — https://searchadvisor.naver.com
    - 사이트 등록 → **`https://cati-time.github.io`** (최상위 주소. 네이버는 최상위 주소 등록을 안내한다 — 아래 «루트 사이트» 가 먼저 떠 있어야 한다)
    - **HTML 태그** 방식 → `content` 값을 루트 저장소 `index.html` 의 `naver-site-verification` 줄에 넣고 push → 소유 확인
@@ -250,6 +252,26 @@ Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKF
 등록 후 검색 결과에 나오기까지 며칠에서 몇 주 걸립니다. Claude 에게 «구글 확인 코드 이거야: …» 라고 주면 넣고 커밋합니다.
 
 새 사이트는 **들어오는 링크**가 있어야 검색엔진이 빨리 찾습니다. 회사 홈페이지 · GitHub 조직 프로필과 이 저장소의 About(Website) · LinkedIn 글에 블로그 주소를 걸어 두세요.
+
+### 구글 제출이 끝났는지 확인하기
+
+소유 확인만 하고 끝난 줄 알면 색인이 빠진 채로 남는다. 2026-10-08 에 소유 확인을 했지만 사이트맵 제출이 빠져, 2026-12-29 까지 구글이 글 주소를 몰랐다(제출된 사이트맵 0개 · `/blog/posts/` 는 «Google에는 아직 알려지지 않은 URL»).
+
+| 볼 것 | 어디서 | 끝난 상태 |
+| --- | --- | --- |
+| 사이트맵 상태 | Search Console → Sitemaps | «성공» 이고 «마지막으로 읽은 날짜» 가 차 있다 |
+| 발견된 페이지 수 | 같은 줄 | 배포된 사이트맵의 주소 수와 같다(아래 명령으로 센다) |
+| 글 목록 색인 | URL 검사 → `https://cati-time.github.io/blog/posts/` | «URL이 Google에 등록되어 있음» |
+
+```bash
+curl -s https://cati-time.github.io/blog/sitemap-0.xml | grep -o '<loc>' | wc -l
+```
+
+그 뒤의 점검은 구글에서 `site:cati-time.github.io/blog` 를 검색해 나온 글 수를 아래 표에 한 줄씩 더한다. `site:` 결과는 대략의 수라, 어긋나 보이면 Search Console 의 «페이지» 를 기준으로 삼는다.
+
+| 날짜 | `site:` 결과 | 사이트맵 |
+| --- | --- | --- |
+| 2026-12-29 | 첫 화면 1 · 글 0 | 처음 제출함(2026-12-29) · 아직 읽지 않음 |
 
 ### 루트 사이트 — `Cati-time/cati-time.github.io`
 
