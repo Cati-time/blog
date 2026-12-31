@@ -1,0 +1,32 @@
+원문의 글 사이 링크 고장 — 기록 원문 (2026-12-31)
+상대 링크를 그 파일의 주소로 풀어 요청함. 개인 폴더 경로는 뺌.
+
+$ python3 links.py <통합선 dist>      # 코드 블록 · 인라인 코드를 빼고 링크를 종류별로 셈
+('.md', '../slug') 119 없는 주소 119 [('admin-server-architecture-1-one-way.md', 12, '../admin-server-architecture-2-what-went-wrong/'), ...]
+('.md', '그림') 42 없는 주소 42
+('.md', '바깥') 5 없는 주소 0
+('llms-full', '../slug') 119 없는 주소 119
+('llms-full', '그림') 42 없는 주소 42
+('llms-full', '바깥') 5 없는 주소 0
+('llms-full', '전체 주소') 25 없는 주소 0
+$ curl -s -o /dev/null -w '%{http_code}' https://cati-time.github.io/blog/posts/where-to-cut/  →  200
+$ curl -s -o /dev/null -w '%{http_code}' https://cati-time.github.io/blog/where-to-cut/  →  404
+$ curl -s -o /dev/null -w '%{http_code}' https://cati-time.github.io/blog/llms-full.txt  →  200
+$ curl … https://cati-time.github.io/where-to-cut/  →  404
+
+$ python3 pub.py      # 공개 사이트의 원문을 받아 다른 글 링크를 풀고 요청함 (종류, 응답 코드) 개수
+원문 25 편
+파일 주소 기준 [(('.md', 404), 119), (('llms-full', 404), 119)]
+글 페이지 기준 [(('.md', 200), 119), (('llms-full', 200), 119)]
+
+배포 판: 공개 사이트가 어느 커밋인지는 안 잼(응답에 표지가 없음). 통합선 dist 는 main-cicd@7e236de 의 것.
+$ curl -sI https://cati-time.github.io/blog/where-to-cut  →  HTTP/2 404  
+$ curl -sI https://cati-time.github.io/blog/where-to-cut/  →  HTTP/2 404  
+$ curl -sI https://cati-time.github.io/blog/posts/where-to-cut  →  HTTP/2 301  location: https://cati-time.github.io/blog/posts/where-to-cut/ 
+
+고친 뒤 (2026-12-31 · 로컬 CI 줄에서 빌드 · 견준 것 = main-cicd@7e236de 의 빌드)
+$ node scripts/check-seo.mjs --raw-links <고치기 전 dist>  →  끝값 1 · 원문 링크 119 · llms-full 144 · 오류 262(링크 238 + 글 페이지와 수가 다른 글 24)
+$ node scripts/check-seo.mjs  →  끝값 0 · 발행 글 25편 · 오류 0 · 경고 0 · 원문 링크 119 · llms-full 144
+전후 대조: 파일 더해짐 0 · 빠짐 0 · 달라진 파일 25(모두 원문) · 링크 밖 차이가 있는 파일 0
+전체 주소로 바뀐 글 링크: .md 119 · llms-full 119 · 글 페이지 HTML 의 글 링크 119 · 글마다 견줘 어긋난 글 0
+$ bash scripts/guards/test-guards.sh  →  끝값 0

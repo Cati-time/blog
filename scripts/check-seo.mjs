@@ -4,15 +4,18 @@
  * 발행된 글마다: 제목 · 설명 길이, 태그, 글 사이 링크, 빌드 결과(HTML 메타 · JSON-LD · 사이트맵 · 원문 .md · llms.txt)를 본다.
  * 오류는 exit 1, 권고는 경고만. 기준은 .claude/skills/blog-seo/SKILL.md.
  * 초안 점검: npm run check:seo -- <slug> — 빌드 없이 원문만 본다(제목 · 설명 · 태그 · 요약 절 · 글 링크 · 그림 alt · 사이트 핵심 키워드).
+ * 원문 링크만: npm run check:seo -- --raw-links <dist> — 원문(.md · llms-full.txt)의 링크가 있는 파일로 가는지만 본다(짝 시험이 부른다).
  * 사이트 핵심 키워드의 정본은 site.config.mjs SITE_KEYWORDS(R-BLOG-SEO).
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { SITE_KEYWORDS } from '../site.config.mjs';
+import { join, relative } from 'node:path';
+import { SITE, SITE_KEYWORDS } from '../site.config.mjs';
+import { blankCode } from '../src/lib/markdown-code.mjs';
 
 const ROOT = process.cwd();
 const BLOG = join(ROOT, 'src/content/blog');
-const DIST = join(ROOT, 'dist');
+const rawAt = process.argv.indexOf('--raw-links');
+const DIST = rawAt > 0 ? process.argv[rawAt + 1] ?? '' : join(ROOT, 'dist');
 const errors = [];
 const warns = [];
 const err = (s, m) => errors.push(`${s}: ${m}`);
@@ -67,6 +70,66 @@ const checkSource = (slug, src, f) => {
 		if (!together && (!existsSync(target) || fm(readFileSync(target, 'utf8')).draft)) err(slug, `깨진 글 링크 ../${m[1]}/ (초안이거나 없음 — 함께 발행하면 슬러그를 같이 주기)`);
 	}
 };
+
+// AI 용 원문의 링크 — 그 파일의 공개 주소로 풀어, 우리 사이트로 가는 것이 dist 에 있는지 본다(규칙 src/lib/SDD.md D11)
+const checkRawLinks = () => {
+	const root = `${SITE.url}${SITE.base.replace(/\/$/, '')}/`;
+	const { hostname, pathname: base } = new URL(root);
+	// 목록과 글자 그대로 견준다 — 맥의 파일 시스템은 대소문자를 가르지 않는다
+	const files = new Set(readdirSync(DIST, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(DIST, join(e.parentPath, e.name))));
+	const count = { md: 0, full: 0 };
+	const scan = (file, text, kind) => {
+		const prose = blankCode(text);
+		for (const m of prose.matchAll(/\]\(\s*<?((?:[^\s()<>]|\([^\s()]*\))+)/g)) {
+			let i = m.index;
+			for (let depth = 0; i >= 0; i--) {
+				if (prose[i] === ']') depth++;
+				else if (prose[i] === '[' && --depth === 0) break;
+			}
+			if ((prose[i - 1] === '!' && prose[i - 2] !== '\\') || m[1].startsWith('#')) continue; // 그림 · 같은 글의 절
+			let path;
+			try {
+				const url = new URL(m[1], root + file);
+				if (url.hostname !== hostname) continue;
+				path = decodeURIComponent(url.pathname);
+			} catch {
+				err(file, `원문 링크를 풀 수 없음 ${m[1]}`);
+				continue;
+			}
+			count[kind]++;
+			const inSite = `${path}/` === base ? '' : path.startsWith(base) ? path.slice(base.length) : null; // /blog 밖이면 깨진 링크
+			if (inSite === null || !(files.has(inSite) || files.has(join(inSite, 'index.html')))) err(file, `원문 링크가 없는 주소로 감 ${m[1]}`);
+		}
+	};
+	const postLink = new RegExp(`\\]\\(\\s*<?${root.replace(/[.]/g, '\\.')}posts/[^/)\\s]+/`, 'g');
+	for (const f of files) {
+		if (!/^posts\/[^/]+\.md$/.test(f)) continue;
+		const text = readFileSync(join(DIST, f), 'utf8');
+		scan(f, text, 'md');
+		// 코드로 잘못 가려 빠뜨린 링크 — 바꾸는 쪽과 같은 blankCode 로는 못 보므로 글 페이지의 링크 수와 견준다
+		const page = f.replace(/\.md$/, '/index.html');
+		const inPage = files.has(page) ? (readFileSync(join(DIST, page), 'utf8').match(/<a [^>]*href="\.\.\/(?!\.)[^/"]+\/?(?:[#?][^"]*)?"/g) ?? []).length : 0;
+		const inRaw = (text.match(postLink) ?? []).length;
+		if (inRaw < inPage) err(f, `글 페이지의 글 링크 ${inPage} 개 가운데 원문에서 전체 주소로 나간 것이 ${inRaw} 개`);
+	}
+	// 한 글의 안 닫힌 코드 블록이 뒤 글을 가리지 않게 글마다 나눈다
+	const full = files.has('llms-full.txt') ? readFileSync(join(DIST, 'llms-full.txt'), 'utf8') : '';
+	for (const part of full.split(/\n---\n\n(?=# .*\n\n> .*\n\n- 주소: )/)) scan('llms-full.txt', part, 'full');
+	if (!count.md) err('site', '원문 .md 에서 센 링크가 0 — 셀 것이 없으면 통과가 아니다');
+	if (!count.full) err('site', 'llms-full.txt 에서 센 링크가 0');
+	return `원문 링크 ${count.md} · llms-full ${count.full}`;
+};
+
+if (rawAt > 0) {
+	if (!existsSync(DIST)) {
+		console.error('check-seo: --raw-links 뒤에 빌드 결과 폴더를 줍니다');
+		process.exit(2);
+	}
+	const counted = checkRawLinks();
+	for (const e of errors) console.log('  오류 ' + e);
+	console.log(`check-seo: ${counted} · 오류 ${errors.length}`);
+	process.exit(errors.length ? 1 : 0);
+}
 
 // 초안 점검 — 슬러그를 주면 그 글의 원문만 본다 (시리즈는 슬러그를 함께 준다)
 if (only.length) {
@@ -132,10 +195,11 @@ for (const slug of published) {
 	if (!llms.includes(`/posts/${slug}.md`)) err(slug, 'llms.txt 목차에 없음');
 }
 for (const d of readdirSync(join(DIST, 'posts'))) if (d.endsWith('.md') && !published.includes(d.slice(0, -3))) err(d, '초안이 원문 .md 로 나감');
+const counted = checkRawLinks();
 
 for (const s of skipped) console.log('  건너뜀 ' + s);
 
 for (const w of warns) console.log('  경고 ' + w);
 for (const e of errors) console.log('  오류 ' + e);
-console.log(`check-seo: 발행 글 ${published.length}편 · 오류 ${errors.length} · 경고 ${warns.length} · 키워드 건너뜀 ${skipped.length}`);
+console.log(`check-seo: 발행 글 ${published.length}편 · 오류 ${errors.length} · 경고 ${warns.length} · 키워드 건너뜀 ${skipped.length} · ${counted}`);
 process.exit(errors.length ? 1 : 0);
