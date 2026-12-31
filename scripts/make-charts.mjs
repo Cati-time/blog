@@ -1797,3 +1797,41 @@ const W = 600;
 		out(dir + 'three-roles.svg', svg(W, H, '각각 맡는 일', '컨텍스트 엔지니어링은 지금 이 일에 필요한 것을 컨텍스트 창에, 세컨드 브레인은 문서의 자리와 이름을, 하네스 엔지니어링은 언제 넣을지와 쓸 도구를 맡는다. 그 아래에는 코드와 기준 문서라는 기준이 있고, 맨 아래에서 사람이 코드를 어디서 끊을지처럼 통찰이 필요한 판단을 내린다.', b));
 	}
 }
+
+// ── ai-and-seniority — Remote Labor Index 최고 자동화율 (remotelabor.ai · 논문 2510.26787 · 2026-12-31 확인) ─────────
+{
+	// [표시, 2025-10-01 부터 지난 날수, %]
+	const data = [
+		['25.10', 29, 2.5],
+		['25.11', 54, 3.8],
+		['26.4', 204, 6.3],
+		['26.6', 251, 15.8],
+		['26.9', 356, 21.3],
+		['26.11', 404, 41.3],
+		['26.12', 446, 52.9],
+	];
+	const H = 340, L = 48, R = 28, T = 76, B = 64;
+	const pw = W - L - R, ph = H - T - B, max = 60, days = 460;
+	const y = (v) => T + ph - (v / max) * ph;
+	const x = (d) => L + (d / days) * pw;
+	let b = text(16, 28, '외주 프로젝트를 AI 가 끝까지 해낸 비율', { size: 17, fill: C.text, weight: 700 });
+	b += text(16, 48, 'Remote Labor Index · 그때 가장 잘한 모델 기준', { size: 12, fill: C.subtle });
+	for (const g of [0, 20, 40, 60]) {
+		b += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="${C.grid}" stroke-width="1"/>`;
+		b += text(L - 6, y(g) + 4, `${g} %`, { size: 12, anchor: 'end', fill: C.subtle });
+	}
+	b += `<polyline points="${data.map(([, d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${C.s1}" stroke-width="2" stroke-linejoin="round"/>`;
+	data.forEach(([m, d, v], i) => {
+		const cx = x(d).toFixed(1);
+		b += `<circle cx="${cx}" cy="${y(v).toFixed(1)}" r="4.5" fill="${C.s1}" stroke="${C.surface}" stroke-width="2"/>`;
+		// 앞의 두 점은 25일 차이라 값과 날짜를 양쪽으로 벌린다
+		const dx = i === 0 ? -14 : i === 1 ? 14 : 0;
+		b += text((x(d) + dx).toFixed(1), (y(v) - 12).toFixed(1), v, { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
+		b += text((x(d) + dx).toFixed(1), H - B + 20, m, { size: 12, anchor: 'middle', fill: C.subtle });
+	});
+	b += text(16, H - 12, '연.월 · 게임 · 디자인 · 데이터 분석 등. 백엔드 개발은 빠져 있습니다', { size: 12, fill: C.subtle });
+	out(
+		'src/content/blog/ai-and-seniority/rli-trend.svg',
+		svg(W, H, '외주 프로젝트를 AI 가 끝까지 해낸 비율', 'Remote Labor Index 최고 자동화율 꺾은선 그래프. 2025년 10월 2.5 %, 11월 3.8 %, 2026년 4월 6.3 %, 6월 15.8 %, 9월 21.3 %, 11월 41.3 %, 12월 52.9 %. 백엔드 개발은 빠져 있다.', b),
+	);
+}
