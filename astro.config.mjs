@@ -29,6 +29,9 @@ const filledListPages = new Set(posts.flatMap((p) => [`${p.category}/`, `${p.cat
 const categoryIds = new Set(CATEGORIES.map((c) => c.id));
 // 글 페이지의 lastmod = 수정일 또는 발행일
 const lastmod = new Map(posts.map((p) => [`/posts/${p.slug}/`, p.date]));
+// 첫 화면과 전체 글 목록은 글 목록이 내용이라 가장 늦은 글 날짜를 쓴다(src/components/SDD.md D5)
+const newest = posts.map((p) => p.date ?? '').filter((d) => !Number.isNaN(Date.parse(d))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+if (newest) for (const path of ['/', '/posts/']) lastmod.set(path, newest);
 /** @param {string} page */
 const sitePath = (page) => new URL(page).pathname.slice(basePath.length - 1).replace(/^\//, '');
 

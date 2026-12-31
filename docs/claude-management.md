@@ -272,6 +272,9 @@ curl -s https://cati-time.github.io/blog/sitemap-0.xml | grep -o '<loc>' | wc -l
 | 날짜 | `site:` 결과 | 사이트맵 |
 | --- | --- | --- |
 | 2026-12-29 | 첫 화면 1 · 글 0 | 처음 제출함(2026-12-29) · 아직 읽지 않음 |
+| 2026-12-31 | 맨 위 주소와 `/blog/` 2 · 글 0 | «가져올 수 없음» · 읽은 날짜 비어 있음 |
+
+AI 검색까지 재는 질문 · 원인 · 색인 요청 차례는 `docs/domain/search.md` 가 갖는다.
 
 ### 루트 사이트 — `Cati-time/cati-time.github.io`
 

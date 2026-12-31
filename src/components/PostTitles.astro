@@ -1,0 +1,66 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import { postUrl, type Post } from '../lib/posts';
+interface Props {
+	posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<ul class="titles">
+	{
+		posts.map((post) => (
+			<li>
+				<a href={postUrl(post)}>
+					{post.data.title}
+					{post.data.draft && <span class="draft">초안</span>}
+				</a>
+				<FormattedDate date={post.data.pubDate} />
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.titles {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-4);
+	}
+	a {
+		flex: 1;
+		min-width: 0;
+		padding: var(--space-2) 0;
+		color: var(--color-text);
+		line-height: var(--leading-snug);
+		overflow-wrap: anywhere;
+	}
+	a:hover {
+		color: var(--color-accent);
+	}
+	li :global(time) {
+		flex-shrink: 0;
+		color: var(--color-text-subtle);
+		font-size: var(--text-sm);
+	}
+	.draft {
+		margin-left: var(--space-2);
+		color: var(--color-text-subtle);
+		font-size: var(--text-xs);
+	}
+	@media (max-width: 40rem) {
+		li {
+			flex-direction: column;
+			gap: 0;
+			padding-bottom: var(--space-2);
+		}
+		a {
+			padding-bottom: var(--space-1);
+		}
+	}
+</style>
