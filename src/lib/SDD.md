@@ -59,3 +59,18 @@
 | K1 ~ K6 원문 링크 검사 | D11 · K2 는 D10 | `scripts/check-seo.mjs` |
 
 예외 ↔ 설계 칸: D7 = E28 · E30 ~ E34 · E36 · E43, D8 = E38 · E39, D9 = E37, D10 = E29 · E47 · E48 · E56, D11 = E40 · E44 · E49 ~ E55 · E57 ~ E59, D12 = E44.
+
+## 초안 판단을 한 곳으로 — refactor(T-013820)
+
+| 칸 | 지금 | 바꾼 뒤 | 바깥에서 보이는 차이 |
+| --- | --- | --- | --- |
+| D13 낸 글 고르기(`astro.config.mjs`) | 설정을 읽을 때 frontmatter 의 `draft` 로 거름 | 작은 integration `read-built-posts` 가 `astro:build:done` 에서 받은 `pages` 에 `posts/<폴더>/` 가 있는 글만 씀. 모으기 전에 두 표를 비운다 | 없음. `draft: true # 메모` · `True` 처럼 두 읽기가 갈리던 꼴에서는 사이트맵이 담당을 따른다(지금 그런 글 0) |
+| D14 부르는 차례 | — | `sitemap()` 바로 앞에 둔다. Astro 는 integration 을 적힌 차례로 하나씩 부른다. 뒤에 두면 분류 페이지와 수정일이 빠진다. `sitemap()` 의 훅을 감싸면 차례를 안 타지만 플러그인 안쪽을 고치는 꼴이라 쓰지 않는다 | 없음 |
+| D15 분류 · 날짜 읽기 | 정규식 | 그대로. 읽는 때만 빌드 뒤로 옮긴다 | 없음 |
+
+| 순서도 칸(`BDD.md` 의 H) | 설계 칸 | 코드 자리 |
+| --- | --- | --- |
+| H1 · H2 | D13 | `src/lib/posts.ts` `getPosts` · `src/pages/posts/[...slug].astro` |
+| H3 | D13 · D14 | `astro.config.mjs` `read-built-posts` |
+| H4 | D15 | 〃 |
+| H5 | D14 | `astro.config.mjs` `sitemap()` |
