@@ -120,6 +120,8 @@ expect 0 test "$(sm home "$(lm /)$(lm /posts/ $t)")" = 1
 expect 0 test "$(sm list "$(lm / $t)$(lm /posts/)$(lm /posts/x/ $t)")" = 1
 expect 0 test "$(sm old "$(lm / 2026-12-01)$(lm /posts/ 2026-12-01)")" = 2
 expect 0 test "$(sm new "$(lm / 2026-12-30)$(lm /posts/ 2026-12-30)")" = 2
+# 배포 뒤 검색엔진 알림(scripts/indexnow/SDD.md D10) — 이 기계 안의 임시 서버만 쓴다
+expect 0 node --test --test-reporter=dot scripts/indexnow/submit.test.mjs
 # 문장 검수 세 회차 가드(WORKFLOW 칸 2-1 · ADR-0007) — 임시 저장소에 글 x 와 커밋을 지어 잰다. 인자 = 커밋 제목들(시각은 하나씩 늘어남)
 rr_c() { local t="2026-01-01T00:00:$(printf %02d "$n") +0000"; GIT_AUTHOR_DATE="$t" GIT_COMMITTER_DATE="$t" git -C "$d" -c user.name=t -c user.email=t@t commit -q --allow-empty -m "$1"; }
 rr_r() { rr_c "$1"$'\n\n'"Review-Read: x ${3:-$(git -C "$d" rev-parse HEAD:src/content/blog/x/index.md)} $2"; }   # 표지 + 읽은 자취

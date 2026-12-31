@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      resend:
+        description: '검색엔진에 다시 알릴 글(쉼표로 · 지운 글은 앞에 - · 모두는 all). 비우면 바뀐 글만'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -17,6 +22,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -24,6 +31,14 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 24
+      # 배포 앞에서 공개본과 새 빌드를 견줘 알릴 글을 고른다. 실패해도 배포는 이어지고, 실패는 notify 가 보인다(scripts/indexnow/SDD.md)
+      - name: Pick changed posts (IndexNow)
+        id: plan
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          RESEND: ${{ inputs.resend }}
+        run: node scripts/indexnow/submit.mjs plan --dist dist --only="$RESEND"
 
   deploy:
     needs: build
@@ -35,3 +50,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # 배포가 끝난 뒤 바뀐 글 주소를 빙 · 네이버 등에 알린다. 실패해도 배포는 성공이다
+  notify:
+    needs: [build, deploy]
+    if: github.ref == 'refs/heads/main'
+    continue-on-error: true
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Notify search engines (IndexNow)
+        env:
+          PLAN: ${{ needs.build.outputs.plan }}
+        run: node scripts/indexnow/submit.mjs send --endpoint https://api.indexnow.org/indexnow
