@@ -4,6 +4,7 @@
 #   빌드(npm)와 check-seo · check-wording 은 부른 인자만 적는 가짜다. 두 가드는 진짜다.
 # 쓰임: localci-range.test.sh [<localci.sh>] — 다른 판을 넘기면 그 판을 잰다(고치기 전 재현).
 set -u
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE   # 훅에서 불려도 임시 저장소만 건드린다
 here=$(cd "$(dirname "$0")" && pwd); decl=$(cd "$(dirname "${1:-$here/../localci.sh}")" && pwd)/$(basename "${1:-localci.sh}")
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
@@ -25,6 +26,7 @@ want() { # 이름 · rc · 로그에 있어야 할 글 · 없어야 할 글
 	[ -z "${4:-}" ] || ! grep -qF -- "$4" "$log" || bad="$bad · 로그에 «$4» 있음"
 	if [ -n "$bad" ]; then echo "짝 시험 실패: 범위 $1 → $bad"; fail=1; else echo "짝 시험 통과: 범위 $1 rc $rc"; fi
 }
+full() { grep -qx '부름 seo ' "$log" || { echo "짝 시험 실패: 범위 $1 전체 check:seo 가 안 돎"; fail=1; }; }
 git init -q -b main "$d"; c docs/a base
 lane; c docs/a 'edit: 첫 일'; g checkout -q main; g merge -q --no-ff lane -m 'line merge'; g checkout -q lane; c docs/b 'edit: 이어 하는 일'
 gate;  want 'R1 착지한 가지에 새 커밋 · 들어온 것은 머지 커밋뿐' 0 '커밋 1 ·'
@@ -46,9 +48,17 @@ g checkout -q main; c docs/z 'edit: 남의 일'; far=$(g rev-parse main); g chec
 ci gate "$far"; want 'G2 기준점이 HEAD 의 조상이 아님' 17
 ci gate 0123456789012345678901234567890123456789; want 'G3 기준점이 없는 커밋' 17
 lane
-gate;  want 'G4 새 커밋 0 — 두 가드만 건너뛰고 전체 점검은 돎' 0 '새 커밋 없음' '범위 안 커밋 0'; grep -qx '부름 seo ' "$log" || { echo '짝 시험 실패: 범위 G4 전체 check:seo 가 안 돎'; fail=1; }
-lane; c docs/b 'edit: 오타'; line; want 'L1 러너 · 평범한 레인' 0 '커밋 1 ·'; g reset -q --hard HEAD^1
+m=$(g commit-tree -p main -p main~1 -m 'merge only' 'main^{tree}'); g reset -q --hard "$m"
+gate;  want 'G4 새 커밋 0(머지 커밋뿐) — 두 가드만 건너뜀' 0 '새 커밋 없음' '범위 안 커밋 0'; full G4
+echo y >> "$d/docs/b"; g add -A; g commit -q --amend -m 'merge with change'
+gate;  want 'G5 머지 커밋에 숨은 변경' 15 '범위 안 커밋 0'
+g checkout -qB side main; g commit -q --allow-empty -m 'edit: 용어 결정(옆 레인 · 내용 차이 0)'; lane; g merge -q --no-ff side -m 'merge side'
+gate;  want 'G6 옆 레인만 머지한 레인 — 그 커밋도 이 묶음' 15
+lane; post mine 'edit: 본문'; g checkout -q main; g merge -q --no-ff lane -m 'line merge'; g checkout -q lane; g merge -q --ff-only main
+gate;  want 'G7 통합선 끝의 게이트(--compare) — 마지막 묶음을 봄' 16; g checkout -q main; g reset -q --hard HEAD^1
+lane; c docs/b 'edit: 오타'; line; want 'L1 러너 · 평범한 레인' 0 '커밋 1 ·'; full L1; ci '' ''; want 'L1 회차 표지가 빔 — 러너처럼' 0 '커밋 1 ·'; g reset -q --hard HEAD^1
 lane; c docs/b 'edit: 용어 결정 반영'; c docs/b 'edit: 오타'; line; want 'L2 러너 · 등록 없는 용어 결정' 15; g reset -q --hard HEAD^1
 lane; post mine 'edit: 본문'; line; want 'L3 러너 · 검수 표지 없는 글' 16; g reset -q --hard HEAD^1
-lane; post mine $'edit: 본문\n\nReview-Skip: mine 시험'; line; want 'L4 러너 · 글 레인 덧이 돎' 0 '부름 seo mine --strict'
+lane; post mine $'edit: 본문\n\nReview-Skip: mine 시험'; line; want 'L4 러너 · 글 레인 덧이 돎' 0 '부름 seo mine --strict'; g reset -q --hard HEAD^1
+lane; g reset -q --hard "$(g commit-tree -p main -p main~1 -m 'merge only' 'main^{tree}')"; line; want 'L5 러너 · 머지 커밋뿐인 묶음은 전처럼 멈춤' 15 '범위 안 커밋 0'
 exit $fail
