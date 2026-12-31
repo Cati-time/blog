@@ -321,6 +321,7 @@ val state by viewModel.uiState.collectAsStateWithLifecycle()
 
 ### 작은 팁
 
+- 쓰기 전에 **독자가 검색창에 칠 질문 두 개**를 정하고, 글이 그 질문에 답하게 씁니다. 우리끼리 붙인 이름만 제목에 쓰지 않습니다.
 - **제목**은 검색될 말로 구체적으로: "상태 관리 이야기" 보다 "Compose 에서 StateFlow 와 remember 구분하기"
 - **description** 은 한 문장 요약. 목록과 링크 공유 미리보기에 그대로 나옵니다.
 - 코드는 핵심만 짧게. 전체 파일은 링크로.
