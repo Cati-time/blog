@@ -66,6 +66,40 @@ root=$PWD
 seo_in() ( cd "$1" && node "$root/scripts/check-seo.mjs" x --strict )
 d=$(kw skip '<!-- site-keyword-skip: 주제가 안드로이드 계층이라 무관 -->'); expect 0 seo_in "$d"
 d=$(kw empty '<!-- site-keyword-skip: -->'); expect 1 seo_in "$d"
+# AI 용 원문의 링크(check-seo --raw-links · src/lib/SDD.md D11) — 인자 = 이름 · 글 x 의 원문 · llms-full 의 본문 · 글 x 의 HTML
+rl() { local d="$tmp/rl-$1"; mkdir -p "$d/posts/x" "$d/posts/한글" "$d/tags/a"; touch "$d/index.html" "$d/posts/한글/index.html" "$d/tags/a/index.html"; printf '%b\n' "$2" > "$d/posts/x.md"; printf '%b\n' "${3:-$ok}" > "$d/llms-full.txt"; printf '%s\n' "${4:-}" > "$d/posts/x/index.html"; echo "$d"; }
+# 깨진 표본은 오류가 꼭 하나여야 1 이다 — 다른 까닭으로 빨간 것을 잡았다고 세지 않는다
+raw() { local out rc; out=$(node scripts/check-seo.mjs --raw-links "$1"); rc=$?; [ $rc = 1 ] && [ "$(grep -c '^  오류 ' <<< "$out")" != 1 ] && return 9; return $rc; }
+u=$(node -e "import('./site.config.mjs').then(({ SITE: s }) => console.log(s.url + s.base.replace(/\/\$/, '')))"); ok="[x]($u/posts/x/)"; f='```'; n='[n](../n/)'
+expect 0 raw "$(rl good "$ok [한글]($u/posts/한글/#절 \"제목\") [홈]($u) [밖](https://example.com/n/) ![a [b] c](./n.svg) \`$n\`\n\n$f\n$n\n$f")"
+expect 0 raw "$(rl codes "$ok\n\n~~~\n$n\n~~~\n\n\`\`\`\`\n$f\n$n\n\`\`\`\`\n\n> $f\n> $n\n> $f\n\n- $f\n  $n\n  $f\n\n$f\n> $f\n$n\n$f\n\n$f\n    $f\n$n\n$f\n\n$f\n$f js\n$n\n$f\n\n- a\n\n글\n$f\n$n\n$f")"   # 코드로 가려야 하는 꼴
+expect 1 raw "$(rl rel "$ok [n](../x/)")"                                     # 원문 .md 의 상대 링크(이 고장)
+expect 1 raw "$(rl full "$ok" "$ok [n](../x/)")"                              # llms-full 에서만 — /blog 밖으로 풀린다
+expect 1 raw "$(rl gone "$ok [n]($u/posts/n/)")"                              # 없는 글
+expect 1 raw "$(rl case "$ok [n]($u/posts/X/)")"                              # 대소문자가 다름
+expect 1 raw "$(rl nfd "$ok [n]($u/posts/$(node -e 'process.stdout.write("한글".normalize("NFD"))')/)")"   # 자모가 풀린 한글
+expect 1 raw "$(rl dir "$ok [n]($u/tags)")"                                   # index.html 없는 폴더
+expect 1 raw "$(rl http "$ok [n](http://${u#https://}/posts/n/)")"            # http 로 적은 우리 주소
+expect 1 raw "$(rl pct "$ok [n]($u/posts/%E0%A4%A/)")"                        # 풀 수 없는 %
+expect 1 raw "$(rl angle "$ok [n](<../n/>)")"
+expect 1 raw "$(rl sp "$ok [n]( ../n/)")"
+expect 1 raw "$(rl paren "$ok [n]($u/posts/x/(n))")"
+expect 1 raw "$(rl bang "$ok \\\\\\\\![n](../n/)")"                               # \! 뒤는 그림이 아니라 링크
+expect 1 raw "$(rl esc "$ok \\\\\\\\\`$n\\\\\\\\\`")"                                 # \` 는 코드가 아님
+expect 1 raw "$(rl info "$ok\n\n$f a \`b\`\n$n")"                              # 뒤에 백틱이 있는 ``` 는 펜스가 아님
+expect 1 raw "$(rl tick "$ok\n\n가 \` 나\n\n$n \` 다")"                          # 짝 없는 백틱이 다음 문단의 백틱과 짝이 되지 않음
+expect 1 raw "$(rl indent "$ok\n\n글\n    $f\n$n")"                            # 네 칸 들여쓴 ``` 는 펜스가 아님
+expect 1 raw "$(rl quote "$ok\n\n> $f\n> 코드\n\n$n")"                         # 인용이 끝나면 코드도 끝
+expect 1 raw "$(rl list "$ok\n\n- $f\n  a\n\n글\n\n$n")"                        # 목록이 끝나면 코드도 끝
+expect 1 raw "$(rl yaml "$ok" "$ok\n$f\n---\n\n# 주석\n$f\n$n")"               # 코드 안 --- 는 글 경계가 아님
+expect 1 raw "$(rl open "$ok" "# 가\n\n$ok\n\n$f\n\n---\n\n# 나\n\n> 설명\n\n- 주소: u\n\n$n")"   # 앞 글의 안 닫힌 코드
+expect 1 raw "$(rl anchor '[절](#a)')"                                        # .md 에서 센 링크 0
+expect 1 raw "$(rl nofull "$ok" '글')"                                        # llms-full 에서 센 링크 0
+expect 1 raw "$(rl page "$ok\n\n<pre>\n$f\n</pre>\n$n" "" '<a href="../x/">x</a><a href="../n/">n</a>')"   # 코드로 잘못 가려 빠진 링크 — 글 페이지의 수가 더 많다
+expect 2 raw "$tmp/rl-none"
+# 게이트가 부르는 전체 점검에서도 그 항목이 돈다 — 다른 오류가 섞이므로 끝값이 아니라 글로 본다
+whole() { ( cd "$1" && node "$root/scripts/check-seo.mjs" | grep -q '원문 링크가 없는 주소로 감 ../n/' ); }
+d=$(kw raw ''); cp -R "$(rl whole "$ok $n")" "$d/dist"; expect 0 whole "$d"
 # 문장 검수 세 회차 가드(WORKFLOW 칸 2-1 · ADR-0007) — 임시 저장소에 글 x 와 커밋을 지어 잰다. 인자 = 커밋 제목들(시각은 하나씩 늘어남)
 rr_c() { local t="2026-01-01T00:00:$(printf %02d "$n") +0000"; GIT_AUTHOR_DATE="$t" GIT_COMMITTER_DATE="$t" git -C "$d" -c user.name=t -c user.email=t@t commit -q --allow-empty -m "$1"; }
 rr_r() { rr_c "$1"$'\n\n'"Review-Read: x ${3:-$(git -C "$d" rev-parse HEAD:src/content/blog/x/index.md)} $2"; }   # 표지 + 읽은 자취

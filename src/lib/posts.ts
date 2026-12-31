@@ -37,7 +37,8 @@ export async function getTagCounts(): Promise<[string, number][]> {
 export const getCategory = (id: string) => CATEGORIES.find((c) => c.id === id)!;
 export const getPlatform = (id: string) => PLATFORMS.find((p) => p.id === id)!;
 
-export function postUrl(post: Post): string {
+/** 글 주소(경로) — id 만 있으면 된다 */
+export function postUrl(post: Pick<Post, 'id'>): string {
 	return `${base}posts/${post.id}/`;
 }
 
