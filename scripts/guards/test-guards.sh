@@ -100,6 +100,20 @@ expect 2 raw "$tmp/rl-none"
 # 게이트가 부르는 전체 점검에서도 그 항목이 돈다 — 다른 오류가 섞이므로 끝값이 아니라 글로 본다
 whole() { ( cd "$1" && node "$root/scripts/check-seo.mjs" | grep -q '원문 링크가 없는 주소로 감 ../n/' ); }
 d=$(kw raw ''); cp -R "$(rl whole "$ok $n")" "$d/dist"; expect 0 whole "$d"
+# 첫 화면의 글 링크(src/components/SDD.md D6) — 인자 = 이름 · 첫 화면 HTML · 글 x 의 초안 여부. 전체 점검이라 다른 오류가 섞이므로 «첫 화면» 오류만 남겨 견준다
+hl() { local d; d=$(kw "home-$1" ''); cp -R "$(rl "home-$1" "$ok")" "$d/dist"; printf '%s\n' "$2" > "$d/dist/index.html"; [ "${3:-}" = draft ] && perl -pi -e 's/^tags:/draft: true\ntags:/' "$d/src/content/blog/x/index.md"; ( cd "$d" && node "$root/scripts/check-seo.mjs" | sed -n -e '/첫 화면/s/^  오류 //p' -e 's/^check-seo: 발행 글.*/끝/p' ); }
+b=$(node -e "import('./site.config.mjs').then(({ SITE: s }) => console.log(s.base.replace(/\/\$/, '')))"); a="<a class=\"t\" href=\"$b/posts/x/\">x</a>"
+expect 0 test "$(hl good "$a <a href=\"$b/posts/\">전체</a> <a href=\"$b/posts/x.md\">원문</a>")" = 끝
+expect 0 test "$(hl none "<a href=\"$b/posts/\">전체</a> <link href=\"$b/posts/x/\">" | tr '\n' '|')" = "x: 첫 화면의 글 링크가 0개(1개여야 함)|끝|"
+expect 0 test "$(hl twice "$a $a" | tr '\n' '|')" = "x: 첫 화면의 글 링크가 2개(1개여야 함)|끝|"
+expect 0 test "$(hl extra "$a <a href=\"$b/posts/y/\">y</a>" | tr '\n' '|')" = "y: 첫 화면이 없는 글 페이지로 감|끝|"
+expect 0 test "$(hl draft "$a" draft | tr '\n' '|')" = "site: 첫 화면과 견줄 공개한 글이 없음|끝|"
+# 사이트맵의 첫 화면 · 전체 글 목록에 수정일(D5) — «수정일» 오류만 센다
+sm() { local d; d=$(kw "sm-$1" ''); cp -R "$(rl "sm-$1" "$ok")" "$d/dist"; printf '%s' "$2" > "$d/dist/sitemap-0.xml"; ( cd "$d" && node "$root/scripts/check-seo.mjs" | grep -c '수정일 없음' ); }
+lm() { printf '<url><loc>%s%s</loc>%s</url>' "$u" "$1" "${2:-}"; }; t='<lastmod>2026-12-29T00:00:00.000Z</lastmod>'
+expect 0 test "$(sm good "$(lm / "$t")$(lm /posts/ "$t")")" = 0
+expect 0 test "$(sm home "$(lm /)$(lm /posts/ "$t")")" = 1
+expect 0 test "$(sm list "$(lm / "$t")$(lm /posts/)$(lm /posts/x/ "$t")")" = 1
 # 문장 검수 세 회차 가드(WORKFLOW 칸 2-1 · ADR-0007) — 임시 저장소에 글 x 와 커밋을 지어 잰다. 인자 = 커밋 제목들(시각은 하나씩 늘어남)
 rr_c() { local t="2026-01-01T00:00:$(printf %02d "$n") +0000"; GIT_AUTHOR_DATE="$t" GIT_COMMITTER_DATE="$t" git -C "$d" -c user.name=t -c user.email=t@t commit -q --allow-empty -m "$1"; }
 rr_r() { rr_c "$1"$'\n\n'"Review-Read: x ${3:-$(git -C "$d" rev-parse HEAD:src/content/blog/x/index.md)} $2"; }   # 표지 + 읽은 자취

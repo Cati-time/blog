@@ -3,11 +3,14 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import PostList from '../components/PostList.astro';
+import PostTitles from '../components/PostTitles.astro';
 import { SITE, SITE_KEYWORDS } from '../consts';
 import { CATEGORIES, categoryUrl, filterPosts, getPosts, platformsOf } from '../lib/posts';
 
 const posts = await getPosts();
 const recent = posts.slice(0, SITE.recentPostsCount);
+// 첫 화면에서 공개한 글 모두로 바로 간다 — 검색엔진은 아는 페이지의 링크로 새 글을 찾는다(src/components/SDD.md D1)
+const older = posts.slice(SITE.recentPostsCount);
 const base = import.meta.env.BASE_URL;
 const homeUrl = new URL(base, Astro.site).href;
 const jsonLd = {
@@ -61,10 +64,21 @@ const jsonLd = {
 			<section>
 				<div class="section-head">
 					<h2>최근 글</h2>
-					{posts.length > recent.length && <a href={`${base}posts/`}>전체 글 보기 →</a>}
+					{older.length > 0 && <a href={`${base}posts/`}>전체 글 보기 →</a>}
 				</div>
 				<PostList posts={recent} />
 			</section>
+
+			{
+				older.length > 0 && (
+					<section class="older">
+						<div class="section-head">
+							<h2>지난 글</h2>
+						</div>
+						<PostTitles posts={older} />
+					</section>
+				)
+			}
 		</main>
 		<Footer />
 	</body>
@@ -150,6 +164,9 @@ const jsonLd = {
 	}
 	.cat-subs a:hover {
 		color: var(--color-accent);
+	}
+	.older {
+		margin-top: var(--space-12);
 	}
 	.section-head {
 		display: flex;

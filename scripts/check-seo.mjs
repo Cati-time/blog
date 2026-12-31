@@ -190,6 +190,13 @@ for (const k of SITE_KEYWORDS) {
 	if (!llms.includes(`${k.name}(${k.en})`)) err('site', `llms.txt 핵심 주제에 «${k.name}» 없음`);
 }
 if (!home.includes('"about":[')) err('site', '홈 JSON-LD about 없음');
+// 첫 화면에서 공개한 글마다 링크 하나 — 검색엔진은 아는 페이지의 링크로 새 글을 찾는다(src/components/SDD.md D6)
+const homeLinks = new Map();
+for (const [, slug] of home.matchAll(new RegExp(`<a\\s[^>]*?href="${SITE.base.replace(/\/$/, '')}/posts/([^/"]+)/["#?]`, 'g'))) homeLinks.set(slug, (homeLinks.get(slug) ?? 0) + 1);
+if (!published.length) err('site', '첫 화면과 견줄 공개한 글이 없음');
+for (const slug of published) if (homeLinks.get(slug) !== 1) err(slug, `첫 화면의 글 링크가 ${homeLinks.get(slug) ?? 0}개(1개여야 함)`);
+for (const path of ['/', '/posts/']) if (!sitemap.includes(`<loc>${SITE.url}${SITE.base.replace(/\/$/, '')}${path}</loc><lastmod>`)) err('site', `사이트맵의 ${path} 에 수정일 없음`);
+for (const slug of homeLinks.keys()) if (!existsSync(join(DIST, 'posts', slug, 'index.html'))) err(slug, '첫 화면이 없는 글 페이지로 감');
 for (const slug of published) {
 	if (!sitemap.includes(`/posts/${slug}/`)) err(slug, '사이트맵에 없음');
 	if (!llms.includes(`/posts/${slug}.md`)) err(slug, 'llms.txt 목차에 없음');
