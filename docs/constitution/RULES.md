@@ -331,6 +331,7 @@ flowchart LR
 | 문장 검수 표지를 손으로 확인한다 | 검수 커밋을 한 뒤 | `node scripts/guards/review-rounds.mjs <통합선>..HEAD`(이름은 WORKFLOW 칸 6) | `scripts/guards/review-rounds.mjs` | — | 출력이 대는 회차의 커밋을 본다 |
 | 용어 결정의 등록을 손으로 확인한다 | 용어 결정 커밋을 한 뒤 | `bash scripts/guards/wording-decision.sh <통합선>..HEAD`(이름은 WORKFLOW 칸 6) | `scripts/guards/wording-decision.sh` | — | 용어집 등록을 같은 묶음에 더한다 |
 | 가드의 짝 시험을 돌린다 | 가드를 고친 뒤 | `bash scripts/guards/test-guards.sh` | `scripts/guards/` | — | 빨간 장면을 고친 뒤 다시 돌린다 |
+| 조문 이행 표를 잰다 | 표나 표가 댄 줄을 고치고 커밋한 뒤 · 제출하기 바로 앞 | `machine-budget run --label <이름> --grade light -- conformance-check <레포 폴더> --ref <제출할 머리> --list <harness 폴더>@main-cicd:desks/guide/rule-addresses` | `docs/constitution/CONFORMANCE.md` | 눈으로 세기 — 막는 것 없음 | 출력이 댄 주소의 행만 다시 잰다 · rc 2 는 못 잰 것이라 통과가 아니다 |
 | 레인 게이트를 돌린다 | ① 커밋 ② 감독 허가(WORKFLOW 칸 6 «통합선 동시 회차») | `localci gate --base main --wait 3600` | `scripts/localci.sh` | `scripts/localci.sh` 를 바로 실행하기 — 훅 `localci-decl-guard` · `--base` 빼기 — 막는 것 없음 | 로그의 처음 실패한 줄을 읽는다 |
 | 통합선에 착지한다 | ① 게이트 rc 0 ② 헌법이면 심사 적합(`AMENDMENT.md` §3 의 7) | `localci submit --base main --branch <내 가지> --ticket <T-번호>` 다음에 `localci run --base main --wait 3600`(백그라운드) | `scripts/localci.sh` | 통합선에 손으로 머지하기 — 막는 것 없음 | 통합선 상태의 막힘 줄을 읽는다 |
 | 통합선 상태와 게이트 자리를 본다 | 없음 | `localci status --base main` | 필요 없음 | `--base` 없이 부르기 — 막는 것 없음 | 감독에게 알린다 |
