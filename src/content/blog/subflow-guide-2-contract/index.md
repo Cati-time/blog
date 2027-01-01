@@ -9,7 +9,7 @@ draft: false
 ---
 
 > **Subflow 해설 시리즈**
-> [① Subflow 란 무엇인가](../subflow-guide-1-what/) · ② 계약 항목 8개, 하나하나 (이 글) · [③ 저장소마다 어떻게 다른가](../subflow-guide-3-across-repos/)
+> [① AI 워크플로우 설계의 세 계층](../subflow-guide-1-what/) · ② 계약 항목 8개, 하나하나 (이 글) · [③ 저장소마다 어떻게 다른가](../subflow-guide-3-across-repos/)
 
 ## 한 줄로
 

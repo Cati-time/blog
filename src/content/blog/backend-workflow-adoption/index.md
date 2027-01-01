@@ -8,7 +8,7 @@ tags: ['business-flow', 'workflow', 'ai-agent', 'spring', 'testing']
 draft: false
 ---
 
-> 이 글은 [셋이 남았을 때 — 우리 팀이 Business Flow 에 정착하기까지](../business-flow-story/) 의 백엔드 편입니다. Subflow 가 무엇인지는 [Subflow 해설 ①](../subflow-guide-1-what/) 에 따로 정리했습니다.
+> 이 글은 [셋이 남은 개발팀이 AI 에이전트와 일하는 법 — Business Flow 에 정착하기까지](../business-flow-story/) 의 백엔드 편입니다. Subflow 가 무엇인지는 [Subflow 해설 ①](../subflow-guide-1-what/) 에 따로 정리했습니다.
 
 ## 한 줄로
 
@@ -123,4 +123,4 @@ Business Flow 한 건이 실제로 어떻게 도는지, 대화 기록을 읽는 
 - 테스트가 초록이어도 안전하지 않습니다. 빠진 분기와 mock 의 사각지대를 따로 확인해야 합니다.
 - 점검의 기준은 문서가 아니라 코드입니다.
 
-이렇게 일한 뒤 백엔드 업무 가운데 얼마나 AI 에게 넘어갔는지는 [AI 가 일을 얼마나 하나 — 업무를 행동으로 나눠 파악하는 자동화율](../backend-ax-automation-rate/) 에서 업무별로 확인해 봤습니다.
+이렇게 일한 뒤 백엔드 업무 가운데 얼마나 AI 에게 넘어갔는지는 [AX 를 백엔드 직무에 얼마나 적용했나 — 업무를 행동으로 나눠 센 AI 자동화율](../backend-ax-automation-rate/) 에서 업무별로 확인해 봤습니다.
