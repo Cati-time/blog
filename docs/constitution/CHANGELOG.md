@@ -29,3 +29,4 @@
 | 2027-01-01 | 검색어마다 대표 글을 적는 표와 기준값 · 구글이 아직 모르는 글은 제목 · 설명 · 첫 답 문단을 한꺼번에 바꿀 수 있음(사용자가 고른 것만) · AI 검색을 Claude · 구글 AI 개요 · ChatGPT 로 잼 — `docs/domain/search.md` · WORKFLOW 칸 16 «노출 재기» | [ADR-0020](../adr/constitution/ADR-0020-representative-posts.md) |
 | 2027-01-01 | 글은 필자의 주장과 개발자 장면을 먼저 정하고, 처음 읽기를 문장 검수 앞으로 옮김(장면이 0 이면 뼈대로 돌려보냄 · 설명하는 글 제외) · «조사를 빠짐없이 소비» 를 «쓸 절 또는 안 씀 + 까닭» 으로 — WORKFLOW 칸 2-1 · 스킬 blog-compose · blog-humanize · blog-wording | [ADR-0021](../adr/workflow/ADR-0021-scene-before-polish.md) |
 | 2027-01-01 | 낸 글 전체의 검색 노출을 되풀이해 재고 고치는 루트 플로우를 세움 — `workflow/rootflow/exposure-flow.md` · WORKFLOW 칸 1 · 3 · 11 | [ADR-0022](../adr/workflow/ADR-0022-exposure-flow.md) |
+| 2027-01-01 | canon 0.48.0 판 올림 — 정지점에서는 감독의 답을 받고 움직임 · `main` 에 올릴 것은 감독이 한 줄로만 알림 · 상설은 헌법 · 도구 레인 둘 · 도구 쓰는 길 표(RULES §10) · 행동 장면 표(`INSTALL_PLAN.md`) · `AGENTS.md` 네 줄(T-014246) | [ADR-0023](../adr/constitution/ADR-0023-canon-0.48.0-uplift.md) |

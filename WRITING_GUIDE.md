@@ -32,7 +32,7 @@ Cati time Tech Blog 에 글을 쓰는 팀원을 위한 안내서입니다. 처�
 | 단계 | 명령 또는 행동 | 시간 |
 | --- | --- | --- |
 | 준비 | `./scripts/setup.sh` | 처음 한 번, 2~3분 |
-| 새 글 | `npm run new "제목" slug --category … --platform …` | 몇 초 |
+| 새 글 | `npm run new -- "제목" slug --category … --platform …` | 몇 초 |
 | 미리보기 | `npm run dev` → http://localhost:4321/blog/ | 저장하면 바로 반영 |
 | 발행 | PR 올리기 → 리뷰 → 머지 | 머지 후 1~2분 뒤 사이트 반영 |
 | (선택) 기존 문서 가져오기 | `npm run import …` | [8장](#8-문서-가져오기--노션구글-문서markdown-을-그대로) |
@@ -126,7 +126,7 @@ git switch main && git pull && git switch -c feat/compose-state
 ### 4-2. 글 파일 생성
 
 ```bash
-npm run new "Compose 상태 관리 정리" compose-state --category architecture --platform android --tags compose,state --draft
+npm run new -- "Compose 상태 관리 정리" compose-state --category architecture --platform android --tags compose,state --draft
 ```
 
 | 인자 | 필수 | 설명 |
@@ -696,7 +696,7 @@ scripts/setup.sh                   ← 설치 스크립트
 | --- | --- |
 | `./scripts/setup.sh` | 처음 설치 |
 | `npm run dev` | 미리보기 서버 (http://localhost:4321/blog/) |
-| `npm run new "제목" slug --category … --platform …` | 새 글 |
+| `npm run new -- "제목" slug --category … --platform …` | 새 글 |
 | `npm run build` | 배포와 같은 검사 + 빌드 |
 | `npm run preview` | 빌드 결과 미리보기 |
 | `npm run import -- <문서> --slug … --category … --platform …` | 노션·구글 문서·Markdown 문서 가져오기 |
