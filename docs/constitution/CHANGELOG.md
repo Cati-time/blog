@@ -31,3 +31,5 @@
 | 2027-01-01 | 낸 글 전체의 검색 노출을 되풀이해 재고 고치는 루트 플로우를 세움 — `workflow/rootflow/exposure-flow.md` · WORKFLOW 칸 1 · 3 · 11 | [ADR-0022](../adr/workflow/ADR-0022-exposure-flow.md) |
 | 2027-01-01 | canon 0.48.0 판 올림 — 정지점에서는 감독의 답을 받고 움직임 · `main` 에 올릴 것은 감독이 한 줄로만 알림 · 상설은 헌법 · 도구 레인 둘 · 도구 쓰는 길 표(RULES §10) · 행동 장면 표(`INSTALL_PLAN.md`) · `AGENTS.md` 네 줄(T-014246) | [ADR-0023](../adr/constitution/ADR-0023-canon-0.48.0-uplift.md) |
 | 2027-01-01 | 0.48.0 감수 정정 — 원천에는 티켓으로, 뼈대 초안으로 조사를 청하고 구조는 회신 뒤 확정 · «막음» 의 뜻(WORKFLOW 칸 7) · 초안 착지의 때 · 빠진 행동 아홉과 조건 일곱 · RULES §7 바깥 접점 그래프 · AMENDMENT §3 상태 줄 조건과 심사 중 통합선 받기 · 옛 ADR 상태 줄 · `docs/claude-management.md` 처음 설정 절 삭제 | [ADR-0024](../adr/constitution/ADR-0024-audit-corrections-0.48.0.md) |
+| 2027-01-01 | 지침 파일을 둘로 나눔 — `CLAUDE.md` 는 하드룰 · 값 · 사람 몫, `AGENTS.md` 는 글과 코드 규약(심링크 규칙을 걷음) — AMENDMENT §3 의 6 · §4 · WORKFLOW 칸 6 · RULES §1-2 · §5 · §10 | [ADR-0025](../adr/constitution/ADR-0025-agent-guide-split.md) |
+| 2027-01-01 | 시험표의 줄은 초안 점검이 재고 감독은 질문이 좋은지만 봄 — RULES R-BLOG-SEO · §10 · `SINGLE_ENTRY.md` | [ADR-0026](../adr/constitution/ADR-0026-exposure-row-check.md) |

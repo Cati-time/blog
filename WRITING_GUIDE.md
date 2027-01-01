@@ -431,7 +431,7 @@ npm run import -- ~/Downloads/Export-123/회고.html --slug team-retro --categor
 
 ## 9. Claude Code 로 포스팅하기
 
-Claude Code 를 쓰면 명령어를 외우지 않고 **말로** 포스팅할 수 있습니다. 이 저장소에는 포스팅용 스킬 두 개(`blog-write` 문서 옮기기 · `blog-compose` 취재해서 함께 쓰기)와 규칙(`CLAUDE.md`)이 들어 있어서, 저장소를 열기만 하면 Claude 가 이 블로그의 절차를 알고 시작합니다.
+Claude Code 를 쓰면 명령어를 외우지 않고 **말로** 포스팅할 수 있습니다. 이 저장소에는 포스팅용 스킬 두 개(`blog-write` 문서 옮기기 · `blog-compose` 취재해서 함께 쓰기)와 규칙(`CLAUDE.md` · `AGENTS.md`)이 들어 있어서, 저장소를 열기만 하면 Claude 가 이 블로그의 절차를 알고 시작합니다.
 
 ```
 처음 한 번: 계정 · 설치 · 저장소 열기
