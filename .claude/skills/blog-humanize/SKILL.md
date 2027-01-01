@@ -36,7 +36,7 @@ description: >-
    - 글마다 `node scripts/check-wording.mjs <slug> --strict` rc 0 · `node scripts/check-seo.mjs <slug>`(초안은 `--strict`) 새 오류 0.
    - 숫자 · 인용 보존 대조: `git diff -U0 -- <파일> | grep -E '^[-+]' | grep -oE '[0-9][0-9,.]*' | sort | uniq -c` 로 지운 줄 · 넣은 줄의 숫자 수가 같은지 · «…» 안이 같은지.
    - 바뀐 줄을 읽고 뜻이 바뀐 줄 · 새 내용 · 유보가 단정이 된 줄은 그 묶음에 돌려보낸다(SendMessage).
-6. **착지** — `npm run build` → 커밋(`edit:` · 메시지에 «글 n 편 · 바뀐 문장 n · 검사 전 → 후» 집계 · 문장 검수 회차면 제목에 «<slug> 검수 <n>/3 사람답게 — 고친 문장 <수>» · 본문에 `Review-Read: <slug> <읽은 blob> <서브에이전트 id>` · 0 이면 `--allow-empty`) → 로컬 CI → 통합선. 사용자에게는 글마다 «전 → 후» 표본 몇 줄을 보여 준다. 발행한 글은 push 하면 바로 바뀌므로 사용자가 본 뒤 main 머지 · push.
+6. **착지** — `npm run build` → 커밋(`edit:` · 메시지에 «글 n 편 · 바뀐 문장 n · 검사 전 → 후» 집계 · 문장 검수 회차면 제목에 «<slug> 검수 <n>/3 사람답게 — 고친 문장 <수>» · 본문에 `Review-Read: <slug> <읽은 blob> <서브에이전트 id>` · 0 이면 `--allow-empty`) → 로컬 CI → 통합선. 사용자에게는 글마다 «전 → 후» 표본 몇 줄을 보여 준다. 발행한 글은 `main` 에 올라가면 바로 바뀌므로 그 전에 사용자가 본다. `main` 머지와 push 는 사용자가 한다.
 
 ### 지시서 (묶음마다 · 빈칸만 바꿔 쓴다)
 

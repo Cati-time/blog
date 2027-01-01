@@ -8,14 +8,15 @@
 
 - 헌법은 단독으로 고치지 않고 개정 절차로 고친다 — `AMENDMENT.md` §3
 - 레인 가지에서 일하고, 로컬 CI 가 초록일 때 통합선에 착지한다 — WORKFLOW 칸 6
-- `main` 머지와 push(= 공개 배포)는 하지 않는다. 착지하면 «통합선에 착지했습니다 · main 머지 · push 하면 배포됩니다» 라고 알린다 — WORKFLOW 칸 6 · 스킬 `blog-compose` «발행»
+- 도구를 쓰기 전에 [RULES «도구 쓰는 길»](docs/constitution/RULES.md#10-도구-쓰는-길) 을 먼저 읽는다 — RULES §10
+- `main` 머지와 push(= 공개 배포)는 하지 않고, 사용자에게 하자고 말하지도 않는다. 착지하면 감독에게 착지한 가지와 sha 를 보고한다 — WORKFLOW §감독 «`main` 알림»
 - 끝났다고 말하기 전에 그 일의 완료 기준을 맞춘다 — WORKFLOW 칸 5
 - 커밋 메시지는 접두어로 시작한다: `post:` 새 글 · 발행 / `edit:` 글 수정 / `fix:` 버그 / `style:` 디자인 / `config:` 설정 / `chore:` 의존성 · 도구 / `docs(constitution):` 헌법 — 정본(이 줄)
-- 저장소 설정(`gh api`)은 바꾸기 전에 사용자에게 확인한다 — RULES §7
+- 저장소 설정은 바꾸기 전에 사용자에게 확인한다 — RULES §7
 
 ### 글
 
-- 새 글은 `npm run new` 로 초안을 만들고, 사용자가 «발행» 이라고 할 때만 공개로 바꾼다(`--publish` 는 쓰지 않는다) — R-BLOG-DRAFT · 명령은 WRITING_GUIDE
+- 새 글은 초안으로 만들고, 사용자가 «발행» 이라고 할 때만 공개로 바꾼다 — R-BLOG-DRAFT · 명령은 RULES §10
 - 취재해서 쓰는 글은 루트 플로우대로 쓴다 — WORKFLOW 칸 2-1 · 스킬 `blog-compose`
 - 받은 문서는 본문을 그대로 옮긴다 — R-BLOG-VERBATIM · 스킬 `blog-write`
 - 분류는 `site.config.mjs` 의 값만 쓰고, 애매하면 사용자에게 묻는다 — R-BLOG-TAXONOMY

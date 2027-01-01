@@ -67,7 +67,7 @@ description: >-
 
 ### ③ 살 붙이기
 
-1. 글 파일: `npm run new "제목" slug --category <…> --platform <…> --tags a,b --draft`. 처음부터 `draft: true` 다.
+1. 글 파일: `npm run new -- "제목" slug --category <…> --platform <…> --tags a,b --draft`. 처음부터 `draft: true` 다.
 2. 섹션마다 «왜» → 실제 사례(코드 · 커밋) → 숫자 → 대가 순으로 쓴다. 좋아지지 않은 것과 대가도 쓴다.
 3. 그림은 `scripts/make-charts.mjs` 에 구간을 더해 SVG 로 만든다. 그림의 숫자는 글의 숫자와 같은 데이터에서 나온다.
 4. `npm run build` 통과 → 커밋(`post:` 새 초안 · `edit:` 고침) → dev 서버로 보여 준다.
@@ -97,7 +97,7 @@ description: >-
 
 - 사용자가 «발행» 이라고 할 때만 한다. ⑤를 마친 글이면 아래만 하면 된다.
   1. `pubDate` · `draft: false` · 시리즈 상자 링크를 바꾼다. 보고에서 사용자가 본 잇는 문장을 관련 발행 글에 넣는다(다시 묻지 않음 · `updatedDate` 그대로).
-  2. `npm run build` → `npm run check:seo` 오류 0 → `post:` 커밋 → 로컬 CI 로 통합선 착지 → «통합선에 착지했습니다 · main 머지 · push 하면 배포됩니다»(WORKFLOW 칸 2 · 칸 6).
+  2. `npm run build` → `npm run check:seo` 오류 0 → `post:` 커밋 → 로컬 CI 로 통합선 착지 → 감독에게 착지한 가지와 sha 를 보고한다(WORKFLOW 칸 2 · §감독 «`main` 알림»).
 - push 뒤에는 배포(Actions)와 공개 주소를 확인한다. 막 배포된 직후에는 CDN 이 옛 응답을 최대 10분 들고 있을 수 있다.
 - 이어서 **검색 노출 점검**을 한다(WORKFLOW 칸 2-1 · 묻지 않고 매번): 확인 기록에 네 칸(공개된 날 · 알림 · 색인을 요청한 주소와 네이버에 청한 주소 · 재는 날 둘)을 적어 보고하고, 감독이 «노출 재기 <slug>» 티켓을 연 뒤 닫는다. 차례는 `blog-seo` «발행한 뒤».
 - 발행 뒤 정정이 생기면 `edit:` 로 고치고, 지표를 모으는 팀이면 «발행 뒤 정정» 으로 알린다.

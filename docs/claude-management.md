@@ -201,7 +201,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://cati-time.github.io/blog/
 
 | 요청 예시 | Claude가 하는 일 | push |
 | --- | --- | --- |
-| "Kotlin 코루틴 예외 처리로 글 초안 써줘" | `npm run new ... --draft` → 본문 작성 → 빌드 검증 → 커밋 | 사용자 (초안이라 배포돼도 안 보임) |
+| "Kotlin 코루틴 예외 처리로 글 초안 써줘" | `npm run new -- ... --draft` → 본문 작성 → 빌드 검증 → 커밋 | 사용자 (초안이라 배포돼도 안 보임) |
 | "이 글 발행해줘" | `draft: false` 로 변경, description·태그 점검 → 빌드 → 커밋 | 사용자 |
 | "오타·링크 점검해줘" | 전체 글 검사 후 수정 커밋 | 사용자 |
 | "배포 확인해줘" | Actions 결과·사이트 응답 확인, 실패 시 원인 분석·수정 커밋 | 사용자 |
@@ -209,7 +209,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://cati-time.github.io/blog/
 | "의존성 업데이트해줘" | `npm outdated` → 업데이트 → 빌드 검증 → 커밋 | 사용자 |
 | "디자인/기능 바꿔줘" | 컴포넌트 수정 → dev 서버로 화면 확인 → 커밋 | 사용자 |
 
-Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKFLOW 칸 6)에 착지한 뒤 "통합선에 착지했습니다 · main 머지 · push 하면 배포됩니다" 라고 알려줍니다. 그때 통합선을 `main` 에 머지하고 GitHub Desktop 에서 **Push origin** 또는 `git push` 를 하면 됩니다(WORKFLOW 칸 6).
+Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKFLOW 칸 6)에 착지합니다. `main` 에 올릴 것이 모이면 감독이 «무엇이 · 어느 sha 까지 · 어느 브랜치로» 를 한 줄로 알립니다(WORKFLOW §감독 «`main` 알림»). 직접 올릴 때는 통합선을 `main` 에 머지하고 GitHub Desktop 에서 **Push origin** 을 누르거나 `git push` 를 합니다.
 
 ---
 

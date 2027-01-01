@@ -42,11 +42,11 @@ npm run dev
 ## 글 쓰는 흐름
 
 ```
-브랜치 만들기 → npm run new … → 작성·로컬 확인 → PR → 리뷰·머지 → 1~2분 뒤 자동 배포
+브랜치 만들기 → npm run new -- … → 작성·로컬 확인 → PR → 리뷰·머지 → 1~2분 뒤 자동 배포
 ```
 
 ```bash
-npm run new "Compose 상태 관리 정리" compose-state --category architecture --platform android --tags compose --draft
+npm run new -- "Compose 상태 관리 정리" compose-state --category architecture --platform android --tags compose --draft
 ```
 
 | 메뉴 | 하위 메뉴 |
