@@ -34,16 +34,6 @@
 
 ## 2. 1회 설정 절차 (사용자가 할 일)
 
-### 2-0. 지금 쌓여 있는 커밋 올리기
-
-로컬에 원격보다 앞선 커밋이 있습니다. 먼저 push 하세요.
-
-```bash
-cd ~/Documents/0.dev/blog && git push -u origin main
-```
-
-GitHub Desktop 을 쓴다면 **File → Add Local Repository** 로 이 폴더를 추가한 뒤 **Push origin** 을 누르면 됩니다.
-
 ### 2-1. GitHub CLI 설치 + 로그인
 
 Claude가 GitHub 설정·배포 상태를 다루는 통로입니다. push 권한과는 별개입니다.
@@ -345,7 +335,6 @@ AI 검색까지 재는 질문 · 원인 · 색인 요청 차례는 `docs/domain/
 - [x] 저장소 `Cati-time/blog` 생성 (Public)
 - [x] 원격 초기 커밋(LICENSE) 로컬에 병합
 - [x] 사이트 설정을 `/blog` 하위 경로 기준으로 전환, 글 주소는 `/blog/posts/<slug>/`
-- [ ] 로컬 커밋 push (§2-0) — 사용자
 - [ ] GitHub CLI 설치·로그인 (§2-1) — 사용자
 - [ ] giscus 앱 설치 (§2-2) — 사용자
 - [ ] Pages 활성화, Discussions 켜기, giscus ID 반영 (§3) — Claude
