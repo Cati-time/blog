@@ -34,3 +34,4 @@
 | 2027-01-01 | 지침 파일을 둘로 나눔 — `CLAUDE.md` 는 하드룰 · 값 · 사람 몫, `AGENTS.md` 는 글과 코드 규약(심링크 규칙을 걷음) — AMENDMENT §3 의 6 · §4 · WORKFLOW 칸 6 · RULES §1-2 · §5 · §10 | [ADR-0025](../adr/constitution/ADR-0025-agent-guide-split.md) |
 | 2027-01-01 | 시험표의 줄은 초안 점검이 재고 감독은 질문이 좋은지만 봄 — RULES R-BLOG-SEO · §10 · `SINGLE_ENTRY.md` | [ADR-0026](../adr/constitution/ADR-0026-exposure-row-check.md) |
 | 2027-01-01 | 조문 이행 표 `CONFORMANCE.md` 첫 판 — canon 주소 588 · web-kind 규칙 7 · 안 잼 0 · RULES §5 간극 행 · WORKFLOW 칸 3 · AMENDMENT §1 · ADR-0025 · 0026 착지 sha | [ADR-0027](../adr/constitution/ADR-0027-conformance-table.md) |
+| 2027-01-02 | 감독 지표 보고를 canon 표와 꼴로 맞춤 · 적재 여섯을 기록에 남김 · 칸 17 몫 · 이행 표 명령의 `--timeout` · `CLAUDE.md` 에 발행하기 전 — WORKFLOW 칸 11 · 17 · §감독 §7-1 · RULES §10 · 이행 표 36 행이 «있다» · ADR-0027 착지 sha | [ADR-0028](../adr/workflow/ADR-0028-metrics-report-canon.md) |
