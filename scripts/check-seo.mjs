@@ -164,11 +164,17 @@ function readExposure() {
 	const rows = [];
 	let last = head + 1; // 머리 아래 구분 줄
 	while (lines[last + 1]?.startsWith('|')) rows.push({ line: ++last + 1, cells: cells(lines[last]) });
-	return { width: cells(lines[head]).length, last: last + 1, next: Math.max(0, ...rows.map((r) => Number(r.cells[0]) || 0)) + 1, rows };
+	// 표가 빈 줄로 끊겨 떨어져 나온 줄 — 다음 제목 앞까지
+	const cut = [];
+	for (let i = last + 1; i < end && !lines[i].startsWith('#'); i++) if (lines[i].startsWith('|')) cut.push({ line: i + 1, cells: cells(lines[i]) });
+	return { width: cells(lines[head]).length, last: last + 1, next: Math.max(0, ...rows.map((r) => Number(r.cells[0]) || 0)) + 1, rows, cut };
 }
 function checkExposure(slug, table) {
-	const rows = table.rows.filter((r) => r.cells[1]?.replace(/^`|`$/g, '') === slug);
-	if (!rows.length) return warn(slug, `시험표에 줄이 없음 — ${EXPOSURE} ${table.last}번째 줄 아래에 넣고 질문을 채움: | ${table.next} | \`${slug}\` | <질문 1> | <질문 2> | 아래 기록 |`);
+	const own = (r) => r.cells[1]?.replace(/^`|`$/g, '') === slug;
+	const rows = table.rows.filter(own);
+	const cut = table.cut.find(own);
+	if (!rows.length && cut) return warn(slug, `시험표에 줄이 없음 — ${EXPOSURE} ${cut.line}번째 줄이 표에서 떨어져 있어 ${table.last}번째 줄에 이어 붙임`);
+	if (!rows.length) return warn(slug, `시험표에 줄이 없음 — ${EXPOSURE} ${table.last}번째 줄 아래에 넣고 질문을 채움: | ${table.next} | \`${slug}\` | <질문 1> | <질문 2> | 아래 기록 |${'  |'.repeat(table.width - 5)}`);
 	if (rows.length > 1) return warn(slug, `시험표에 줄이 ${rows.length}개 — ${EXPOSURE} ${rows.map((r) => r.line).join(' · ')}번째 줄에서 하나만 남김`);
 	const [{ line, cells }] = rows;
 	if (cells.length !== table.width) return warn(slug, `시험표 줄의 칸이 ${cells.length}개(머리 줄은 ${table.width}개) — ${EXPOSURE} ${line}번째 줄`);

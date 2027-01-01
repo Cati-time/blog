@@ -103,15 +103,19 @@ expect 0 says '오류 0 · 경고 0' "$(ex fill "$Y\n$(sed 's/<질문 1>/물음 
 for q in '' '—' '-' '없음' '미정' 'TODO' 'tbd' '<독자 질문>'; do expect 1 says '시험표의 질문 1 칸이' "$(ex q1 "| 1 | \`x\` | $q | 물음 | 아래 기록 |")"; expect 1 says '시험표의 질문 2 칸이' "$(ex q2 "| 1 | \`x\` | 물음 | $q | 아래 기록 |")"; done
 expect 1 says '칸이 4개(머리 줄은 5개)' "$(ex short '| 1 | `x` | 물음 하나 | 아래 기록 |')"
 expect 1 says '시험표에 줄이 2개 — docs/domain/search.md 9 · 10번째 줄' "$(ex dup "$X\n$X")"
-expect 1 says "$no" "$(ex other "$Y" '\n\n### 새 글의 기록\n\n| 글 | 날 | 값 | 값 |\n| --- | --- | --- | --- |\n| `x` | 가 | 나 | 다 |\n| 1 | `x` | 물음 | 물음 | 값 |')"   # 아래의 다른 표
-expect 1 says "$no" "$(ex after "$Y" "\\n\\n$X")"                                                            # 표가 끝난 뒤
+expect 1 says "$no — docs/domain/search.md 9번째 줄 아래에 넣고" "$(ex other "$Y" '\n\n### 새 글의 기록\n\n| 글 | 날 | 값 | 값 |\n| --- | --- | --- | --- |\n| `x` | 가 | 나 | 다 |\n| 1 | `x` | 물음 | 물음 | 값 |')"   # 아래의 다른 표
+expect 1 says "$no — docs/domain/search.md 11번째 줄이 표에서 떨어져 있어 9번째 줄에 이어 붙임" "$(ex after "$Y" "\\n\\n$X")"                                                            # 표가 끝난 뒤
 expect 1 says "$no" "$(ex cell '| 7 | `xy` | `x` | `x` | `x` |')"                                             # 다른 칸에만
 expect 0 says '오류 0 · 경고 0' "$(ex pipe '| 1 | `x` | 가 \\| 나 | 물음 둘 | 아래 기록 |')"                          # 질문 안의 \|
 d=$(ex crlf "$X"); perl -pi -e 's/\n/\r\n/' "$d/docs/domain/search.md"; expect 0 says '오류 0 · 경고 0' "$d"
+expect 1 says '칸이 6개(머리 줄은 5개)' "$(ex long "$X 덤 |")"
+expect 0 says '오류 0 · 경고 0' "$(ex bare '| 1 | x | 없음을 어떻게 다루나 | TODO 를 줄이는 방법 | 아래 기록 |')"     # 백틱 없는 슬러그 · 빈 말이 든 진짜 질문
+d=$(ex wide "$Y 덤 |"); perl -pi -e 's/^(\| #.*)/$1 덤 |/; s/^(\| ---.*)/$1 --- |/' "$d/docs/domain/search.md"; put=$(seo_in "$d" | sed -n 's/.*질문을 채움: //p'); sed 's/<질문 [12]>/물음/g' <<< "$put" >> "$d/docs/domain/search.md"; expect 0 says '오류 0 · 경고 0' "$d"   # 칸이 는 표에도 안내 줄이 맞는다
 lost='오류 docs/domain/search.md: 시험표를 못 찾음'
 d=$(ex file "$X"); mv "$d/docs" "$d/docs-old"; expect 1 says "$lost" "$d"; expect 1 loose "$lost" "$d"
 d=$(ex sect "$X"); sed -i.bak 's/^## 시험표$/## 노출표/' "$d/docs/domain/search.md"; expect 1 loose "$lost" "$d"
 d=$(ex head "$X"); sed -i.bak 's/| 질문 1 |/| 물음 |/' "$d/docs/domain/search.md"; expect 1 loose "$lost" "$d"
+d=$(ex head2 "$X"); sed -i.bak 's/| 질문 2 |/| 물음 |/' "$d/docs/domain/search.md"; expect 1 loose "$lost" "$d"
 d=$(ex later "$X"); perl -0pi -e 's/설명 `x`/## 다음 절/' "$d/docs/domain/search.md"; expect 1 loose "$lost" "$d"   # 표가 다음 절에 있음
 d=$(ex two "$Y"); cp -R "$d/src/content/blog/x" "$d/src/content/blog/y"; expect 0 test "$(cd "$d" && node "$root/scripts/check-seo.mjs" x y --strict | grep -c '시험표에 줄이 없음')" = 2
 # 코드 예시(T-013909) — 코드 안의 링크 · 그림 · 낱말은 지나가고, 코드가 아닌 자리의 같은 글은 막는다. X = 예시가 들어갈 자리
@@ -158,6 +162,7 @@ expect 1 raw "$(rl anchor '[절](#a)')"                                        #
 expect 1 raw "$(rl nofull "$ok" '글')"                                        # llms-full 에서 센 링크 0
 expect 1 raw "$(rl page "$ok\n\n\`가\n나\` $n \`다" "" '<a href="../x/">x</a><a href="../n/">n</a>')"   # 코드로 잘못 가려 빠진 링크 — 글 페이지의 수가 더 많다
 expect 2 raw "$tmp/rl-none"
+d=$(kw noexp ''); cp -R "$(rl noexp "$ok")" "$d/dist"; tbl "$d" ''; expect 0 test "$(cd "$d" && node "$root/scripts/check-seo.mjs" 2>&1 | grep -oE '시험표|^check-seo: 발행 글')" = 'check-seo: 발행 글'   # 전체 점검은 시험표를 안 본다(BDD S13)
 # 게이트가 부르는 전체 점검에서도 그 항목이 돈다 — 다른 오류가 섞이므로 끝값이 아니라 글로 본다
 whole() { ( cd "$1" && node "$root/scripts/check-seo.mjs" | grep -q '원문 링크가 없는 주소로 감 ../n/' ); }
 d=$(kw raw ''); cp -R "$(rl whole "$ok $n")" "$d/dist"; expect 0 whole "$d"

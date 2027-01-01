@@ -45,7 +45,7 @@
 
 | 슬라이스 | 무엇을 | 확인 | 근거 |
 | --- | --- | --- | --- |
-| 1 | `check-seo.mjs` · `test-guards.sh` · 정의서 · 대장 · `WRITING_GUIDE.md` | 시나리오 S1 ~ S14 | 계획서 슬라이스 1 |
+| 1 | `check-seo.mjs` · `test-guards.sh` · 정의서 · 대장 · `WRITING_GUIDE.md` | 시나리오 S1 ~ S16 | 계획서 슬라이스 1 |
 | 2 | 새 눈의 레드팀 | 막는 지적 0 · 규칙을 망가뜨리면 짝 시험이 빨강 | 계획서 슬라이스 2 |
 
 ## 물음
