@@ -141,7 +141,7 @@
 | 코드 BF 산출 | 바꾸는 층 폴더(BF 대상 폴더) 아래 `ARCHITECTURE.md` · `BDD.md` · `SDD.md` · `*_PLAN.md` — 지금 있는 폴더는 `src/lib` · `src/components` · `scripts/check-posts` · `scripts/import-doc` · `scripts/indexnow`(2027-01-01 · 통합선 3eb11f1 · 셈 명령은 `RULES.md` R-BLOG-BF-SYNC) |
 | 도메인 정의서(canon C328) | `docs/domain/<기능>.md` — 기능마다 한 장 · BF 산출이 아니라 남는 정본(소급 없음) |
 | 단일 진입점 표(canon C339) | `docs/constitution/SINGLE_ENTRY.md` |
-| 조문 이행 표(canon C155) | `docs/constitution/CONFORMANCE.md` — 지금 없음(`RULES.md` §5 간극) |
+| 조문 이행 표(canon C155) | `docs/constitution/CONFORMANCE.md` — 0.48.0 첫 판. 모자란 행은 `RULES.md` §5 간극 |
 | 넘김 문서(canon C306) | `<BF 대상 폴더>/docs/`(canon 기본값) — 지금 0 개 |
 | 보여주기 페이지(canon C165) | 한 대상을 설명하면 `<BF 대상 폴더>/docs/` · 저장소 전체를 설명하는 페이지의 자리는 **공란** — 까닭: 그런 페이지를 낸 적이 없다 · 주인 감독 · 확인 날짜: 첫 페이지가 먼저면 그때 · 늦어도 2027-01-31. 그 전에 낼 일이 생기면 짐작하지 않고 감독에게 묻는다 |
 | 기능 이슈 리스트 | BF 대상 폴더 바로 아래 `ISSUES.md` · `issues/<번호>-<슬러그>.md` · `issues/triage-<날짜>.md` · `issues/<번호>-resolve.md`(canon 칸 3 · C278 · C280 — 지금 0 개) |

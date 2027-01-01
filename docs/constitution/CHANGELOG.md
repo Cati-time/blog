@@ -33,3 +33,4 @@
 | 2027-01-01 | 0.48.0 감수 정정 — 원천에는 티켓으로, 뼈대 초안으로 조사를 청하고 구조는 회신 뒤 확정 · «막음» 의 뜻(WORKFLOW 칸 7) · 초안 착지의 때 · 빠진 행동 아홉과 조건 일곱 · RULES §7 바깥 접점 그래프 · AMENDMENT §3 상태 줄 조건과 심사 중 통합선 받기 · 옛 ADR 상태 줄 · `docs/claude-management.md` 처음 설정 절 삭제 | [ADR-0024](../adr/constitution/ADR-0024-audit-corrections-0.48.0.md) |
 | 2027-01-01 | 지침 파일을 둘로 나눔 — `CLAUDE.md` 는 하드룰 · 값 · 사람 몫, `AGENTS.md` 는 글과 코드 규약(심링크 규칙을 걷음) — AMENDMENT §3 의 6 · §4 · WORKFLOW 칸 6 · RULES §1-2 · §5 · §10 | [ADR-0025](../adr/constitution/ADR-0025-agent-guide-split.md) |
 | 2027-01-01 | 시험표의 줄은 초안 점검이 재고 감독은 질문이 좋은지만 봄 — RULES R-BLOG-SEO · §10 · `SINGLE_ENTRY.md` | [ADR-0026](../adr/constitution/ADR-0026-exposure-row-check.md) |
+| 2027-01-01 | 조문 이행 표 `CONFORMANCE.md` 첫 판 — canon 주소 588 · web-kind 규칙 7 · 안 잼 0 · RULES §5 간극 행 · WORKFLOW 칸 3 · AMENDMENT §1 · ADR-0025 · 0026 착지 sha | [ADR-0027](../adr/constitution/ADR-0027-conformance-table.md) |
