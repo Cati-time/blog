@@ -1,6 +1,6 @@
 ---
-title: 'Subflow 해설 ① — Subflow 란 무엇인가'
-description: 'AI 에이전트 작업 흐름의 가장 작은 단위 Subflow 를, 팀 공통 규칙을 기준으로 정의부터 설명합니다. 세 계층(Subflow · Business Flow · Supervisor), 계약으로만 잇는 이유, 그리고 공통 규칙보다 저장소가 먼저였던 순서까지.'
+title: 'AI 워크플로우 설계의 세 계층 — Subflow 해설 ①'
+description: 'AI 워크플로우를 어떻게 설계할지 가장 작은 단위인 Subflow 부터 설명합니다. AI 에이전트의 작업을 세 계층(Subflow · Business Flow · Supervisor)으로 나누고 계약으로만 잇는 이유, 공통 규칙보다 저장소가 먼저였던 순서까지 다룹니다.'
 pubDate: 2026-10-30
 category: ax
 platform: harness
@@ -9,13 +9,13 @@ draft: false
 ---
 
 > **Subflow 해설 시리즈**
-> ① Subflow 란 무엇인가 (이 글) · [② 계약 항목 8개, 하나하나](../subflow-guide-2-contract/) · [③ 저장소마다 어떻게 다른가](../subflow-guide-3-across-repos/)
+> ① AI 워크플로우 설계의 세 계층 (이 글) · [② 계약 항목 8개, 하나하나](../subflow-guide-2-contract/) · [③ 저장소마다 어떻게 다른가](../subflow-guide-3-across-repos/)
 >
 > 안드로이드에서 Subflow 를 실제로 만들어 쓴 이야기는 [Subflow 만들기 시리즈](../subflow-1-smallest-unit/) 에 있습니다. 이 시리즈는 그 구조 자체를 설명합니다.
 
 ## 한 줄로
 
-**Subflow 는 «결과물을 남기는 작업 하나» 이고, 위 단계와는 계약으로만 이어집니다.** 단계 하나가 Subflow 일 수도 있고, 단계 안의 하위 작업 하나가 Subflow 일 수도 있습니다.
+**우리 팀은 AI 워크플로우를 «결과물을 남기는 작업 하나» 단위로 나누고, 위 계층과는 계약으로만 잇습니다. 그 작업 하나가 Subflow 입니다.** 단계 하나가 Subflow 일 수도 있고, 단계 안의 하위 작업 하나가 Subflow 일 수도 있습니다.
 
 우리 팀은 여러 저장소(앱 · 웹 · 백엔드 · 인프라)에서 AI 에이전트와 같은 방식으로 일합니다. 저장소마다 규칙 문서가 있고, 그 규칙 문서들이 따르는 **팀 공통 규칙**(canon)이 있습니다. 이 시리즈는 공통 규칙을 기준으로 Subflow 를 설명하고, 실제 저장소의 예로 확인합니다.
 

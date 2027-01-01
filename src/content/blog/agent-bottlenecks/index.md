@@ -9,7 +9,7 @@ draft: false
 ---
 
 > **함께 읽으면 좋은 글**
-> 에이전트와 일하는 방식은 [셋이 남았을 때](../business-flow-story/) 글에, 그 방식을 저장소에 도입하는 순서는 [Business Flow 를 내 저장소에](../business-flow-adoption-guide/) 글에 있습니다. 이 글만 읽어도 이해할 수 있게 썼습니다.
+> 에이전트와 일하는 방식은 [셋이 남은 개발팀이 AI 에이전트와 일하는 법](../business-flow-story/) 글에, 그 방식을 저장소에 도입하는 순서는 [Business Flow 를 내 저장소에](../business-flow-adoption-guide/) 글에 있습니다. 이 글만 읽어도 이해할 수 있게 썼습니다.
 
 ## 한 줄로
 
