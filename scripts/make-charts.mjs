@@ -1873,13 +1873,13 @@ const W = 600;
 		['4. 빌드와 가드로 검사', '통과해야 다음으로'],
 		['5. 완료로 적고 턴을 끝냄', '상태 파일을 고침'],
 	];
-	const X = 46, BW = 252, Y0 = 194, BH = 46, GAP = 14;
+	const X = 46, BW = 252, Y0 = 194, BH = 46, GAP = 16;
 	steps.forEach(([t, sub], i) => {
 		const y = Y0 + i * (BH + GAP), ai = i === 2;
 		b += box(X, y, BW, BH, ai ? { fill: '#fff4ee', stroke: ORANGE, sw: 2 } : {});
 		b += text(X + BW / 2, y + 20, t, { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
 		b += text(X + BW / 2, y + 37, sub, { size: 12, anchor: 'middle' });
-		if (i < 4) b += line(`M${X + BW / 2},${y + BH} V${y + BH + GAP - 1}`);
+		if (i < 4) b += line(`M${X + BW / 2},${y + BH} V${y + BH + GAP - 3}`);
 	});
 	const mid = (i) => Y0 + i * (BH + GAP) + BH / 2;
 	// 빠져나간 곳
