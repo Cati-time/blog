@@ -358,7 +358,7 @@ flowchart LR
 | 저장소 설정을 바꾼다 | 바꾸기 전 사용자 확인(§7) | 바꾸는 꼴은 `docs/claude-management.md` — 안 잼 | 필요 없음 | 묻지 않고 바꾸기 — 막는 것 없음 | 사용자에게 바꿀 값 한 줄을 보인다 |
 | 배포 알림에 실릴 주소를 미리 본다 | `npm run build` 를 먼저 | `node scripts/indexnow/submit.mjs plan --dist dist` | `scripts/indexnow/submit.mjs` | 손으로 알림을 보내기(보내는 것은 GitHub Actions 만) — 막는 것 없음 | 출력이 대는 글을 고친다 |
 | 새 의존을 들인다 | WORKFLOW 칸 13-2 · 자기 워크트리에서 | `npm install --save-exact <이름>@<판>` 다음에 `npm audit` — 안 잼 | `package.json` · `package-lock.json` | 메인 클론에 설치하기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
-| 워크트리 폴더를 지운다 | 감독만 · 사용자 승인 또는 예외 셋(WORKFLOW 칸 6) | `git worktree remove <폴더 전체 경로>`(`--force` 를 붙이지 않는다) — 안 잼 | 필요 없음 | `rm -rf` — 막는 것 없음 | 남기고 까닭을 적는다 |
+| 워크트리 폴더를 지운다 | 감독만 · 사용자 승인 또는 예외 셋(WORKFLOW 칸 6) | `git worktree remove <폴더 전체 경로>`(`--force` 를 붙이지 않는다) — 안 잼 | 필요 없음 | `--force` · `rm -r` 로 지우기 — 훅 `tunnel-guard` 가 사용자에게 묻는다 | 남기고 까닭을 적는다 |
 | 기계를 처음 준비한다 | 사람 · 저장소를 처음 받은 때 | `./scripts/setup.sh` — 안 잼 | `scripts/setup.sh` · `.nvmrc` | — | `README.md` 표의 없는 것부터 깐다 |
 
 ### 10-1. 후보와 처분
