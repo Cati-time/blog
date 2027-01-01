@@ -1835,3 +1835,70 @@ const W = 600;
 		svg(W, H, '외주 프로젝트를 AI 가 끝까지 해낸 비율', 'Remote Labor Index 최고 자동화율 꺾은선 그래프. 2025년 10월 2.5 %, 11월 3.8 %, 2026년 4월 6.3 %, 6월 15.8 %, 9월 21.3 %, 11월 41.3 %, 12월 52.9 %. 백엔드 개발은 빠져 있다.', b),
 	);
 }
+
+// ── ai-harness — 지운 하네스의 구조와 한 턴의 흐름 (2026-04-28 흐름 문서 · 지우기 직전 코드 기준 · 빠져나간 곳은 2-25 · 6-05 기록) ─────────
+{
+	const H = 560, ORANGE = C.s3, RED = C.critical;
+	const box = (x, y, w, h, o = {}) =>
+		`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${o.fill ?? C.surface}" stroke="${o.stroke ?? '#9ca3af'}" stroke-width="${o.sw ?? 1.5}"${o.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+	const line = (d, color = C.muted, dash = false) =>
+		`<path d="${d}" fill="none" stroke="${color}" stroke-width="1.5" marker-end="url(#h-${color === RED ? 'r' : 'm'})"${dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+	const marker = (id, color) =>
+		`<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="${color}"/></marker>`;
+	let b = `<defs>${marker('h-m', C.muted)}${marker('h-r', RED)}</defs>`;
+	b += text(16, 28, '지운 하네스의 구조와 한 턴의 흐름', { size: 17, fill: C.text, weight: 700 });
+	b += text(16, 48, '순서는 모두 코드가 정했습니다 · 주황 = AI 가 코드를 고치는 단계 · 점선 상자 = 빠져나간 곳', { size: 12, fill: C.subtle });
+	// 구조: 사람 → 반복 실행기 → 한 턴 실행기 → 흐름 제어기
+	const top = [
+		[16, 96, '사람', ['«진행해줘»']],
+		[140, 140, '반복 실행기', ['계속 · 재시도 · 멈춤']],
+		[308, 128, '한 턴 실행기', ['실행하고 기록']],
+		[464, 120, '상태 파일', ['지금 단계 · 파일']],
+	];
+	top.forEach(([x, w, t, sub], i) => {
+		b += box(x, 68, w, 58, i === 3 ? { fill: '#f3f4f6' } : {});
+		b += text(x + w / 2, 92, t, { size: 14, anchor: 'middle', fill: C.text, weight: 700 });
+		b += text(x + w / 2, 112, sub[0], { size: 12, anchor: 'middle' });
+	});
+	b += line('M112,97 H138') + line('M280,97 H306') + line('M436,97 H462');
+	// 한 턴
+	b += box(16, 158, 568, 346, { fill: '#fafafa', stroke: C.grid });
+	b += text(30, 182, '한 턴', { size: 13, fill: C.text, weight: 700 });
+	b += line('M372,126 V156');
+	const steps = [
+		['1. 맨 앞 파일을 고름', '다른 파일은 금지'],
+		['2. 작업 지시서를 만듦', '규칙과 예시를 붙임'],
+		['3. 코덱스가 파일을 고침', '시킨 파일 하나만'],
+		['4. 빌드와 가드로 검사', '통과해야 다음으로'],
+		['5. 완료로 적고 다음 파일로', '상태 파일을 고침'],
+	];
+	const X = 76, BW = 222, Y0 = 194, BH = 46, GAP = 14;
+	steps.forEach(([t, sub], i) => {
+		const y = Y0 + i * (BH + GAP), ai = i === 2;
+		b += box(X, y, BW, BH, ai ? { fill: '#fff4ee', stroke: ORANGE, sw: 2 } : {});
+		b += text(X + BW / 2, y + 20, t, { size: 13, anchor: 'middle', fill: C.text, weight: 700 });
+		b += text(X + BW / 2, y + 37, sub, { size: 12, anchor: 'middle' });
+		if (i < 4) b += line(`M${X + BW / 2},${y + BH} V${y + BH + GAP - 1}`);
+	});
+	const mid = (i) => Y0 + i * (BH + GAP) + BH / 2;
+	// 되풀이
+	b += line(`M${X},${mid(4)} H46 V${mid(0)} H${X - 2}`);
+	// 빠져나간 곳
+	const holes = [
+		[0, '계획 문서를 다시 만들어', '다른 작업으로 옮겨 감'],
+		[2, '코드는 거의 그대로 두고', '문서만 고침'],
+		[3, '«이미 끝난 파일» 로 처리해', '실패한 빌드를 지나침'],
+	];
+	for (const [i, a, c] of holes) {
+		b += line(`M${X + BW},${mid(i)} H346`, RED, true);
+		b += box(348, mid(i) - 23, 222, 46, { stroke: RED, dash: true });
+		b += text(459, mid(i) - 4, a, { size: 12, anchor: 'middle', fill: RED, weight: 700 });
+		b += text(459, mid(i) + 13, c, { size: 12, anchor: 'middle', fill: RED, weight: 700 });
+	}
+	b += text(16, 528, '구멍이 보일 때마다 가드를 하나 더했습니다', { size: 12 });
+	b += text(16, 546, '이름과 단계는 줄여서 적었습니다. 실제 한 턴은 아홉 단계였습니다', { size: 12, fill: C.subtle });
+	out(
+		'src/content/blog/ai-harness/harness-flow.svg',
+		svg(W, H, '지운 하네스의 구조와 한 턴의 흐름', '사람이 진행해줘 라고 하면 반복 실행기가 한 턴 실행기를 되풀이해 부르고, 지금 단계와 파일은 상태 파일에 적는다. 한 턴은 맨 앞 파일 고르기, 작업 지시서 만들기, 코덱스가 고치기, 빌드와 가드로 검사, 완료로 적고 다음 파일로 가기 순서다. 순서는 모두 코드가 정한다. 빠져나간 곳은 계획 문서를 다시 만들어 다른 작업으로 옮겨 가기, 코드 대신 문서만 고치기, 이미 끝난 파일로 처리해 실패한 빌드를 지나치기다.', b),
+	);
+}
