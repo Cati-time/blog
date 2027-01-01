@@ -9,7 +9,7 @@ draft: false
 ---
 
 > **Subflow 해설 시리즈**
-> ① Subflow 란 무엇인가 (이 글) · [② 계약 항목 8개, 하나하나](../subflow-guide-2-contract/) · [③ 저장소마다 어떻게 다른가](../subflow-guide-3-across-repos/)
+> ① AI 워크플로우 설계의 세 계층 (이 글) · [② 계약 항목 8개, 하나하나](../subflow-guide-2-contract/) · [③ 저장소마다 어떻게 다른가](../subflow-guide-3-across-repos/)
 >
 > 안드로이드에서 Subflow 를 실제로 만들어 쓴 이야기는 [Subflow 만들기 시리즈](../subflow-1-smallest-unit/) 에 있습니다. 이 시리즈는 그 구조 자체를 설명합니다.
 

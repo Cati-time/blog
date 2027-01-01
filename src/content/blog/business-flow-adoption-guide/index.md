@@ -9,7 +9,7 @@ draft: false
 ---
 
 > **함께 읽으면 좋은 글**
-> Business Flow 가 어떻게 생겼는지는 [셋이 남았을 때](../business-flow-story/), 가장 작은 단위인 Subflow 는 [Subflow 해설 시리즈](../subflow-guide-1-what/) 에 있습니다. 이 글은 «그래서 내 저장소에는 어떻게 도입하나» 를 다룹니다. 이 규칙을 다른 팀에 전하는 방법은 [다른 팀에 Business Flow 를 전하는 법](../team-harness-propagation/) 에 있습니다.
+> Business Flow 가 어떻게 생겼는지는 [셋이 남은 개발팀이 AI 에이전트와 일하는 법](../business-flow-story/), 가장 작은 단위인 Subflow 는 [Subflow 해설 시리즈](../subflow-guide-1-what/) 에 있습니다. 이 글은 «그래서 내 저장소에는 어떻게 도입하나» 를 다룹니다. 이 규칙을 다른 팀에 전하는 방법은 [다른 팀에 Business Flow 를 전하는 법](../team-harness-propagation/) 에 있습니다.
 
 ## 한 줄로
 
@@ -200,3 +200,5 @@ S2 는 Supervisor 를 여는 것까지는 15곳 모두 됐습니다. 다만 첫 
 - 규칙을 쓸 때마다 **그것을 확인하는 자동 검사** 를 같이 둡니다. 게이트는 실패해야 할 때 실제로 실패하는지 확인합니다.
 - **비어 있는 항목은 숨기지 않습니다.** 추측으로 채운 항목보다 «비어 있음 + 까닭» 이 비용이 적습니다.
 - 공통 규칙의 새 버전은 상시 절차로 받습니다. 받았다는 회신이 아니라 **머지된 커밋과 다음 작업에서 지킨 기록** 이 끝입니다.
+
+AI 가 업무를 얼마나 맡는지는 [백엔드 직무의 AI 자동화율](../backend-ax-automation-rate/) 에서 셌습니다.

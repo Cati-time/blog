@@ -11,7 +11,7 @@ draft: false
 > **Subflow 만들기 시리즈**
 > ① AI 를 예측 가능하게 만드는 가장 작은 단위 (이 글) · [② 이슈 한 건에서 계약 한 줄까지](../subflow-2-incident-to-contract/) · [③ 나뉘고, 틀리고, 흐름이 되기까지](../subflow-3-grow-and-assemble/)
 >
-> 이 시리즈가 왜 시작됐는지는 [셋이 남았을 때 — 우리 팀이 Business Flow 에 정착하기까지](../business-flow-story/) 에 있습니다.
+> 이 시리즈가 왜 시작됐는지는 [셋이 남은 개발팀이 AI 에이전트와 일하는 법 — Business Flow 에 정착하기까지](../business-flow-story/) 에 있습니다. AI 워크플로우를 세 계층으로 나누는 기준은 [Subflow 해설 ①](../subflow-guide-1-what/) 에서 설명합니다.
 
 ## 한 줄로
 
