@@ -41,7 +41,7 @@
 				"서브플로우"
 			],
 			"avoid": [],
-			"definition": "Business Flow 의 단계 하나, 또는 그 안의 하위 작업 하나. 결과물을 남기고, 위 단계와는 계약으로만 잇는다. 단위는 저장소가 행마다 적는다.",
+			"definition": "Business Flow 의 단계 하나, 또는 그 안의 하위 작업 하나. 결과물을 남기고, 위 계층과는 계약으로만 잇는다. 단위는 저장소가 행마다 적는다.",
 			"kind": "concept",
 			"decided": "user",
 			"status": "decided"
