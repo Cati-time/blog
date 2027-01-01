@@ -1,6 +1,6 @@
 # ADR-0025: 지침 파일을 둘로 나눈다 — `CLAUDE.md` 는 하드룰과 값, `AGENTS.md` 는 글과 코드 규약
 
-- **상태**: 제안 — 법제처 심사 전
+- **상태**: 채택 — 법제처 T-014315 적합(심사 2420e7c4ded4b8eb93f5b3f97cf1e2a9039b441e · 회신의 글을 그대로 넣음)
 - **날짜**: 2027-01-01
 - **범위**: `CLAUDE.md` · `AGENTS.md` · AMENDMENT §3 의 6 · §4 · WORKFLOW 칸 6 «통합선» 행 · RULES §1-2 · §5 · §10 · `WRITING_GUIDE.md`
 - **관련**: 앞 판 ADR-0023 · 초안 T-013821 · 같은 심사의 ADR-0026 · CHANGELOG 2027-01-01
@@ -57,6 +57,8 @@
 
 꼴 판정 — 규칙 문장 9 = 방식만 8 + 쌍 1. 이 레인이 판정했고 독립 확인은 안 했다.
 
+장면으로 시험한 줄 1(표의 8) · canon 에서 옮기거나 값을 채운 줄 3(4 · 6 · 9) · 사용자가 고른 «둘로 나누기» 를 풀어 적은 줄 5(1 · 2 · 3 · 5 · 7). «헌법 먼저» 블록의 자리를 적은 괄호는 canon 을 옮긴 글이라 세지 않는다.
+
 | # | 문장(자리) | 판정 | 확인 방법 |
 |---|---|---|---|
 | 1 | `docs/constitution/AMENDMENT.md:48` «에이전트 동작이 바뀌면 지침 파일을 고친다» | 방식만 | 같은 묶음의 두 파일 diff |
@@ -74,7 +76,7 @@
 - 글이나 코드를 고치는 세션은 `AGENTS.md` 를 열어야 규약을 읽는다. `AGENTS.md` 만 읽는 다른 도구는 머리 줄을 따라 `CLAUDE.md` 를 읽어야 하드룰을 안다.
 - 심링크를 전제한 스크립트나 가드는 `git grep` 으로 0 이었다(`scripts` · `.github` · `.claude` · 설정 파일).
 - 도구 표의 후보 ㉯ 는 `CLAUDE.md` 를 분모에 더해 다시 뽑았다. 처분 안 된 것 0.
-- canon «헌법 먼저» 블록은 아직 없다. 생성기가 서면 `CLAUDE.md` 에 싣는다(RULES §5).
+- canon «헌법 먼저» 블록은 아직 없다. 생성기가 서면 `AGENTS.md` 에 싣는다(RULES §5 · canon `WORKFLOW.md` §0 의 14).
 - 옛 설치 문서(`INSTALL_*.md` · `SURVEY.md`)의 «`AGENTS.md`(= `CLAUDE.md`)» 는 그때의 기록이라 그대로 둔다.
 - **되돌리는 비용**: 문서만이다. 코드와 가드 변경은 0 이다.
 - **반영 대상**: `AMENDMENT.md` · `WORKFLOW.md` · `RULES.md` · `CHANGELOG.md` · `CLAUDE.md` · `AGENTS.md` · `WRITING_GUIDE.md`.
