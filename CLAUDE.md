@@ -8,7 +8,7 @@
 - 구현하는 판은 [`CANON_VERSION`](docs/constitution/CANON_VERSION), 결정 기록은 [`docs/adr/`](docs/adr/) 에 있다.
 
 ## R2. 이 레포의 하드룰 · 일의 성격
-- 레인 가지에서 일하고, 로컬 CI 가 초록일 때 통합선에 착지한다 — [`WORKFLOW.md` 칸 6](docs/constitution/WORKFLOW.md)
+- 레인 가지에서 일하고, 레인 게이트가 초록일 때 통합선에 착지한다 — [`WORKFLOW.md` 칸 6](docs/constitution/WORKFLOW.md)
 - 취재해서 쓰는 글은 루트 플로우대로 쓴다 — [`WORKFLOW.md` 칸 2-1](docs/constitution/WORKFLOW.md) · 스킬 `blog-compose`
 - 커밋 메시지는 접두어로 시작한다: `post:` 새 글 · 발행 / `edit:` 글 수정 / `fix:` 버그 / `style:` 디자인 / `config:` 설정 / `chore:` 의존성 · 도구 / `docs(constitution):` 헌법 — 정본(이 줄)
 - 글(분류 · 용어 · AI 티 · 검색)이나 코드(링크 · 스타일 · Astro)를 쓰거나 고치거나 발행하기 전에 그 규약을 끝까지 읽는다 — [`AGENTS.md`](AGENTS.md)
@@ -32,7 +32,7 @@
 - 다른 서비스 주소의 자리: 해당 없음(부르는 서비스 없음)
 
 ## R5. 사람 몫
-- `main` 머지와 push(= 공개 배포) — 사용자. 세션은 하지 않고, 사용자에게 하자고 말하지도 않는다. 착지하면 감독에게 착지한 가지와 sha 를 보고한다 — [`WORKFLOW.md` §감독 «`main` 알림»](docs/constitution/WORKFLOW.md)
+- 검수선 머지와 push(= 공개 배포) — 사용자. 세션은 하지 않고, 사용자에게 하자고 말하지도 않는다. 착지하면 감독에게 착지한 가지와 sha 를 보고한다 — [`WORKFLOW.md` §감독 «검수선 알림»](docs/constitution/WORKFLOW.md)
 - 저장소 설정 — 바꾸기 전에 사용자에게 확인한다 — [`RULES.md` §7](docs/constitution/RULES.md)
 
 ## R6. 지도

@@ -18,7 +18,7 @@
 
 ## 코드
 
-- dev 서버는 직접 띄우지 않고 로컬 CI 큐로 띄운다 — WORKFLOW 칸 15 V1
+- dev 서버는 직접 띄우지 않고 CI/CD 시스템의 큐로 띄운다 — WORKFLOW 칸 15 V1
 - 링크와 자원 경로는 `BASE_URL` 로 만든다 — R-BLOG-BASE-URL
 - 스타일은 토큰으로만 쓴다 — R-BLOG-TOKENS
 - 다크 모드를 넣지 않는다 — RULES §5 «지향»
