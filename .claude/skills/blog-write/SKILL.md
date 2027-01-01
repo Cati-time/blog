@@ -117,7 +117,7 @@ localci gate --base main --wait 3600   # 게이트(build · 가드 · 감독 허
 
 미리보기: `<서버 주소>/blog/posts/<slug>/` — 서버 주소는 `npx astro dev status` 가 알려 준 값이다(시작 화면에 찍히는 주소는 `/blog` 까지 들어 있어 그대로 붙이면 겹친다). Claude 는 서버를 로컬 CI 입구로만 띄우고, 포트는 레인 미리보기 대역 3310 ~ 3319(WORKFLOW 칸 15 V1)에서 고른다. 앱 미리보기(`.claude/launch.json` · 사람이 앱에서 띄운다)는 3315 로 뜬다. 띄울 때 찍힌 pid 를 적어 두고, `npx astro dev status` 의 pid 가 그것과 같을 때만 `npx astro dev stop` 으로 끈다. 다르거나 «already running» 이 찍혔으면 남의 서버라 끄지 않는다. 초안도 로컬에서는 보인다. 사용자에게 **원본과 나란히 열어 비교**해 보라고 권한다.
 
-초안을 보일 때 `docs/domain/search.md` 시험표에 이 글의 독자 질문 둘을 한 줄로 더하고, 보고에 «고른 검색어 · 더 나은 제목과 설명의 안» 을 적는다. 검색 때문에 본문과 제목을 고치지는 않는다(R-BLOG-SEO «독자의 검색어»).
+초안을 보일 때 `docs/domain/search.md` 시험표에 이 글의 독자 질문 둘을 한 줄로 더하고(5 의 `check:seo -- <slug> --strict` 를 돌리기 전에 넣는다), 보고에 «고른 검색어 · 더 나은 제목과 설명의 안» 을 적는다. 검색 때문에 본문과 제목을 고치지는 않는다(R-BLOG-SEO «독자의 검색어»).
 
 ### 7. 커밋 · 발행
 

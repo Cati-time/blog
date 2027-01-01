@@ -1,6 +1,6 @@
 # ADR-0023: canon 0.48.0 판 올림 · 도구 쓰는 길 표 · 행동 장면 표
 
-- **상태**: 채택 — 법제처 T-014262 적합(심사 6ac55a0d8b429cac30480ecd0719d068706c22eb · 회신의 글을 그대로 넣음)
+- **상태**: 채택 — 법제처 T-014262 적합(심사 6ac55a0d8b429cac30480ecd0719d068706c22eb · 회신의 글을 그대로 넣음) · 착지 main-cicd@f0c1217
 - **날짜**: 2027-01-01
 - **범위**: RULES · WORKFLOW · AMENDMENT · 게이트 돌봄 흐름 · `INSTALL_PLAN.md` · `CANON_VERSION` · `AGENTS.md` · 안내 문서 셋 · 스킬 셋
 - **관련**: 레인 티켓 T-014246 · 보급 T-014244(보급 한 장 harness `desks/guide/pages/canon-0.48.0-supply.md`) · canon 공포 harness `main-cicd`@a1f4f7589 · 앞 판 ADR-0014 · 감수 권고 ADR-0016 · CHANGELOG 2027-01-01
@@ -73,7 +73,7 @@
 | C155 | 이행 표의 분모 | 일부 | 일부 — `docs/constitution/RULES.md:123` «조문 이행 표 `docs/constitution/CONFORMANCE.md` 첫 판» · 표의 첫 판은 다음 건이다(감독이 정함) · 주인 상설 헌법 개정 레인 · 다시 보는 날 2027-01-31 |
 | C186 | 답 없음은 티켓 시스템이 냄 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:417` «- **무응답**(C186)» |
 | C188 | 문서만 요청의 길 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:186` «기계 락 없이 가드만 돈다(C188)» |
-| C189 | 불변식의 시험 짝 | 해당 없음 | 해당 없음 — 분석 화면과 세는 프로그램이 없어 불변식이 0 이다(`docs/constitution/WORKFLOW.md` 칸 20) |
+| C189 | 불변식의 시험 짝 | 일부 | 일부 — 이 번호는 «MUST 는 집행 수단과 한 짝» 이다. `docs/constitution/AMENDMENT.md:26` «**조문마다 집행 한 줄**» 이 있고, 주인이 없는 집행 대기 자리가 남아 있었다(정정 2027-01-01 · ADR-0024) |
 | C200 | 구독이 깨움 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:397` «못 받은 것은 다시 걸 때 받는다 · C200» |
 | C205 | 닫는 까닭 값 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:385` «처음부터 통합선에 넣을 커밋이 없는 일» |
 | C213 | 점호는 실물로 · 올림 사다리 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:385` «올리는 차례는 첫 회차 감독» |
@@ -100,7 +100,7 @@
 | C296 | 기계 차례표와 자리 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:263` «- **무거운 작업은 기계 차례표를 거친다**» · `docs/constitution/WORKFLOW.md:389` «레인을 깨우기 전에 기계 자리를 받고» |
 | C298 | 버그 조사 차례 ④ 의 낱말 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:363` «canon 칸 21 차례 ① ~ ⑨ 로 원인 확정 보고까지 간다» · 가리킴 — 차례는 canon 이 갖는다 |
 | C299 | 운영 로그 읽기 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:293` «- **운영 로그 읽기**(canon C299 · C354» |
-| C302 | 자격 파일의 꼴 | 해당 없음 | 해당 없음 — 자격 파일을 읽는 프로그램이 없다 |
+| C302 | 자격 파일의 꼴 | 일부 | 일부 — 방문 자료를 전역 도구로 읽어 걸린다. `README.md:38` «로그인은 사람이 직접 한다» 가 있고, 자격을 두는 자리의 줄이 없었다(정정 2027-01-01 · ADR-0024) |
 | C303 | 세는 명령과 저장의 셋 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:351` «선언한 결과 꼴 밖이면 버리고 멈춘다(C303)» · `docs/constitution/WORKFLOW.md:358` «허용 표 · 식별 칸 처리 · 에이전트가 읽는 범위» |
 | C305 | 지시를 되짚고 진행 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:212` «**사용자 지시는 이해한 것과 진행할 목표를 한두 줄로 되짚고» |
 | C309 | 설치의 마른 돌림 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:340` «마른 돌림 → 차이표 → 적용 → 사후 확인» |
@@ -121,7 +121,7 @@
 | C310 | 실환경 로그와 DB 의 허가 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:291` «- **실환경 접근**(canon C243» · C315 가 dbt 쓰기 · DDL 을 막음으로 바꿨다(C315 행) |
 | C349 | 조회할 것은 레포가 정함 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:350` «**무엇을 어떻게 조회할지는 이 저장소가 정한다**» · C357 이 토큰의 글을 바꿨다(C357 행) |
 
-- 셈: 앞 = 있다 23 · 일부 20 · 없다 14 · 해당 없음 6 → 지금 = **있다 55 · 일부 2 · 없다 0 · 해당 없음 6**.
+- 셈: 앞 = 있다 23 · 일부 22 · 없다 14 · 해당 없음 4 → 지금 = **있다 55 · 일부 4 · 없다 0 · 해당 없음 4**.
 
 ### ⑵ 0.47.0 감수(1d23acc) 뒤의 헌법 커밋(14)
 
