@@ -309,7 +309,7 @@ flowchart TB
 | 레인을 깨울 기계 자리를 받는다 | 세션을 깨우기 바로 앞 · WORKFLOW §감독 «깨움» | `machine-budget seat --for <깨울 세션 id> --by <내 세션 id> --wait 3600` | 필요 없음 | 여럿을 한꺼번에 깨우기 — 막는 것 없음 | 자리가 날 때까지 기다린다 |
 | 내 차례와 티켓을 읽는다 | 없음 | `svts turn` · `svts show <T-번호>` · 조건으로 찾기 `svts ls state=open` | 필요 없음 | 옛 `svt` 쓰기 — 훅 `svts-legacy-block` | 스킬 `svt` 의 rc 진단을 본다 |
 | 넘김 · 덧 · 막힘 · 완료를 적는다 | 칸은 WORKFLOW 칸 13 · §감독 §6 | `svts open` · `svts accept` · `svts note <T-번호> --text "<글>"` · `svts block` · `svts unblock` · `svts done` · `svts ready` · `svts close`(인자는 그 명령의 `--help` · 쓰는 법은 스킬 `svt`) | 필요 없음 | 앱 메시지로 일 넘기기 — 막는 것 없음 | 거절 글이 대는 칸을 고쳐 다시 친다 |
-| 깨움을 기다린다 | 백그라운드로 하나만 · 깨면 같은 턴에 다시 | `svts subscribe --wait 3600 --exec-nc` | 필요 없음 | 되풀이해 들여다보기 — 구독 없이 멈추면 훅 `svts-subscribe-guard` 가 막는다 | 다시 건다 |
+| 깨움을 기다린다 | «구독 거둠» 으로 켜진 자리는 이 행을 쓰지 않는다(C332) — 차례를 `svts turn` 으로 보고 턴을 끝낸다 · 그 밖은 백그라운드로 하나만 · 깨면 같은 턴에 다시 | `svts subscribe --wait 3600 --exec-nc` | 필요 없음 | 되풀이해 들여다보기 — 구독 없이 멈추면 훅 `svts-subscribe-guard` 가 막는다 | 다시 건다 |
 | 명부 · 구독 · 쥔 티켓을 점호로 대조한다 | 감독만 · WORKFLOW §감독 §4-2 | `svts qry rollcall` | 필요 없음 | 앱 세션 목록을 눈으로 세기 — 막는 것 없음 | 못 잰 칸을 «안 잼» 으로 적는다 |
 | 명부의 자리를 본다 | 없음 | `svts roster ls` | 필요 없음 | 앱 세션 목록으로 짐작하기 — 막는 것 없음 | 감독에게 알린다 |
 | 명부의 자리를 닫는다 | 감독만 · 까닭 값은 WORKFLOW §감독 §4-2 ㉣ | `svts roster close "<자리>" --why landed` · 넣을 커밋이 없던 일이면 `--no-commit "<가지> · 통합선 밖 커밋 0 · 산출 <자리>"` 를 더한다 — 안 잼 | 필요 없음 | — | 사람 확인 티켓을 연다 |
