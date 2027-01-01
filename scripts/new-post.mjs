@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * 새 글 생성: npm run new "제목" [slug] --category <분류> --platform <플랫폼> [--tags a,b] [--draft]
- * 예)  npm run new "Compose 상태 관리" compose-state --category architecture --platform android --tags compose
- *      npm run new "Claude 로 PR 리뷰 자동화" --category ax --platform web --draft
+ * 새 글 생성: npm run new -- "제목" [slug] --category <분류> --platform <플랫폼> [--tags a,b] [--draft]
+ * 예)  npm run new -- "Compose 상태 관리" compose-state --category architecture --platform android --tags compose
+ *      npm run new -- "Claude 로 PR 리뷰 자동화" --category ax --platform web --draft
  * 분류·플랫폼 목록은 site.config.mjs 의 CATEGORIES · PLATFORMS 에서 읽는다.
  */
 import { mkdirSync, existsSync, writeFileSync } from 'node:fs';
@@ -29,7 +29,7 @@ const [title, slugArg] = positional;
 const catIds = CATEGORIES.map((c) => c.id);
 const platIds = PLATFORMS.map((p) => p.id);
 const usage = [
-	'사용법: npm run new "제목" [slug] --category <분류> --platform <플랫폼> [--tags a,b] [--draft]',
+	'사용법: npm run new -- "제목" [slug] --category <분류> --platform <플랫폼> [--tags a,b] [--draft]',
 	`  분류:   ${catIds.join(' | ')}`,
 	`  플랫폼: ${platIds.join(' | ')}`,
 ].join('\n');
