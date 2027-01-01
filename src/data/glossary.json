@@ -1502,6 +1502,31 @@
 			"decided": "user",
 			"status": "decided",
 			"evidence": "사용자 결정 2026-11-26 «개발 서버 말고, 다른 용어여야하는데» · «로컬 서버로»(agent-bottlenecks · T-003859)"
+		},
+		{
+			"name": "스크립트를 작성하다",
+			"aliases": [],
+			"avoid": [
+				"스크립트가 들어왔",
+				"스크립트가 붙었"
+			],
+			"definition": "사람이 만들어 쓴 것은 저절로 들어온 것처럼 쓰지 않고, 작성하다 · 만들다 · 사용하다로 쓴다.",
+			"kind": "style",
+			"decided": "user",
+			"status": "decided",
+			"evidence": "사용자 결정 2027-01-01 «이튿날 첫 파이썬 스크립트가 들어왔고, 이런 단어도 좋지 않아» · «첫 파이썬 스크립트를 작성하여 사용하였고»(ai-harness) · 말뭉치 안 잼"
+		},
+		{
+			"name": "슬랙으로 지시를 받아 실행하는 스크립트",
+			"aliases": [],
+			"avoid": [
+				"자동 조종"
+			],
+			"definition": "슬랙으로 보낸 지시를 AI 가 실행하고 결과를 슬랙으로 답하게 하는 스크립트. autopilot 이라는 이름을 직역하지 않고 하는 일을 풀어 쓴다.",
+			"kind": "style",
+			"decided": "user",
+			"status": "decided",
+			"evidence": "사용자 결정 2027-01-01 «자동 조종 오토 파일럿이라서 자동 조종인가? 이상한데?»(ai-harness) · 말뭉치 안 잼"
 		}
 	]
 }
