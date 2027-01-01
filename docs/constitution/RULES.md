@@ -218,6 +218,7 @@ flowchart LR
     ga_out["GA"]
     font["글꼴 CDN · jsdelivr"]
     indexnow["IndexNow"]
+    search_console["구글 Search Console"]
     source["원천 저장소"]
   end
   wf -- "빌드 결과 올리기 · Actions · 배포 토큰(pages 쓰기)" --> pages_out
@@ -228,10 +229,11 @@ flowchart LR
   screen -- "글꼴 CSS · 독자 브라우저 · 인가 없음" --> font
   session -- "gh api · 사람의 GitHub 로그인" --> settings
   session -- "git 읽기 · 조사 티켓" --> source
+  session -- "색인 생성 요청 · 사이트맵 다시 제출 · 사람의 구글 로그인" --> search_console
   session -- "data-pass · 사람의 구글 로그인 · 읽기만" --> ga_out
 ```
 
-- **서비스 간 호출 없음** — 이 저장소는 다른 레포의 서버를 부르지 않고, 불리지도 않는다. 밖으로 나가는 호출은 위 화살표가 전부다.
+- **서비스 간 호출 없음** — 이 저장소는 다른 레포의 서버를 부르지 않고, 불리지도 않는다. 이 저장소의 코드가 밖으로 내는 호출은 위 화살표가 전부다(`npm ci` 와 GitHub Actions 가 받는 패키지는 뺀다).
 
 | 접점 | 무엇 | 규칙 |
 | --- | --- | --- |
@@ -241,6 +243,7 @@ flowchart LR
 | Giscus · GA | 댓글 · 분석(외부) | 설정 정본 `site.config.mjs` |
 | 글꼴 CDN | 본문 글꼴 CSS 를 독자 브라우저가 `cdn.jsdelivr.net` 에서 받음 | 주소와 판은 `src/components/BaseHead.astro` 한 곳 |
 | IndexNow | 배포 뒤 바뀐 글 주소를 `api.indexnow.org` 로 알림(`deploy.yml` 의 `notify` → `scripts/indexnow/submit.mjs`) | 나가는 것은 공개된 주소와 공개된 키뿐 · 진짜 주소로는 GitHub Actions 안에서만 보낸다 |
+| 구글 Search Console | 색인 생성 요청 · 사이트맵 다시 제출 | 할 수 있는 것은 WORKFLOW 칸 2-1 «맡긴 범위» · 로그인은 사람 |
 | 원천 저장소 | 글의 사실(다른 레포) | 읽기만 · 조사 · 사실 확인은 그 레포 세션에 |
 
 ## 8. 로그 · 오류 · 텔레메트리 (M7 · M8 · telemetry)
@@ -312,7 +315,7 @@ flowchart LR
 | 헌법을 고친다 | 상설 헌법 개정 레인만 · 차례는 `AMENDMENT.md` §3 · §5 | `/law <단계>`(debate · propose · enact · promulgate) — 안 잼 | `docs/constitution/AMENDMENT.md` | 다른 레인이 헌법 파일을 바로 고치기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
 | 전용 가지를 딴다 | 추적되는 파일을 처음 쓰기 전 · 가지 이름은 WORKFLOW 칸 6 | `/branch-out <가지>` | 필요 없음 | 통합선이나 `main` 위에서 커밋하기 — 막는 것 없음 | 감독에게 가지 이름을 묻는다 |
 | 새 글의 초안을 만든다 | 글 레인 가지에서 | `npm run new -- "<제목>" <slug> --category <분류> --platform <플랫폼> --tags <태그,태그> --draft`(분류 · 플랫폼은 `site.config.mjs`) — 인자가 전달되는 것까지 잼 · 이 꼴로 글을 만든 것은 안 잼 | `package.json` · `site.config.mjs` | `new` 뒤에 `--` 없이 치기(npm 11 이 `--category` 등을 삼켜 실패한다) · `--publish` — 막는 것 없음 | 출력이 대는 분류 · 플랫폼 목록에서 고른다 |
-| 주제를 취재해 글을 쓴다 | 글 레인 · 차례는 WORKFLOW 칸 2-1 | `/blog-compose` | `.claude/skills/blog-compose/SKILL.md` | 원천 저장소의 사실을 짐작해 쓰기 — 막는 것 없음 | 원천 세션에 티켓으로 묻는다 |
+| 주제를 취재해 글을 쓴다 | 글 레인 · 차례는 WORKFLOW 칸 2-1 | `/blog-compose` | `.claude/skills/blog-compose/SKILL.md` | 원천 저장소의 사실을 짐작해 쓰기 — 막는 것 없음 | 블로그 감독에게 티켓을 낸다(감독이 원천 저장소의 감독에게 잇는다) |
 | 받은 문서를 글로 옮긴다 | 글 레인 · R-BLOG-VERBATIM | `/blog-write` · 그 안에서 `npm run import -- "<문서>" --slug <slug> --category <분류> --platform <플랫폼>` — 명령은 안 잼 | `.claude/skills/blog-write/SKILL.md` | 손으로 붙여 넣기(본문 대조가 없다) — 막는 것 없음 | 출력이 대는 어긋난 글자를 본다 |
 | 글의 용어를 점검하고 고친다 | 차례는 WORKFLOW 칸 2-1 «문장 검수 세 회차» | `/blog-wording` · 검사만이면 `npm run check:wording -- <slug> --strict` | `src/data/glossary.json` · `scripts/check-wording.mjs` | 검사 명령만으로 용어 걸음을 닫기 — 막는 것 없음 | 사용자에게 대표 이름을 묻는다 |
 | 글의 AI 티를 고친다 | 용어 걸음 뒤 | `/blog-humanize` | `.claude/skills/blog-humanize/SKILL.md` | 본체가 스스로 고치고 스스로 판정하기 — 막는 것 없음 | 스킬의 차례를 다시 읽는다 |
