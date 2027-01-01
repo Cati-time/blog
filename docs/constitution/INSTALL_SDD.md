@@ -46,7 +46,7 @@
 | --- | --- | --- | --- | --- |
 | route | 링크는 `import.meta.env.BASE_URL` 기준 | 하드코딩 `href="/…"` | 주소 | `src/pages/posts/index.astro` |
 | component · layout | 색 · 간격은 토큰 변수 | 색상 값 · 원시 토큰 `--p-*` | props | `src/components/Header.astro` |
-| content | `npm run new … --draft` 로 만들고 frontmatter 스키마를 따름 | 분류 값을 지어냄 | frontmatter | `src/content/blog/<slug>/index.md` |
+| content | `npm run new -- … --draft` 로 만들고 frontmatter 스키마를 따름 | 분류 값을 지어냄 | frontmatter | `src/content/blog/<slug>/index.md` |
 | 도구 | 그림 숫자는 글 숫자와 같은 데이터 | 그림에 직접 숫자 손입력 | 명령 | `scripts/make-charts.mjs` |
 
 ### 2-3. 현재 3 어떻게 시험하나 (K4 · 뼈대)

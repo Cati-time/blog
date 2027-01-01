@@ -74,7 +74,7 @@ flowchart TB
 
 - 이 저장소의 코드 · 글 · 설정 · 문서를 고칠 때는 canon `RULES.md` §1-3(1 ~ 7)을 따른다. 원인은 기록(빌드 · 가드 · 검사 출력 원문 · 재현 · 코드 줄)으로 확정하고, 같은 원인 자리를 셈 명령과 함께 전수로 찾아 고친다. 보고에는 원인 · 같은 원인 자리 표 · 고친 범위를 싣는다. 본문은 canon 이 갖고 여기 옮기지 않는다.
 - **문제를 보면 다섯**(canon `RULES.md` §1-3 의 5 · 모든 세션): ① 헌법에 있나 ② 표면 문제 ③ 근본 문제(기록으로) ④ 근본을 풀면 표면도 풀리나 ⑤ 비슷한 다른 문제가 있었나 — 못 쟀으면 «안 잼» 이라 적는다. 문제가 작다고 다섯을 빼지 않고, 한두 줄에 이어 적는다. 이 저장소에서 ⑤ 를 찾는 자리는 커밋 이력 · `docs/adr/` · 감독 티켓 · 기능 이슈 리스트(WORKFLOW 칸 3)다.
-- **집행**: 리뷰 — 레인 완료 보고와 fix 갈래 실행 전 보고(WORKFLOW 칸 2-2)의 «원인 · 같은 원인 자리 표 · ④ ⑤ 답» 칸을 감독이 닫기 전에 대조한다. 기계 검사는 없다. 까닭: «같은 원인» 인지는 코드 · 글의 뜻을 읽어야 판정된다(보고 칸 실재 가드는 canon 쪽 집행 대기 — tool).
+- **집행**: 리뷰 — 레인 완료 보고와 fix 갈래 실행 전 보고(WORKFLOW 칸 2-2)의 «원인 · 같은 원인 자리 표 · ④ ⑤ 답» 칸을 감독이 닫기 전에 대조한다. 기계 검사는 없다. 까닭: «같은 원인» 인지는 코드 · 글의 뜻을 읽어야 판정된다(보고 칸 실재 가드는 canon 쪽 집행 대기 — 주인 도구 세션 `tool`).
 
 ## 2. 현재 2 — 어떻게 만드나
 
@@ -202,18 +202,53 @@ flowchart TB
 
 ## 7. 바깥 접점 (M2)
 
+```mermaid
+flowchart LR
+  subgraph seam_repo["이 저장소"]
+    wf["배포 · 검사 선언 · .github/workflows"]
+    notify["배포 알림 · scripts/indexnow"]
+    screen["화면 · src/layouts · src/components"]
+  end
+  session["사람 · 세션"]
+  subgraph seam_outside["seam.outside — 바깥"]
+    pages_out["GitHub Pages"]
+    prcheck["PR 검사 · GitHub Actions"]
+    settings["저장소 설정 · GitHub"]
+    giscus_out["Giscus"]
+    ga_out["GA"]
+    font["글꼴 CDN · jsdelivr"]
+    indexnow["IndexNow"]
+    search_console["구글 Search Console"]
+    source["원천 저장소"]
+  end
+  wf -- "빌드 결과 올리기 · Actions · 배포 토큰(pages 쓰기)" --> pages_out
+  wf -- "npm run build · Actions · 읽기 토큰" --> prcheck
+  notify -- "POST /indexnow · HTTPS · 공개 키 파일" --> indexnow
+  screen -- "client.js · 독자 브라우저 · 댓글은 독자의 GitHub 로그인" --> giscus_out
+  screen -- "gtag.js · 독자 브라우저 · 인가 없음(측정 ID 공개)" --> ga_out
+  screen -- "글꼴 CSS · 독자 브라우저 · 인가 없음" --> font
+  session -- "gh api · 사람의 GitHub 로그인" --> settings
+  session -- "git 읽기 · 조사 티켓" --> source
+  session -- "색인 생성 요청 · 사이트맵 다시 제출 · 사람의 구글 로그인" --> search_console
+  session -- "data-pass · 사람의 구글 로그인 · 읽기만" --> ga_out
+```
+
+- **서비스 간 호출 없음** — 이 저장소는 다른 레포의 서버를 부르지 않고, 불리지도 않는다. 이 저장소의 코드가 밖으로 내는 호출은 위 화살표가 전부다(`npm ci` 와 GitHub Actions 가 받는 패키지는 뺀다).
+
 | 접점 | 무엇 | 규칙 |
 | --- | --- | --- |
 | GitHub Pages | `main` push → `.github/workflows/deploy.yml` → 공개 | 배포는 사람(push) |
 | PR 검사 | `.github/workflows/check.yml`(`npm ci` → `npm run build`) | 로컬 CI 와 같은 명령 |
 | 저장소 설정(Pages · Discussions 등) | GitHub 가 쥔 설정 값 | 바꾸기 전 사용자 확인 · 조회는 바로 · 명령은 §10 «저장소 설정을 본다» · «저장소 설정을 바꾼다» |
 | Giscus · GA | 댓글 · 분석(외부) | 설정 정본 `site.config.mjs` |
+| 글꼴 CDN | 본문 글꼴 CSS 를 독자 브라우저가 `cdn.jsdelivr.net` 에서 받음 | 주소와 판은 `src/components/BaseHead.astro` 한 곳 |
 | IndexNow | 배포 뒤 바뀐 글 주소를 `api.indexnow.org` 로 알림(`deploy.yml` 의 `notify` → `scripts/indexnow/submit.mjs`) | 나가는 것은 공개된 주소와 공개된 키뿐 · 진짜 주소로는 GitHub Actions 안에서만 보낸다 |
+| 구글 Search Console | 색인 생성 요청 · 사이트맵 다시 제출 | 할 수 있는 것은 WORKFLOW 칸 2-1 «맡긴 범위» · 로그인은 사람 |
 | 원천 저장소 | 글의 사실(다른 레포) | 읽기만 · 조사 · 사실 확인은 그 레포 세션에 |
 
 ## 8. 로그 · 오류 · 텔레메트리 (M7 · M8 · telemetry)
 
-- **로그(M7)** — 안 정함: 정적 사이트라 런타임 로그가 없다. 빌드 · 검사 로그는 로컬 CI · GitHub Actions 출력이 갖는다.
+- **로그(M7)** — 안 정함: 정적 사이트라 런타임 로그가 없다. 빌드 · 검사 로그는 로컬 CI · GitHub Actions 출력이 갖는다. 주인 상설 헌법 개정 레인 · 다시 볼 때: 서버에서 도는 코드가 처음 들어오는 변경이 먼저면 그때 · 늦어도 2027-01-31.
 - **오류(M8)** — 검사는 «오류 = 빌드 · 게이트 실패 · 경고 = 출력만» 두 단계. 화면 오류는 404 페이지.
 - **텔레메트리** — GA(외부). 측정 ID 는 `site.config.mjs` · 개인 정보는 수집 설정 밖.
 - **텔레메트리를 읽는 길** — 블로그 방문 자료(GA4 속성 «Tech Blog» → BigQuery 내보내기 · 웹 스트림)는 전역 도구 `data-pass`(옛 이름 `firebase-ga`)의 웹 행 `--app blog` 로만 읽는다. 명령 이름과 쓰는 법의 정본은 그 도구의 `SKILL.md` 표다 — 지금 설치판은 `ga-visits`(날 · 글 · 유입 집계) · `ga-sync`(쌓기) · `ga-show`(쌓은 것 보기)다. 쌓는 갈래를 쓰기 전에 볼 셋은 WORKFLOW 칸 20 «저장 길» 이 갖는다. 집계 값만 낸다. 속성 · 데이터셋 · 스트림 번호는 레포에 적지 않고 도구 설정 장에 둔다. 내보내기는 연결한 날부터만 쌓이므로 그 전 날의 0 은 «방문 없음» 이 아니다.
@@ -240,7 +275,7 @@ flowchart TB
 
 ### 9-3. 빈칸 (M6)
 
-- `[X]` 표지 — 아직 정하지 않은 것은 «안 정함 + 까닭» 으로 둔다. 지금: M7 로그(§8).
+- `[X]` 표지 — 아직 정하지 않은 것은 «안 정함 + 까닭» 으로 둔다. 지금: M7 로그(§8 — 주인과 다시 보는 날도 그 줄이 갖는다).
 
 ### 9-4. 구조 칸의 분모 (web-kind 규칙 7 · canon §0-1 ⑤)
 
@@ -280,7 +315,7 @@ flowchart TB
 | 헌법을 고친다 | 상설 헌법 개정 레인만 · 차례는 `AMENDMENT.md` §3 · §5 | `/law <단계>`(debate · propose · enact · promulgate) — 안 잼 | `docs/constitution/AMENDMENT.md` | 다른 레인이 헌법 파일을 바로 고치기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
 | 전용 가지를 딴다 | 추적되는 파일을 처음 쓰기 전 · 가지 이름은 WORKFLOW 칸 6 | `/branch-out <가지>` | 필요 없음 | 통합선이나 `main` 위에서 커밋하기 — 막는 것 없음 | 감독에게 가지 이름을 묻는다 |
 | 새 글의 초안을 만든다 | 글 레인 가지에서 | `npm run new -- "<제목>" <slug> --category <분류> --platform <플랫폼> --tags <태그,태그> --draft`(분류 · 플랫폼은 `site.config.mjs`) — 인자가 전달되는 것까지 잼 · 이 꼴로 글을 만든 것은 안 잼 | `package.json` · `site.config.mjs` | `new` 뒤에 `--` 없이 치기(npm 11 이 `--category` 등을 삼켜 실패한다) · `--publish` — 막는 것 없음 | 출력이 대는 분류 · 플랫폼 목록에서 고른다 |
-| 주제를 취재해 글을 쓴다 | 글 레인 · 차례는 WORKFLOW 칸 2-1 | `/blog-compose` | `.claude/skills/blog-compose/SKILL.md` | 원천 저장소의 사실을 짐작해 쓰기 — 막는 것 없음 | 원천 세션에 티켓으로 묻는다 |
+| 주제를 취재해 글을 쓴다 | 글 레인 · 차례는 WORKFLOW 칸 2-1 | `/blog-compose` | `.claude/skills/blog-compose/SKILL.md` | 원천 저장소의 사실을 짐작해 쓰기 — 막는 것 없음 | 블로그 감독에게 티켓을 낸다(감독이 원천 저장소의 감독에게 잇는다) |
 | 받은 문서를 글로 옮긴다 | 글 레인 · R-BLOG-VERBATIM | `/blog-write` · 그 안에서 `npm run import -- "<문서>" --slug <slug> --category <분류> --platform <플랫폼>` — 명령은 안 잼 | `.claude/skills/blog-write/SKILL.md` | 손으로 붙여 넣기(본문 대조가 없다) — 막는 것 없음 | 출력이 대는 어긋난 글자를 본다 |
 | 글의 용어를 점검하고 고친다 | 차례는 WORKFLOW 칸 2-1 «문장 검수 세 회차» | `/blog-wording` · 검사만이면 `npm run check:wording -- <slug> --strict` | `src/data/glossary.json` · `scripts/check-wording.mjs` | 검사 명령만으로 용어 걸음을 닫기 — 막는 것 없음 | 사용자에게 대표 이름을 묻는다 |
 | 글의 AI 티를 고친다 | 용어 걸음 뒤 | `/blog-humanize` | `.claude/skills/blog-humanize/SKILL.md` | 본체가 스스로 고치고 스스로 판정하기 — 막는 것 없음 | 스킬의 차례를 다시 읽는다 |
