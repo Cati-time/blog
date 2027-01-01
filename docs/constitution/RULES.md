@@ -237,8 +237,8 @@ flowchart LR
 
 | 접점 | 무엇 | 규칙 |
 | --- | --- | --- |
-| GitHub Pages | `main` push → `.github/workflows/deploy.yml` → 공개 | 배포는 사람(push) |
-| PR 검사 | `.github/workflows/check.yml`(`npm ci` → `npm run build`) | 로컬 CI 와 같은 명령 |
+| GitHub Pages | 검수선 push → `.github/workflows/deploy.yml` → 공개 | 배포는 사람(push) |
+| PR 검사 | `.github/workflows/check.yml`(`npm ci` → `npm run build`) | 레인 게이트와 같은 명령 |
 | 저장소 설정(Pages · Discussions 등) | GitHub 가 쥔 설정 값 | 바꾸기 전 사용자 확인 · 조회는 바로 · 명령은 §10 «저장소 설정을 본다» · «저장소 설정을 바꾼다» |
 | Giscus · GA | 댓글 · 분석(외부) | 설정 정본 `site.config.mjs` |
 | 글꼴 CDN | 본문 글꼴 CSS 를 독자 브라우저가 `cdn.jsdelivr.net` 에서 받음 | 주소와 판은 `src/components/BaseHead.astro` 한 곳 |
@@ -248,7 +248,7 @@ flowchart LR
 
 ## 8. 로그 · 오류 · 텔레메트리 (M7 · M8 · telemetry)
 
-- **로그(M7)** — 안 정함: 정적 사이트라 런타임 로그가 없다. 빌드 · 검사 로그는 로컬 CI · GitHub Actions 출력이 갖는다. 주인 상설 헌법 개정 레인 · 다시 볼 때: 서버에서 도는 코드가 처음 들어오는 변경이 먼저면 그때 · 늦어도 2027-01-31.
+- **로그(M7)** — 안 정함: 정적 사이트라 런타임 로그가 없다. 빌드 · 검사 로그는 CI/CD 시스템 · GitHub Actions 출력이 갖는다. 주인 상설 헌법 개정 레인 · 다시 볼 때: 서버에서 도는 코드가 처음 들어오는 변경이 먼저면 그때 · 늦어도 2027-01-31.
 - **오류(M8)** — 검사는 «오류 = 빌드 · 게이트 실패 · 경고 = 출력만» 두 단계. 화면 오류는 404 페이지.
 - **텔레메트리** — GA(외부). 측정 ID 는 `site.config.mjs` · 개인 정보는 수집 설정 밖.
 - **텔레메트리를 읽는 길** — 블로그 방문 자료(GA4 속성 «Tech Blog» → BigQuery 내보내기 · 웹 스트림)는 전역 도구 `data-pass`(옛 이름 `firebase-ga`)의 웹 행 `--app blog` 로만 읽는다. 명령 이름과 쓰는 법의 정본은 그 도구의 `SKILL.md` 표다 — 지금 설치판은 `ga-visits`(날 · 글 · 유입 집계) · `ga-sync`(쌓기) · `ga-show`(쌓은 것 보기)다. 쌓는 갈래를 쓰기 전에 볼 셋은 WORKFLOW 칸 20 «저장 길» 이 갖는다. 집계 값만 낸다. 속성 · 데이터셋 · 스트림 번호는 레포에 적지 않고 도구 설정 장에 둔다. 내보내기는 연결한 날부터만 쌓이므로 그 전 날의 0 은 «방문 없음» 이 아니다.
@@ -279,7 +279,7 @@ flowchart LR
 
 ### 9-4. 구조 칸의 분모 (web-kind 규칙 7 · canon §0-1 ⑤)
 
-- 심사 · 판 올림 대조는 그 sha 의 역할 목록을 명령으로 뽑아(§1-2 셈 명령 · 수 기록) 처분 표와 대조한다. 처분 안 된 역할 0 · 관찰 근거 없는 «현재» 문장 0 · 그래프 노드가 코드에 있음. 양성 대조: 표에서 한 행을 뺀 대조는 «처분 안 된 폴더 1» 로 실패해야 한다.
+- 심사 · 판 올림 대조는 그 sha 의 역할 목록을 명령으로 뽑아(§1-2 셈 명령 · 수 기록) 처분 표와 대조한다. 처분 안 된 역할 0 · 관찰 근거 없는 «현재» 문장 0 · 그래프 노드가 코드에 있음. 양성 대조: 표에서 한 행을 뺀 대조는 «처분 안 된 폴더 1» 로 실패해야 한다. 구조 그래프는 canon `RULES.md` §1 M9 규칙 4 그대로 둔다(MUST): 층 · 바깥 접점 · 이음새(M1 · M2 · M5)를 바꾸는 변경은 같은 변경에서 그래프를 고치고, 그래프가 조문이나 코드와 어긋나면 그 어긋남을 고친다. 설정 키 · URL · 포트는 그래프에 넣지 않는다. 집행 = 사람 눈 — 심사가 그래프를 조문 · 코드와 견준다(까닭: 그래프의 뜻은 읽어야 안다).
 
 ### 9-5. 근간 데이터 (M10 · `rules.foundation` · canon C287)
 
@@ -307,20 +307,20 @@ flowchart LR
 ## 10. 도구 쓰는 길
 
 > canon C362(M12 · 칸 id `rules.tools` · `canon/PENDING.md`)의 이 저장소 절이다(ADR-0023). **손으로 칠 수 있어 보여도, 치기 전에 이 표에서 할 일을 먼저 찾는다.** 행이 있으면 그 명령으로 하고 «쓰지 않는 길» 로 가지 않는다.
-> 읽는 법: `<slug>` 는 글 폴더 이름, `<T-번호>` 는 티켓 번호다. «안 잼» 은 적은 꼴로 돌아간 것을 확인하지 못했다는 뜻이다. 도구가 기계에 있는지는 `README.md` «이 저장소에서 일하기 전에» 가 잰다. 이 표는 허가를 주지 않는다 — 허가와 차례는 적힌 조문이 갖는다.
+> 읽는 법: `<slug>` 는 글 폴더 이름, `<T-번호>` 는 티켓 번호다. `<base>` 와 `<통합선>` 의 값은 WORKFLOW 칸 6 표에 있다. «안 잼» 은 적은 꼴로 돌아간 것을 확인하지 못했다는 뜻이다. 도구가 기계에 있는지는 `README.md` «이 저장소에서 일하기 전에» 가 잰다. 이 표는 허가를 주지 않는다 — 허가와 차례는 적힌 조문이 갖는다.
 
 | 할 일 | 쓰는 자리와 먼저 할 것 | 도구와 치는 명령 | 선언 자리 | 쓰지 않는 길과 막는 것 | 막히면 |
 | --- | --- | --- | --- | --- | --- |
 | 조문을 찾아 읽는다 | 없음 | `law find <낱말>` · `law get <주소나 번호>` · `law refs --path <파일>`(주소는 `find` 출력) | `docs/constitution/` | 기억으로 적기 · 출력을 잘라 읽기 — 막는 것 없음 | `docs/constitution/` 을 바로 연다 |
 | 헌법을 고친다 | 상설 헌법 개정 레인만 · 차례는 `AMENDMENT.md` §3 · §5 | `/law <단계>`(debate · propose · enact · promulgate) — 안 잼 | `docs/constitution/AMENDMENT.md` | 다른 레인이 헌법 파일을 바로 고치기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
-| 전용 가지를 딴다 | 추적되는 파일을 처음 쓰기 전 · 가지 이름은 WORKFLOW 칸 6 | `/branch-out <가지>` | 필요 없음 | 통합선이나 `main` 위에서 커밋하기 — 막는 것 없음 | 감독에게 가지 이름을 묻는다 |
+| 전용 가지를 딴다 | 추적되는 파일을 처음 쓰기 전 · 가지 이름은 WORKFLOW 칸 6 | `/branch-out <가지>` | 필요 없음 | 통합선이나 검수선 위에서 커밋하기 — 막는 것 없음 | 감독에게 가지 이름을 묻는다 |
 | 새 글의 초안을 만든다 | 글 레인 가지에서 | `npm run new -- "<제목>" <slug> --category <분류> --platform <플랫폼> --tags <태그,태그> --draft`(분류 · 플랫폼은 `site.config.mjs`) — 인자가 전달되는 것까지 잼 · 이 꼴로 글을 만든 것은 안 잼 | `package.json` · `site.config.mjs` | `new` 뒤에 `--` 없이 치기(npm 11 이 `--category` 등을 삼켜 실패한다) · `--publish` — 막는 것 없음 | 출력이 대는 분류 · 플랫폼 목록에서 고른다 |
 | 주제를 취재해 글을 쓴다 | 글 레인 · 차례는 WORKFLOW 칸 2-1 | `/blog-compose` | `.claude/skills/blog-compose/SKILL.md` | 원천 저장소의 사실을 짐작해 쓰기 — 막는 것 없음 | 블로그 감독에게 티켓을 낸다(감독이 원천 저장소의 감독에게 잇는다) |
 | 받은 문서를 글로 옮긴다 | 글 레인 · R-BLOG-VERBATIM | `/blog-write` · 그 안에서 `npm run import -- "<문서>" --slug <slug> --category <분류> --platform <플랫폼>` — 명령은 안 잼 | `.claude/skills/blog-write/SKILL.md` | 손으로 붙여 넣기(본문 대조가 없다) — 막는 것 없음 | 출력이 대는 어긋난 글자를 본다 |
 | 글의 용어를 점검하고 고친다 | 차례는 WORKFLOW 칸 2-1 «문장 검수 세 회차» | `/blog-wording` · 검사만이면 `npm run check:wording -- <slug> --strict` | `src/data/glossary.json` · `scripts/check-wording.mjs` | 검사 명령만으로 용어 걸음을 닫기 — 막는 것 없음 | 사용자에게 대표 이름을 묻는다 |
 | 글의 AI 티를 고친다 | 용어 걸음 뒤 | `/blog-humanize` | `.claude/skills/blog-humanize/SKILL.md` | 본체가 스스로 고치고 스스로 판정하기 — 막는 것 없음 | 스킬의 차례를 다시 읽는다 |
 | 초안의 검색 · AI 전달을 점검한다 | 초안을 마무리할 때 · 먼저 노출 시험표(`docs/domain/search.md`)에 그 글의 줄을 넣는다 | `/blog-seo` · 검사만이면 `npm run check:seo -- <slug> --strict` | `scripts/check-seo.mjs` | — | 출력에 나온 줄을 고친다 |
-| 발행 전체를 점검한다 | `npm run build` 를 먼저 | `npm run check:seo` | `scripts/check-seo.mjs` | 초안 점검만으로 발행하기 — 로컬 CI 가 막는다 | 오류 줄을 고치고 빌드부터 다시 한다 |
+| 발행 전체를 점검한다 | `npm run build` 를 먼저 | `npm run check:seo` | `scripts/check-seo.mjs` | 초안 점검만으로 발행하기 — 레인 게이트가 막는다 | 오류 줄을 고치고 빌드부터 다시 한다 |
 | 글의 공개 안전과 형식을 점검한다 | 없음 | `npm run check:posts` | `scripts/check-posts.mjs` | — | 출력에 나온 줄을 고친다 |
 | 스타일 토큰을 점검한다 | 없음 | `npm run check:tokens` | `scripts/check-tokens.mjs` | — | 출력에 나온 값을 토큰으로 바꾼다 |
 | 사이트를 빌드한다(검사 포함) | 자기 워크트리에서 · 차례표는 WORKFLOW 칸 13-2 | `machine-budget run --label <이름> -- npm run build` — 감싼 꼴은 안 잼(`npm run build` 는 잼) | `package.json` | `npm run astro -- build`(검사를 건너뛴다) — 막는 것 없음 | 처음 실패한 검사 줄을 고친다 |
@@ -332,10 +332,10 @@ flowchart LR
 | 용어 결정의 등록을 손으로 확인한다 | 용어 결정 커밋을 한 뒤 | `bash scripts/guards/wording-decision.sh <통합선>..HEAD`(이름은 WORKFLOW 칸 6) | `scripts/guards/wording-decision.sh` | — | 용어집 등록을 같은 묶음에 더한다 |
 | 가드의 짝 시험을 돌린다 | 가드를 고친 뒤 | `bash scripts/guards/test-guards.sh` | `scripts/guards/` | — | 빨간 장면을 고친 뒤 다시 돌린다 |
 | 조문 이행 표를 잰다 | 표나 표가 댄 줄을 고치고 커밋한 뒤 · 제출하기 바로 앞 | `machine-budget run --label <이름> --grade light --timeout 600 -- conformance-check <레포 폴더> --ref <제출할 머리> --list <harness 폴더>@main-cicd:desks/guide/rule-addresses` | `docs/constitution/CONFORMANCE.md` | 눈으로 세기 — 막는 것 없음 | 출력이 댄 주소의 행만 다시 잰다 · rc 2 는 못 잰 것이라 통과가 아니다 |
-| 레인 게이트를 돌린다 | ① 커밋 ② 감독 허가(WORKFLOW 칸 6 «통합선 동시 회차») | `localci gate --base main --wait 3600` | `scripts/localci.sh` | `scripts/localci.sh` 를 바로 실행하기 — 훅 `localci-decl-guard` · `--base` 빼기 — 막는 것 없음 | 로그의 처음 실패한 줄을 읽는다 |
-| 통합선에 착지한다 | ① 게이트 rc 0 ② 헌법이면 심사 적합(`AMENDMENT.md` §3 의 7) | `localci submit --base main --branch <내 가지> --ticket <T-번호>` 다음에 `localci run --base main --wait 3600`(백그라운드) | `scripts/localci.sh` | 통합선에 손으로 머지하기 — 막는 것 없음 | 통합선 상태의 막힘 줄을 읽는다 |
-| 통합선 상태와 게이트 자리를 본다 | 없음 | `localci status --base main` | 필요 없음 | `--base` 없이 부르기 — 막는 것 없음 | 감독에게 알린다 |
-| 낸 요청을 거두거나 멈추거나 다시 넣는다 | 먼저 통합선 상태에서 그 요청이 기다림 · 막힘 · 도는 중 가운데 무엇인지 본다 | 기다림 · 막힘이면 `localci withdraw --base main --id <요청id>`(낸 워크트리에서) · 도는 중이면 `localci abort --base main --id <요청id> --reason "<T-번호> <까닭>"` — 안 잼 · 막힌 것을 고쳤으면 `localci continue --base main` — 안 잼(요청id 는 상태 출력) | 필요 없음 | 큐 파일을 손으로 옮기기 — 막는 것 없음 · 이름으로 러너 죽이기 — 훅 `svt-killguard` | 감독에게 알린다 |
+| 레인 게이트를 돌린다 | ① 커밋 ② 감독 허가(WORKFLOW 칸 6 «통합선 동시 회차») | `localci gate --base <base> --wait 3600` | `scripts/localci.sh` | `scripts/localci.sh` 를 바로 실행하기 — 훅 `localci-decl-guard` · `--base` 빼기 — 막는 것 없음 | 로그의 처음 실패한 줄을 읽는다 |
+| 통합선에 착지한다 | ① 게이트 rc 0 ② 헌법이면 심사 적합(`AMENDMENT.md` §3 의 7) | `localci submit --base <base> --branch <내 가지> --ticket <T-번호>` 다음에 `localci run --base <base> --wait 3600`(백그라운드) | `scripts/localci.sh` | 통합선에 손으로 머지하기 — 막는 것 없음 | 통합선 상태의 막힘 줄을 읽는다 |
+| 통합선 상태와 게이트 자리를 본다 | 없음 | `localci status --base <base>` | 필요 없음 | `--base` 없이 부르기 — 막는 것 없음 | 감독에게 알린다 |
+| 낸 요청을 거두거나 멈추거나 다시 넣는다 | 먼저 통합선 상태에서 그 요청이 기다림 · 막힘 · 도는 중 가운데 무엇인지 본다 | 기다림 · 막힘이면 `localci withdraw --base <base> --id <요청id>`(낸 워크트리에서) · 도는 중이면 `localci abort --base <base> --id <요청id> --reason "<T-번호> <까닭>"` — 안 잼 · 막힌 것을 고쳤으면 `localci continue --base <base>` — 안 잼(요청id 는 상태 출력) | 필요 없음 | 큐 파일을 손으로 옮기기 — 막는 것 없음 · 이름으로 러너 죽이기 — 훅 `svt-killguard` | 감독에게 알린다 |
 | 통합선이 막히거나 느린 까닭을 찾는다 | 없음 | `/local-cicd`(상황표에서 고른다) | 필요 없음 | 러너 로그만 보고 짐작하기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
 | 레인 미리보기를 띄운다(V1) | 포트는 3310 ~ 3319 가운데 빈 것(WORKFLOW 칸 15) | `localci with --kind web --wait 400 --serve-ready http://127.0.0.1:<포트>/blog/ --serve-cap 600 --serve-wait 90 -- npx astro dev --port <포트> --host 127.0.0.1`(백그라운드) | `astro.config.mjs` | `npm run dev` · `npx astro dev` 를 바로 치기 — 막는 것 없음(사람이 앱 미리보기로 띄우는 `.claude/launch.json` 은 걸리지 않는다) | 다음 빈 포트로 다시 띄운다 |
 | 레인 미리보기를 확인하고 끈다 | 띄울 때 찍힌 pid 와 같은지 먼저 본다 | `npx astro dev status` 다음에 자기 것이면 `npx astro dev stop` | 필요 없음 | 이름으로 프로세스 죽이기 — 훅 `svt-killguard` | 남의 서버면 그대로 둔다 |
@@ -348,7 +348,7 @@ flowchart LR
 | 깨움을 기다린다 | «구독 거둠» 으로 켜진 자리는 이 행을 쓰지 않는다(C332) — 차례를 `svts turn` 으로 보고 턴을 끝낸다 · 그 밖은 백그라운드로 하나만 · 깨면 같은 턴에 다시 | `svts subscribe --wait 3600 --exec-nc` | 필요 없음 | 되풀이해 들여다보기 — 구독 없이 멈추면 훅 `svts-subscribe-guard` 가 막는다 | 다시 건다 |
 | 명부 · 구독 · 쥔 티켓을 점호로 대조한다 | 감독만 · WORKFLOW §감독 §4-2 | `svts qry rollcall` | 필요 없음 | 앱 세션 목록을 눈으로 세기 — 막는 것 없음 | 못 잰 칸을 «안 잼» 으로 적는다 |
 | 명부의 자리를 본다 | 없음 | `svts roster ls` | 필요 없음 | 앱 세션 목록으로 짐작하기 — 막는 것 없음 | 감독에게 알린다 |
-| 명부의 자리를 닫는다 | 감독만 · 까닭 값은 WORKFLOW §감독 §4-2 ㉣ | `svts roster close "<자리>" --why landed` · 넣을 커밋이 없던 일이면 `--no-commit "<가지> · 통합선 밖 커밋 0 · 산출 <자리>"` 를 더한다 — 안 잼 | 필요 없음 | — | 사람 확인 티켓을 연다 |
+| 명부의 자리를 닫는다 | 감독만 · 까닭 값은 canon `WORKTREE.md` §5 규칙 4 | `svts roster close "<자리>" --why landed` · 넣을 커밋이 없던 일이면 `--no-commit "<가지> · 통합선 밖 커밋 0 · 산출 <자리>"` 를 더한다 — 안 잼 | 필요 없음 | — | 사람 확인 티켓을 연다 |
 | 일을 레인으로 나누고 지켜본다 | 감독만 · WORKFLOW §감독 | `/supervisor-flow` — 안 잼 | `docs/constitution/WORKFLOW.md` | — | 민원과에 티켓으로 묻는다 |
 | 코드 변경 한 건을 단계대로 한다 | 맡은 레인만 · WORKFLOW 칸 2-2 | `/business-flow` — 안 잼 | `docs/constitution/WORKFLOW.md` | 단계를 건너뛰고 코드부터 고치기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
 | 블로그 방문 자료를 본다 | 사용자가 시킨 질문만(§8 «부르는 때») · 로그인은 사람 | `data-pass ga-visits --app blog`(기간 등은 `data-pass ga-visits --help`) — 안 잼 | §8 «선언» 줄 · 도구 설정 장 | 손 `bq` — 막는 것 없음 | `data-pass status --json` 으로 로그인을 본다 |
@@ -358,7 +358,7 @@ flowchart LR
 | 저장소 설정을 바꾼다 | 바꾸기 전 사용자 확인(§7) | 바꾸는 꼴은 `docs/claude-management.md` — 안 잼 | 필요 없음 | 묻지 않고 바꾸기 — 막는 것 없음 | 사용자에게 바꿀 값 한 줄을 보인다 |
 | 배포 알림에 실릴 주소를 미리 본다 | `npm run build` 를 먼저 | `node scripts/indexnow/submit.mjs plan --dist dist` | `scripts/indexnow/submit.mjs` | 손으로 알림을 보내기(보내는 것은 GitHub Actions 만) — 막는 것 없음 | 출력이 대는 글을 고친다 |
 | 새 의존을 들인다 | WORKFLOW 칸 13-2 · 자기 워크트리에서 | `npm install --save-exact <이름>@<판>` 다음에 `npm audit` — 안 잼 | `package.json` · `package-lock.json` | 메인 클론에 설치하기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
-| 워크트리 폴더를 지운다 | 감독만 · 사용자 승인 또는 예외 셋(WORKFLOW 칸 6) | `git worktree remove <폴더 전체 경로>`(`--force` 를 붙이지 않는다) — 안 잼 | 필요 없음 | `rm -rf` — 막는 것 없음 | 남기고 까닭을 적는다 |
+| 워크트리 폴더를 지운다 | 감독만 · 사용자 승인 또는 예외 셋(WORKFLOW 칸 6) | `git worktree remove <폴더 전체 경로>`(`--force` 를 붙이지 않는다) — 안 잼 | 필요 없음 | `--force` · `rm -r` 로 지우기 — 훅 `tunnel-guard` 가 사용자에게 묻는다 | 남기고 까닭을 적는다 |
 | 기계를 처음 준비한다 | 사람 · 저장소를 처음 받은 때 | `./scripts/setup.sh` — 안 잼 | `scripts/setup.sh` · `.nvmrc` | — | `README.md` 표의 없는 것부터 깐다 |
 
 ### 10-1. 후보와 처분

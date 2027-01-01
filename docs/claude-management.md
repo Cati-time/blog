@@ -92,7 +92,7 @@ gh auth login --with-token
 ### 2-3. (선택) Claude Code 권한 프롬프트 줄이기
 
 매번 승인 창이 뜨는 게 번거로우면 이 저장소의 `.claude/settings.json` 에 자주 쓰는 명령을 허용해 둘 수 있습니다.
-원하면 Claude에게 **"docs/claude-management.md 2-3 권한 설정 적용해줘"** 라고 하세요.
+넣기 전에 사용자가 승인 카드에서 바뀔 목록을 보고 승인하고, 넣는 것은 도구 세션이 합니다(`WORKFLOW.md` 칸 13). 글을 쓰는 세션에게 이 파일을 고치라고 시키지 않습니다.
 
 ```json
 {
