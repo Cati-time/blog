@@ -1,6 +1,6 @@
 # ADR-0025: 지침 파일을 둘로 나눈다 — `CLAUDE.md` 는 하드룰과 값, `AGENTS.md` 는 글과 코드 규약
 
-- **상태**: 채택 — 법제처 T-014315 적합(심사 2420e7c4ded4b8eb93f5b3f97cf1e2a9039b441e · 회신의 글을 그대로 넣음)
+- **상태**: 채택 — 법제처 T-014315 적합(심사 2420e7c4ded4b8eb93f5b3f97cf1e2a9039b441e · 회신의 글을 그대로 넣음) · 착지 main-cicd@5f5909c
 - **날짜**: 2027-01-01
 - **범위**: `CLAUDE.md` · `AGENTS.md` · AMENDMENT §3 의 6 · §4 · WORKFLOW 칸 6 «통합선» 행 · RULES §1-2 · §5 · §10 · `WRITING_GUIDE.md`
 - **관련**: 앞 판 ADR-0023 · 초안 T-013821 · 같은 심사의 ADR-0026 · CHANGELOG 2027-01-01

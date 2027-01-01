@@ -13,6 +13,7 @@
 | `docs/constitution/CHANGELOG.md` | 변경 색인(ADR 한 줄씩) |
 | `docs/constitution/CANON_VERSION` | 이 저장소가 구현하는 canon 판 — 판 번호 한 줄만(C190) |
 | `docs/constitution/SINGLE_ENTRY.md` | 단일 진입점 표(`RULES.md` §9-7 이 가리킨다) |
+| `docs/constitution/CONFORMANCE.md` | 조문 이행 표 — canon 조문마다 이 저장소의 자리 · 상태 · 까닭(canon C155) |
 | `docs/adr/constitution/` · `docs/adr/workflow/` | 결정 기록 — RULES · AMENDMENT / WORKFLOW |
 | `docs/adr/TEMPLATE.md` | ADR 필수 구조 |
 
