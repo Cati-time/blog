@@ -34,5 +34,5 @@ echo
 bold "준비 완료 🎉"
 echo "  미리보기 서버:  npm run dev"
 echo "  브라우저 주소:  http://localhost:4321/blog/     ← 끝의 /blog/ 까지 입력 · 터미널에 다른 주소가 찍히면 그 주소"
-echo "  새 글 만들기:   npm run new \"제목\" my-slug --category architecture --platform android --draft"
+echo "  새 글 만들기:   npm run new -- \"제목\" my-slug --category architecture --platform android --draft"
 echo "  글쓰기 가이드:  WRITING_GUIDE.md"
