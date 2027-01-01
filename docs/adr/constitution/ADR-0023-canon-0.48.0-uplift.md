@@ -28,6 +28,7 @@
   - 통합선 레인은 canon C368 대로 상설에서 뺐다. 문면은 다음 판이지만 효력이 지금이고, 레포 글은 판 올림 때 고치라고 했다.
   - `npm run new` 의 `--` 는 글 안내 넷에서 고쳤다. `scripts/new-post.mjs` 의 도움말과 글 `hello-world` 는 코드와 글이라 남겼다.
   - 행동 장면의 일은 글 한 편으로 골랐다. 티켓 85 장 가운데 글 레인 몫이 44 로 가장 많다.
+- **자체 감수**(새 감수자 · b77d00a · 1 회차 PASS · 막는 것 0): 번호 행 넷의 판정과 표 몇 줄을 짚었다 → C259 의 예외와 C303 의 세는 명령을 본문에 더하고, C245 · C323 을 «있다» 로 고치고, 장면 표와 도구 표의 행을 갈랐다. 미리보기 끄기와 요청 거두기 행은 한 도구를 상황에 따라 쓰는 것이라 가르지 않았다.
 - **합의의 근거 둘**:
   - CLAUDE.md · AGENTS.md 고침의 합의: 사용자 원문 «CLAUDE.md 는 Rules.md의 특정 섹터를 보면되자나»(2026-12-29 14:56 KST) · «이제 각 레포의 클로드.md 에이전트.md 를 깃에 머지되도록 해줘»(2026-12-30 09:15 KST) — 둘 다 harness 민원과 창 · canon C362 ⑻ ⑽ · AMENDMENT §2 규칙 5(C30) · 법제처 T-013150 · T-013255
   - CLAUDE.md 고침의 합의: 이 판 올림이 받는 조문과 반대이던 줄 11 · C359 — canon AMENDMENT §2 규칙 5(C30) · SUPERVISOR §8 규칙 1-0(C93) · 법제처 T-013862
@@ -47,7 +48,7 @@
 | ⑦ 고장 신고 | `docs/constitution/RULES.md:221` «고장을 알리면서 확인하거나 고쳐 달라고 한 말은» · `docs/constitution/WORKFLOW.md:406` «**운영 고장의 완료 보고 — §4-4 의 덧**» · `docs/constitution/WORKFLOW.md:416` «- **자리를 모르는 고장 신고**(C144)» |
 | ⑧ 이슈 행 · 상태 줄 | `docs/constitution/WORKFLOW.md:114` «**행은 그 기능의 레인이 쓴다.**» · `docs/constitution/AMENDMENT.md:41` «ADR 상태 줄은 사실을 적는다» · ADR-0015 ~ 0022 의 상태 줄에 착지 sha 를 채움 |
 | ⑨ 걸리는 레포만 | C357 만 걸린다. C356 · C361 은 해당 없음. C239 는 지금 흐름 둘에 걸리지 않는다 |
-| ⑩ 행동 장면 표 | `docs/constitution/INSTALL_PLAN.md:134` «## 행동 장면» — 31 행 |
+| ⑩ 행동 장면 표 | `docs/constitution/INSTALL_PLAN.md:134` «## 행동 장면» — 32 행 |
 | ⑪ 루트 `AGENTS.md` | 일부 — 블록 없음(`docs/constitution/RULES.md:124` «레포 `AGENTS.md` 에 canon «헌법 먼저» 블록이 없다») |
 | ⑫ 완료 규칙의 뒤쪽 반 | `docs/constitution/WORKFLOW.md:168` «**착지 · 문서 상태 · 티켓 0 은 완료의 필요조건이지 증거가 아니다**» |
 | ⑬ 묵은 권고 | 넷 모두 ADR-0016 이 이미 받았다(아래 ⑷) |
@@ -80,11 +81,11 @@
 | C230 | 줄 전체와 부분 가동 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:426` «- **줄 전체 가동**» |
 | C238 | 감독 자리가 먼저 받음 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:384` «감독 세션이 새 지침을 다시 읽음» |
 | C239 | BF 아닌 흐름의 순서도와 예외 | 있다 | 있다 — `docs/constitution/workflow/rootflow/exposure-flow.md:50` «canon C314 순서도와 C279 예외는 걸리지 않는다» · `docs/constitution/WORKFLOW.md:367` «새 rootflow 를 세울 때는» · 지금 흐름 둘은 단계 3 에서 시나리오 파일을 내지 않는다 |
-| C245 | 감수자 등급 낱말 | 해당 없음 | 해당 없음 — 감수자 정의는 harness 가 갖고 이 저장소는 등급을 적지 않는다 |
+| C245 | 모델 이름 대신 등급 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:154` «역할 → 등급은 canon 칸 4 표를 따른다» |
 | C249 | 유령 락의 예외 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:188` «주인이 죽었어도 그 주인이 띄운 빌드가 아직 돌면 유령이 아니다» |
 | C250 | 통합선 회차가 세는 것 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:187` «락 앞의 머지와 가드는 세지 않는다(C250)» |
 | C255 | V1 대역 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:275` «레인 미리보기 dev 서버 · 포트 3310 ~ 3319(bind 로 고름)» |
-| C259 | 시험 먼저 · 디버깅 정지선 · 감독 자리 | 일부 | 있다 — `docs/constitution/AMENDMENT.md:32` «사용자 원문 인용 줄이 있는 항목은» · `docs/constitution/WORKFLOW.md:126` «감독 창만 빈 때는» |
+| C259 | 시험 먼저 · 디버깅 정지선 · 감독 자리 | 일부 | 있다 — `docs/constitution/AMENDMENT.md:32` «고른 변화 밖의 나빠짐이면 고친다» · `docs/constitution/WORKFLOW.md:126` «감독 창만 빈 때는» |
 | C265 | 원장의 깨우는 수단 · 주기 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:397` «원장 머리에 깨우는 수단을 적는다» |
 | C269 | 계획서 §진행 의 꼴 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:119` «- **계획서의 §진행**» |
 | C270 | 상위에만 있는 조문 · 잘라 본 글 · `AGENTS.md` 블록 | 일부 | 일부 — `docs/constitution/WORKFLOW.md:208` «**이 저장소 헌법에 없고 canon 에 있으면» · `docs/constitution/WORKFLOW.md:209` «**잘라 본 것은 읽은 것이 아니다**» · `docs/constitution/RULES.md:124` «레포 `AGENTS.md` 에 canon «헌법 먼저» 블록이 없다» · 블록만 남음: 생성기 집행 대기(T-011218) · 주인 상설 헌법 개정 레인 · 늦어도 2027-01-31 |
@@ -100,14 +101,14 @@
 | C298 | 버그 조사 차례 ④ 의 낱말 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:363` «canon 칸 21 차례 ① ~ ⑨ 로 원인 확정 보고까지 간다» · 가리킴 — 차례는 canon 이 갖는다 |
 | C299 | 운영 로그 읽기 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:293` «- **운영 로그 읽기**(canon C299 · C354» |
 | C302 | 자격 파일의 꼴 | 해당 없음 | 해당 없음 — 자격 파일을 읽는 프로그램이 없다 |
-| C303 | 세는 명령과 저장의 셋 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:358` «허용 표 · 식별 칸 처리 · 에이전트가 읽는 범위» |
+| C303 | 세는 명령과 저장의 셋 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:351` «선언한 결과 꼴 밖이면 버리고 멈춘다(C303)» · `docs/constitution/WORKFLOW.md:358` «허용 표 · 식별 칸 처리 · 에이전트가 읽는 범위» |
 | C305 | 지시를 되짚고 진행 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:212` «**사용자 지시는 이해한 것과 진행할 목표를 한두 줄로 되짚고» |
 | C309 | 설치의 마른 돌림 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:340` «마른 돌림 → 차이표 → 적용 → 사후 확인» |
 | C311 | 운영 고장의 완료 보고 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:406` «**운영 고장의 완료 보고 — §4-4 의 덧**» · `docs/constitution/WORKFLOW.md:410` «고친 레인이 감독에게 내는 완료 보고에는» |
 | C315 | 실환경 DB 허가 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:291` «DB 쓰기와 DDL 은 막음이다(C315)» · 옛 줄은 DB 쓰기를 «매번 허가» 로 읽히게 했다 |
 | C319 | 코드를 바꾸면 산출물도 확인 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:112` «- **코드를 바꾸면 BF 산출물도**» |
 | C320 | 달성 n / m 의 단위 | 없다 | 있다 — `docs/constitution/WORKFLOW.md:387` «커밋 · 착지 수를 쓰지 않는다(C320)» |
-| C323 | 배포 산출물로 묶이는 BF 폴더 | 해당 없음 | 해당 없음 — 헬름 차트 · 패키지 · 번들 kind 의 줄이다 |
+| C323 | BF 대상 폴더는 루트 폴더가 아님 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:137` «저장소 뿌리는 BF 대상 폴더가 아니다» |
 | C332 | 구독 끊김 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:385` «**구독 끊김**(C258 · C332)» |
 | C333 | 켠 산출물 지우기 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:181` «사용자가 그 종류를 한 번 켠 산출물(C333)» |
 | C339 | 단일 진입점 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:102` «- **단일 진입점**(canon C339» · `docs/constitution/RULES.md:266` «### 9-7. 단일 진입점» |
@@ -120,7 +121,7 @@
 | C310 | 실환경 로그와 DB 의 허가 | 일부 | 있다 — `docs/constitution/WORKFLOW.md:291` «- **실환경 접근**(canon C243» · C315 가 dbt 쓰기 · DDL 을 막음으로 바꿨다(C315 행) |
 | C349 | 조회할 것은 레포가 정함 | 있다 | 있다 — `docs/constitution/WORKFLOW.md:350` «**무엇을 어떻게 조회할지는 이 저장소가 정한다**» · C357 이 토큰의 글을 바꿨다(C357 행) |
 
-- 셈: 앞 = 있다 22 · 일부 19 · 없다 14 · 해당 없음 8 → 지금 = **있다 53 · 일부 2 · 없다 0 · 해당 없음 8**.
+- 셈: 앞 = 있다 23 · 일부 20 · 없다 14 · 해당 없음 6 → 지금 = **있다 55 · 일부 2 · 없다 0 · 해당 없음 6**.
 
 ### ⑵ 0.47.0 감수(1d23acc) 뒤의 헌법 커밋(14)
 
@@ -167,12 +168,12 @@
 
 ### ⑸ 시험한 줄과 옮긴 줄(C347)
 
-- 시험한 줄 0 · 옮긴 줄 60(아래 꼴 판정의 규칙 문장 수다). 모두 canon 문장을 뜻 그대로 옮겼거나 이 저장소의 값을 채운 줄이다. 채운 값은 공개 페이지 주소 · `main` · 도구 표의 행 · 행동 장면의 행이다.
+- 시험한 줄 0 · 옮긴 줄 62(아래 꼴 판정의 규칙 문장 수다). 모두 canon 문장을 뜻 그대로 옮겼거나 이 저장소의 값을 채운 줄이다. 채운 값은 공개 페이지 주소 · `main` · 도구 표의 행 · 행동 장면의 행이다.
 - 스킬 `blog-humanize` 6 의 줄은 사용자가 보는 때(`main` 에 올라가기 전)를 바꾸지 않고 말만 바꿨다.
 
 ### ⑹ 꼴 판정(C344)
 
-꼴 판정 — 규칙 문장 60 = 방식만 58 + 쌍 2.
+꼴 판정 — 규칙 문장 62 = 방식만 60 + 쌍 2.
 
 | # | 문장(자리) | 판정 | 확인 방법 · 태도 |
 |---|---|---|---|
@@ -231,11 +232,13 @@
 | 53 | `docs/constitution/WORKFLOW.md:428` ««문제 — 무엇 · 막힌 곳» 티켓 하나를 두고» | 방식만 | 그 티켓 |
 | 54 | `docs/constitution/RULES.md:221` «고장을 알리면서 확인하거나 고쳐 달라고 한 말은» | 방식만 | 사용자 원문 · 난 환경 · 조회 기록의 차례 |
 | 55 | `docs/constitution/RULES.md:274` «**손으로 칠 수 있어 보여도, 치기 전에 이 표에서 할 일을 먼저 찾는다.**» | 쌍 | 태도 «명령은 기억이 아니라 할 일에서 고른다» · 확인 = 세션 기록의 친 명령과 표의 행 |
-| 56 | `docs/constitution/RULES.md:339` «행을 더하는 청을 상설 헌법 개정 레인에 티켓으로 낸다» | 방식만 | 그 티켓 |
-| 57 | `docs/constitution/RULES.md:339` «같은 커밋에서 이 표의 행을 고친다» | 방식만 | 그 커밋의 차이 |
-| 58 | `docs/constitution/RULES.md:340` «행이 있는데도 갔으면 막는 것을 청한다» | 방식만 | 세션 기록과 청 티켓 |
-| 59 | `docs/constitution/RULES.md:340` «되돌릴 수 없는 길과 실환경에 닿는 길은 본 적이 없어도 청한다» | 방식만 | 표의 «막는 것 없음» 행과 청 티켓 |
+| 56 | `docs/constitution/RULES.md:341` «행을 더하는 청을 상설 헌법 개정 레인에 티켓으로 낸다» | 방식만 | 그 티켓 |
+| 57 | `docs/constitution/RULES.md:341` «같은 커밋에서 이 표의 행을 고친다» | 방식만 | 그 커밋의 차이 |
+| 58 | `docs/constitution/RULES.md:342` «행이 있는데도 갔으면 막는 것을 청한다» | 방식만 | 세션 기록과 청 티켓 |
+| 59 | `docs/constitution/RULES.md:342` «되돌릴 수 없는 길과 실환경에 닿는 길은 본 적이 없어도 청한다» | 방식만 | 표의 «막는 것 없음» 행과 청 티켓 |
 | 60 | `AGENTS.md:11` «도구를 쓰기 전에 [RULES «도구 쓰는 길»]» | 방식만 | 세션 기록의 읽기 호출이 명령보다 앞 |
+| 61 | `docs/constitution/AMENDMENT.md:32` «고른 변화 밖의 나빠짐이면 고친다» | 방식만 | 시험 표의 그 행과 고친 차이 |
+| 62 | `docs/constitution/WORKFLOW.md:351` «선언한 결과 꼴 밖이면 버리고 멈춘다(C303)» | 방식만 | 프로그램의 시험 |
 
 ### ⑺ 지침 파일과 스킬의 옛 글과 새 글
 

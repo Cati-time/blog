@@ -206,7 +206,7 @@ flowchart TB
 | --- | --- | --- |
 | GitHub Pages | `main` push → `.github/workflows/deploy.yml` → 공개 | 배포는 사람(push) |
 | PR 검사 | `.github/workflows/check.yml`(`npm ci` → `npm run build`) | 로컬 CI 와 같은 명령 |
-| 저장소 설정(Pages · Discussions 등) | GitHub 가 쥔 설정 값 | 바꾸기 전 사용자 확인 · 조회는 바로 · 명령은 §10 «저장소 설정을 본다 · 바꾼다» |
+| 저장소 설정(Pages · Discussions 등) | GitHub 가 쥔 설정 값 | 바꾸기 전 사용자 확인 · 조회는 바로 · 명령은 §10 «저장소 설정을 본다» · «저장소 설정을 바꾼다» |
 | Giscus · GA | 댓글 · 분석(외부) | 설정 정본 `site.config.mjs` |
 | IndexNow | 배포 뒤 바뀐 글 주소를 `api.indexnow.org` 로 알림(`deploy.yml` 의 `notify` → `scripts/indexnow/submit.mjs`) | 나가는 것은 공개된 주소와 공개된 키뿐 · 진짜 주소로는 GitHub Actions 안에서만 보낸다 |
 | 원천 저장소 | 글의 사실(다른 레포) | 읽기만 · 조사 · 사실 확인은 그 레포 세션에 |
@@ -293,8 +293,8 @@ flowchart TB
 | 그림의 겹침을 잰다 | 그림을 만든 뒤 | `node scripts/guards/svg-overlap.mjs <그림.svg>` · 전체는 `node scripts/guards/svg-overlap.mjs --report` | `scripts/guards/svg-overlap.mjs` | — | 상자와 선의 좌표를 고친다 |
 | 그림을 눈으로 본다 | 그림을 만든 뒤 | `rsvg-convert -w 1200 <그림.svg> -o <임시 폴더>/<이름>.png` 다음에 그 PNG 를 연다 | 필요 없음 | — | 브라우저에서 SVG 를 연다 |
 | 공유용 대표 이미지를 만든다 | 없음 | `node scripts/make-og.mjs` — 안 잼 | `scripts/make-og.mjs` | — | 스크립트 머리의 설명을 읽는다 |
-| 문장 검수 표지를 손으로 확인한다 | 검수 커밋을 한 뒤 | `node scripts/guards/review-rounds.mjs main-cicd..HEAD` | `scripts/guards/review-rounds.mjs` | — | 출력이 대는 회차의 커밋을 본다 |
-| 용어 결정의 등록을 손으로 확인한다 | 용어 결정 커밋을 한 뒤 | `bash scripts/guards/wording-decision.sh main-cicd..HEAD` | `scripts/guards/wording-decision.sh` | — | 용어집 등록을 같은 묶음에 더한다 |
+| 문장 검수 표지를 손으로 확인한다 | 검수 커밋을 한 뒤 | `node scripts/guards/review-rounds.mjs <통합선>..HEAD`(이름은 WORKFLOW 칸 6) | `scripts/guards/review-rounds.mjs` | — | 출력이 대는 회차의 커밋을 본다 |
+| 용어 결정의 등록을 손으로 확인한다 | 용어 결정 커밋을 한 뒤 | `bash scripts/guards/wording-decision.sh <통합선>..HEAD`(이름은 WORKFLOW 칸 6) | `scripts/guards/wording-decision.sh` | — | 용어집 등록을 같은 묶음에 더한다 |
 | 가드의 짝 시험을 돌린다 | 가드를 고친 뒤 | `bash scripts/guards/test-guards.sh` | `scripts/guards/` | — | 빨간 장면을 고친 뒤 다시 돌린다 |
 | 레인 게이트를 돌린다 | ① 커밋 ② 감독 허가(WORKFLOW 칸 6 «통합선 동시 회차») | `localci gate --base main --wait 3600` | `scripts/localci.sh` | `scripts/localci.sh` 를 바로 실행하기 — 훅 `localci-decl-guard` · `--base` 빼기 — 막는 것 없음 | 로그의 처음 실패한 줄을 읽는다 |
 | 통합선에 착지한다 | ① 게이트 rc 0 ② 헌법이면 심사 적합(`AMENDMENT.md` §3 의 7) | `localci submit --base main --branch <내 가지> --ticket <T-번호>` 다음에 `localci run --base main --wait 3600`(백그라운드) | `scripts/localci.sh` | 통합선에 손으로 머지하기 — 막는 것 없음 | 통합선 상태의 막힘 줄을 읽는다 |
@@ -311,12 +311,14 @@ flowchart TB
 | 넘김 · 덧 · 막힘 · 완료를 적는다 | 칸은 WORKFLOW 칸 13 · §감독 §6 | `svts open` · `svts accept` · `svts note <T-번호> --text "<글>"` · `svts block` · `svts unblock` · `svts done` · `svts ready` · `svts close`(인자는 그 명령의 `--help` · 쓰는 법은 스킬 `svt`) | 필요 없음 | 앱 메시지로 일 넘기기 — 막는 것 없음 | 거절 글이 대는 칸을 고쳐 다시 친다 |
 | 깨움을 기다린다 | 백그라운드로 하나만 · 깨면 같은 턴에 다시 | `svts subscribe --wait 3600 --exec-nc` | 필요 없음 | 되풀이해 들여다보기 — 구독 없이 멈추면 훅 `svts-subscribe-guard` 가 막는다 | 다시 건다 |
 | 명부 · 구독 · 쥔 티켓을 점호로 대조한다 | 감독만 · WORKFLOW §감독 §4-2 | `svts qry rollcall` | 필요 없음 | 앱 세션 목록을 눈으로 세기 — 막는 것 없음 | 못 잰 칸을 «안 잼» 으로 적는다 |
-| 명부의 자리를 보고 닫는다 | 닫는 것은 감독만 · 까닭 값은 WORKFLOW §감독 §4-2 ㉣ | `svts roster ls` · `svts roster close "<자리>" --why landed` · 넣을 커밋이 없던 일이면 `--no-commit "<가지> · 통합선 밖 커밋 0 · 산출 <자리>"` 를 더한다 — 안 잼 | 필요 없음 | — | 사람 확인 티켓을 연다 |
+| 명부의 자리를 본다 | 없음 | `svts roster ls` | 필요 없음 | 앱 세션 목록으로 짐작하기 — 막는 것 없음 | 감독에게 알린다 |
+| 명부의 자리를 닫는다 | 감독만 · 까닭 값은 WORKFLOW §감독 §4-2 ㉣ | `svts roster close "<자리>" --why landed` · 넣을 커밋이 없던 일이면 `--no-commit "<가지> · 통합선 밖 커밋 0 · 산출 <자리>"` 를 더한다 — 안 잼 | 필요 없음 | — | 사람 확인 티켓을 연다 |
 | 일을 레인으로 나누고 지켜본다 | 감독만 · WORKFLOW §감독 | `/supervisor-flow` — 안 잼 | `docs/constitution/WORKFLOW.md` | — | 민원과에 티켓으로 묻는다 |
 | 코드 변경 한 건을 단계대로 한다 | 맡은 레인만 · WORKFLOW 칸 2-2 | `/business-flow` — 안 잼 | `docs/constitution/WORKFLOW.md` | 단계를 건너뛰고 코드부터 고치기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
 | 블로그 방문 자료를 본다 | 사용자가 시킨 질문만(§8 «부르는 때») · 로그인은 사람 | `data-pass ga-visits --app blog`(기간 등은 `data-pass ga-visits --help`) — 안 잼 | §8 «선언» 줄 · 도구 설정 장 | 손 `bq` — 막는 것 없음 | `data-pass status --json` 으로 로그인을 본다 |
 | 배포와 PR 검사 기록을 본다 | 없음 | `gh run list --repo Cati-time/blog --limit 3` · 로그는 `gh run view <id> --log` — 로그 명령은 안 잼 | `.github/workflows/` | — | `gh` 가 없으면 공개 페이지를 열어 본다 |
-| 저장소 설정을 본다 · 바꾼다 | 바꾸기 전 사용자 확인(§7) | 보기 `gh api repos/Cati-time/blog` · 바꾸는 꼴은 `docs/claude-management.md` — 안 잼 | 필요 없음 | 묻지 않고 바꾸기 — 막는 것 없음 | 사용자에게 바꿀 값 한 줄을 보인다 |
+| 저장소 설정을 본다 | 없음 | `gh api repos/Cati-time/blog` | 필요 없음 | — | 감독에게 알린다 |
+| 저장소 설정을 바꾼다 | 바꾸기 전 사용자 확인(§7) | 바꾸는 꼴은 `docs/claude-management.md` — 안 잼 | 필요 없음 | 묻지 않고 바꾸기 — 막는 것 없음 | 사용자에게 바꿀 값 한 줄을 보인다 |
 | 배포 알림에 실릴 주소를 미리 본다 | `npm run build` 를 먼저 | `node scripts/indexnow/submit.mjs plan --dist dist` | `scripts/indexnow/submit.mjs` | 손으로 알림을 보내기(보내는 것은 GitHub Actions 만) — 막는 것 없음 | 출력이 대는 글을 고친다 |
 | 새 의존을 들인다 | WORKFLOW 칸 13-2 · 자기 워크트리에서 | `npm install --save-exact <이름>@<판>` 다음에 `npm audit` — 안 잼 | `package.json` · `package-lock.json` | 메인 클론에 설치하기 — 막는 것 없음 | 감독에게 티켓을 낸다 |
 | 워크트리 폴더를 지운다 | 감독만 · 사용자 승인 또는 예외 셋(WORKFLOW 칸 6) | `git worktree remove <폴더 전체 경로>`(`--force` 를 붙이지 않는다) — 안 잼 | 필요 없음 | `rm -rf` — 막는 것 없음 | 남기고 까닭을 적는다 |
@@ -331,7 +333,7 @@ flowchart TB
 | ㉮ 추적된 실행 진입점(`package.json` 스크립트 · `scripts/` · 워크플로 · 앱 실행 선언 · 저장소 스킬) | 40 — 양성 대조: `scripts/localci.sh` 가 든다 | 29 — 스크립트 `new` · `import` · `build` · `check:tokens` · `check:posts` · `check:wording` · `check:seo` / 스킬 다섯 / 워크플로 둘 / `localci.sh` · `setup.sh` · `new-post.mjs` · `import-doc.mjs` · `check-posts.mjs` · `check-seo.mjs` · `check-tokens.mjs` · `check-wording.mjs` · `make-charts.mjs` · `make-og.mjs` · `submit.mjs` · `svg-overlap.mjs` · `review-rounds.mjs` · `wording-decision.sh` · `test-guards.sh` | 11 — 서버를 바로 띄우는 길이라 표의 «쓰지 않는 길»: `dev` · `start` · `preview` / `build` 가 안에서 부름: `check` / 다른 명령의 입구: `astro` / 게이트나 짝 시험이 안에서 부름: `base-url.sh` · `docs-glob.sh` · `layer.sh` · `localci-range.test.sh` · `submit.test.mjs` / 사람이 앱에서 띄움: `launch.json` |
 | ㉯ 헌법 문서와 `AGENTS.md` 에 명령 꼴로 적힌 이름 | 55 — 양성 대조: `svts qry` 가 든다 | 32 — `localci` 일곱 · `svts` 여섯 · `npm run` 다섯(`build` · `check:*` · `check:wording` · `import` · `new`) · 스킬 여섯(`blog-*` 다섯 · `data-pass`) · `machine-budget` 둘 · `gh` 둘 · `data-pass` · `astro dev` · `git worktree` · `node scripts/check-tokens.mjs` | 23 — 어느 기계에나 있는 기본 명령: `git -c` · `grep` · `log` · `ls-files` · `ls-tree` · `merge-base` · `rev-list` · `rev-parse` · `switch` 와 `find` · `grep` · `ls` · `rm` / 재는 명령: `node -v` · `npm -v` · `npm ls` / 빌드나 준비가 안에서 부름: `npm ci` · `npm run check` · `astro check` · `astro build` / 쓰지 않는 길: `bq` / 이 저장소의 명령이 아님: `/blog-dev`(앱 실행 선언의 이름) · `/supervisor-open`(감독이 이미 서 있다) |
 | ㉰ 기계 전제와 환경 정본의 자원 | 9 — 기계 전제 다섯(`README.md` «이 저장소에서 일하기 전에») · 공유 자원 넷(WORKFLOW 칸 15) | 8 | 1 — 기기 · 배포 자리 · 공유 시나리오 서버: 이 저장소에 없다 |
-| ㉱ 세션 둘 이상이 실제로 친 도구 | 56 — 앞 14 일 · 블로그 세션 기록 · 출력 첫 줄 «2026-12-18T03:18:17Z 부터 · 도구 호출 6444 · 후보 56(세션 2 이상)» | 47 | 9 — 셈 도구의 잡음: `null` / 일회용 스크립트: `mut.py` / 기본 읽기 도구: `pdftotext` / 드물게 쓰는 티켓 덧 명령이라 `svts --help` 가 갖는다: `svts ack` · `done-when` · `read` · `report` · `respond` · `rewait` |
+| ㉱ 세션 둘 이상이 실제로 친 도구 | 56 — 앞 14 일 · 블로그 세션 기록 · 출력 첫 줄 «2026-12-18T03:18:17Z 부터 · 도구 호출 6444 · 후보 56(세션 2 이상)» | 47 | 9 — 셈 도구의 잡음: `null` / 일회용 스크립트: `mut.py` / 기본 읽기 도구: `pdftotext` / 드물게 쓰는 티켓 덧 명령이라 `svts --help` 가 갖는다: `svts ack` · `done-when` · `report` · `rewait` / 지금 도구에 없는 이름이라 쳐도 안 된다: `svts read` · `svts respond` |
 
 ### 10-2. 지키는 법
 

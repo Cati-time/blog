@@ -209,7 +209,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://cati-time.github.io/blog/
 | "의존성 업데이트해줘" | `npm outdated` → 업데이트 → 빌드 검증 → 커밋 | 사용자 |
 | "디자인/기능 바꿔줘" | 컴포넌트 수정 → dev 서버로 화면 확인 → 커밋 | 사용자 |
 
-Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKFLOW 칸 6)에 착지합니다. `main` 에 올릴 것이 모이면 감독이 «무엇이 · 어느 sha 까지 · 어느 브랜치로» 를 한 줄로 알립니다(WORKFLOW §감독 «`main` 알림»). 직접 올릴 때는 통합선을 `main` 에 머지하고 GitHub Desktop 에서 **Push origin** 을 누르거나 `git push` 를 합니다.
+Claude 는 레인 가지에서 일하고 로컬 CI 로 통합선(이름은 WORKFLOW 칸 6)에 착지합니다. `main` 에 올릴 것이 모이면 감독이 «무엇이 · 어느 sha 까지 · 어느 브랜치로» 를 한 줄로 알립니다(WORKFLOW §감독 «`main` 알림»). `main` 머지와 push 는 사용자가 하고, 하는 방법은 물으면 답합니다.
 
 ---
 
