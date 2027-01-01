@@ -1,6 +1,6 @@
 ---
-title: '셋이 남았을 때 — 우리 팀이 Business Flow 에 정착하기까지'
-description: '개발자가 차례로 떠나고 셋이 남은 팀이, 유행하는 AI 기술을 거쳐 «Business Flow»라는 AI 에이전트와 일하는 방식에 정착하고 발전시켜 온 이야기입니다.'
+title: '셋이 남은 개발팀이 AI 에이전트와 일하는 법 — Business Flow 에 정착하기까지'
+description: '개발자가 차례로 떠나고 셋이 남은 팀의 AI 에이전트 실무 도입 사례입니다. 하네스를 직접 만들었다가 지우고, 단계마다 입력과 산출을 정하는 Business Flow 에 정착해 발전시켜 온 과정을 월별 커밋 수와 함께 적었습니다.'
 pubDate: 2026-10-01
 category: ax
 platform: android
