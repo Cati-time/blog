@@ -4,6 +4,7 @@
  * 발행된 글마다: 제목 · 설명 길이, 태그, 글 사이 링크, 빌드 결과(HTML 메타 · JSON-LD · 사이트맵 · 원문 .md · llms.txt)를 본다.
  * 오류는 exit 1, 권고는 경고만. 기준은 .claude/skills/blog-seo/SKILL.md.
  * 초안 점검: npm run check:seo -- <slug> — 빌드 없이 원문만 본다(제목 · 설명 · 태그 · 요약 절 · 글 링크 · 그림 alt · 사이트 핵심 키워드).
+ *   노출 시험표(docs/domain/search.md)에 그 글의 줄이 있고 질문 둘이 찼는지도 본다(scripts/check-seo/SDD.md).
  * 원문 링크만: npm run check:seo -- --raw-links <dist> — 원문(.md · llms-full.txt)의 링크가 있는 파일로 가는지만 본다(짝 시험이 부른다).
  * 사이트 핵심 키워드의 정본은 site.config.mjs SITE_KEYWORDS(R-BLOG-SEO).
  */
@@ -146,12 +147,44 @@ if (rawAt > 0) {
 }
 
 // 초안 점검 — 슬러그를 주면 그 글의 원문만 본다 (시리즈는 슬러그를 함께 준다)
+// 노출 시험표의 글 줄(scripts/check-seo/SDD.md · T-014289) — 글마다 독자 질문 둘이 있어야 발행 뒤에 노출을 잴 수 있다
+const EXPOSURE = 'docs/domain/search.md';
+const EXPOSURE_HEAD = ['글', '질문 1', '질문 2'];
+const isBlankQuestion = (q) => !/[\p{L}\p{N}]/u.test(q) || /^<[^<>]*>$/.test(q) || /^(없음|미정|TODO|TBD)$/i.test(q);
+// «## 시험표» 절에서 머리 줄이 맞는 첫 표만 읽는다 — 같은 절의 다른 표에도 슬러그가 있다
+function readExposure() {
+	const path = join(ROOT, EXPOSURE);
+	const lines = existsSync(path) ? readFileSync(path, 'utf8').split('\n') : [];
+	const cells = (line) => line.trim().split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim());
+	const from = lines.findIndex((l) => l.trimEnd() === '## 시험표');
+	const next = lines.findIndex((l, i) => i > from && l.startsWith('## '));
+	const end = next < 0 ? lines.length : next;
+	const head = lines.findIndex((l, i) => from >= 0 && i > from && i < end && l.startsWith('|') && EXPOSURE_HEAD.every((h, k) => cells(l)[k + 1] === h));
+	if (head < 0) return null;
+	const rows = [];
+	let last = head + 1; // 머리 아래 구분 줄
+	while (lines[last + 1]?.startsWith('|')) rows.push({ line: ++last + 1, cells: cells(lines[last]) });
+	return { width: cells(lines[head]).length, last: last + 1, next: Math.max(0, ...rows.map((r) => Number(r.cells[0]) || 0)) + 1, rows };
+}
+function checkExposure(slug, table) {
+	const rows = table.rows.filter((r) => r.cells[1]?.replace(/^`|`$/g, '') === slug);
+	if (!rows.length) return warn(slug, `시험표에 줄이 없음 — ${EXPOSURE} ${table.last}번째 줄 아래에 넣고 질문을 채움: | ${table.next} | \`${slug}\` | <질문 1> | <질문 2> | 아래 기록 |`);
+	if (rows.length > 1) return warn(slug, `시험표에 줄이 ${rows.length}개 — ${EXPOSURE} ${rows.map((r) => r.line).join(' · ')}번째 줄에서 하나만 남김`);
+	const [{ line, cells }] = rows;
+	if (cells.length !== table.width) return warn(slug, `시험표 줄의 칸이 ${cells.length}개(머리 줄은 ${table.width}개) — ${EXPOSURE} ${line}번째 줄`);
+	const blank = ['질문 1', '질문 2'].filter((_, i) => isBlankQuestion(cells[i + 2]));
+	if (blank.length) warn(slug, `시험표의 ${blank.join(' · ')} 칸이 비어 있음 — ${EXPOSURE} ${line}번째 줄에 독자가 검색할 말을 적음`);
+}
+
 if (only.length) {
+	const exposure = readExposure();
+	if (!exposure) err(EXPOSURE, '시험표를 못 찾음 — 파일이 없거나, 제목 «## 시험표» 나 머리 줄 «| # | 글 | 질문 1 | 질문 2 | …» 이 바뀌었나 봄');
 	for (const slug of only) {
 		const path = join(BLOG, slug, 'index.md');
 		if (!existsSync(path)) { err(slug, '글이 없음'); continue; }
 		const src = readFileSync(path, 'utf8');
 		checkSource(slug, src, fm(src));
+		if (exposure) checkExposure(slug, exposure);
 		// 코드 안의 ![..](..) 는 문법 예시라 그림이 아니다
 		const prose = blankPostCode(src);
 		for (const m of prose.matchAll(/!\[([^\]]*)\]\(/g)) if (m[1].trim().length < 5) warn(slug, '짧거나 빈 이미지 alt');

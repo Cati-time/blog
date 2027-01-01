@@ -61,14 +61,17 @@ d=$(wd skip src/content/a.md $'edit: a 용어 결정 — 이 글만\n\nGlossary-
 d=$(wd plain src/content/a.md 'edit: a 오타'); expect 0 bash scripts/guards/wording-decision.sh HEAD~1..HEAD "$d"
 expect 2 bash scripts/guards/wording-decision.sh HEAD..HEAD "$d"
 bash scripts/guards/localci-range.test.sh || fail=1   # localci_ci 가 이 묶음의 커밋을 바르게 잡나(T-013856)
+# 노출 시험표(scripts/check-seo/SDD.md) — 초안 점검 표본마다 글 x 의 줄이 든 시험표를 심는다. 인자 = 폴더 · 표의 줄(없으면 x 한 줄) · 표 뒤에 올 글
+H='| # | 글 | 질문 1 | 질문 2 | 기준값 |'; R='| --- | --- | --- | --- | --- |'; X='| 1 | `x` | 물음 하나 | 물음 둘 | 아래 기록 |'
+tbl() { mkdir -p "$1/docs/domain"; printf '%b\n' "# 정의서\n\n## 시험표\n\n설명 \`x\`\n\n$H\n$R\n${2-$X}${3-}" > "$1/docs/domain/search.md"; }
 # 사이트 핵심 키워드 건너뜀 표지(R-BLOG-SEO · 법제처 T-003385) — 까닭 있음 = 건너뜀(0) · 까닭 빈 표지 = 경고 → --strict 실패(1)
-kw() { local d="$tmp/kw-$1"; mkdir -p "$d/src/content/blog/x"; printf -- "---\ntitle: '아키텍처 계층 이야기'\ndescription: '안드로이드 앱의 계층을 나눈 까닭과 그 결과를 실제 코드와 숫자로 정리한 글입니다.'\ntags: ['android']\n---\n%s\n\n## 한 줄로\n\n계층을 나눴다.\n" "$2" > "$d/src/content/blog/x/index.md"; echo "$d"; }
+kw() { local d="$tmp/kw-$1"; mkdir -p "$d/src/content/blog/x"; printf -- "---\ntitle: '아키텍처 계층 이야기'\ndescription: '안드로이드 앱의 계층을 나눈 까닭과 그 결과를 실제 코드와 숫자로 정리한 글입니다.'\ntags: ['android']\n---\n%s\n\n## 한 줄로\n\n계층을 나눴다.\n" "$2" > "$d/src/content/blog/x/index.md"; tbl "$d"; echo "$d"; }
 root=$PWD
 seo_in() ( cd "$1" && node "$root/scripts/check-seo.mjs" x --strict )
 d=$(kw skip '<!-- site-keyword-skip: 주제가 안드로이드 계층이라 무관 -->'); expect 0 seo_in "$d"
 d=$(kw empty '<!-- site-keyword-skip: -->'); expect 1 seo_in "$d"
 # 받은 문서(R-BLOG-VERBATIM · T-013859) — 본문과 제목을 고쳐야 풀리는 경고만 건너뛰고 무엇을 건너뛰었는지 적는다. 인자 = 이름 · 제목 · 본문 · 태그
-rv() { local d="$tmp/rv-$1"; mkdir -p "$d/src/content/blog/x"; printf -- "---\ntitle: '%s'\ndescription: '안드로이드 앱의 계층을 나눈 까닭과 그 결과를 실제 코드와 숫자로 정리한 글입니다.'\ntags: [%s]\n---\n%b\n" "$2" "${4-'android'}" "$3" > "$d/src/content/blog/x/index.md"; echo "$d"; }
+rv() { local d="$tmp/rv-$1"; mkdir -p "$d/src/content/blog/x"; printf -- "---\ntitle: '%s'\ndescription: '안드로이드 앱의 계층을 나눈 까닭과 그 결과를 실제 코드와 숫자로 정리한 글입니다.'\ntags: [%s]\n---\n%b\n" "$2" "${4-'android'}" "$3" > "$d/src/content/blog/x/index.md"; tbl "$d"; echo "$d"; }
 says() { local out rc; out=$(seo_in "$2"); rc=$?; grep -qF -- "$1" <<< "$out" || return 9; return $rc; }   # 출력에 그 글이 없으면 9
 t='아키텍처 계층 이야기'; long=$(printf '긴 제목 %.0s' {1..13}); m='<!-- site-keyword-skip: 받은 문서 — 본문 그대로 -->\n\n'; b='## 배경\n\n계층을 나눴다.'
 expect 0 says '건너뜀 x: 받은 문서 — 본문 그대로 — 요약 절 없음 · 제목 · 설명에 핵심 키워드 없음 · 앞부분에 핵심 키워드 없음' "$(rv sum "$t" "$m$b")"
@@ -88,6 +91,29 @@ expect 1 says '설명 5자' "$(desc short '짧은 설명')"
 expect 1 says '설명 17' "$(desc wide "$(printf '긴 설명 %.0s' {1..35})")"
 expect 1 says '키워드 채우기(3번 넘음)' "$(desc stuff '하네스 하네스 하네스 하네스 이야기를 실제 코드와 숫자로 정리한 글입니다. 읽는 데 오 분 걸립니다.')"
 expect 1 says '짧거나 빈 이미지 alt' "$(rv alt "$t" "$m$b ![a](./b.png)")"
+# 시험표의 글 줄(T-014289 · scripts/check-seo/BDD.md S1 ~ S12) — 글은 다른 점검을 모두 지나가고 시험표만 다르다. ex = 이름 · 표의 줄 · 표 뒤의 글
+loose() { local out rc; out=$(cd "$2" && node "$root/scripts/check-seo.mjs" x); rc=$?; grep -qF -- "$1" <<< "$out" || return 9; return $rc; }   # --strict 없이
+ex() { local d; d=$(rv "ex-$1" "$t" "$m$b"); tbl "$d" "${@:2}"; echo "$d"; }
+Y='| 7 | `xy` | 물음 하나 | 물음 둘 | 아래 기록 |'; no='경고 x: 시험표에 줄이 없음'
+expect 0 says '오류 0 · 경고 0' "$(ex ok "$X")"
+d=$(ex none "$Y"); expect 1 says "$no — docs/domain/search.md 9번째 줄 아래에 넣고 질문을 채움: | 8 | \`x\` | <질문 1> | <질문 2> | 아래 기록 |" "$d"; expect 0 loose "$no" "$d"   # 받은 문서도 막는다(rv 표지)
+put=$(seo_in "$d" | sed -n 's/.*질문을 채움: //p')   # 안내가 낸 줄을 그대로 넣으면 막히고, 질문을 채우면 지나간다
+expect 1 says '질문 1 · 질문 2 칸이 비어 있음 — docs/domain/search.md 10번째 줄' "$(ex paste "$Y\n$put")"
+expect 0 says '오류 0 · 경고 0' "$(ex fill "$Y\n$(sed 's/<질문 1>/물음 하나/; s/<질문 2>/List<T> 를 왜 쓰나/' <<< "$put")")"
+for q in '' '—' '-' '없음' '미정' 'TODO' 'tbd' '<독자 질문>'; do expect 1 says '시험표의 질문 1 칸이' "$(ex q1 "| 1 | \`x\` | $q | 물음 | 아래 기록 |")"; expect 1 says '시험표의 질문 2 칸이' "$(ex q2 "| 1 | \`x\` | 물음 | $q | 아래 기록 |")"; done
+expect 1 says '칸이 4개(머리 줄은 5개)' "$(ex short '| 1 | `x` | 물음 하나 | 아래 기록 |')"
+expect 1 says '시험표에 줄이 2개 — docs/domain/search.md 9 · 10번째 줄' "$(ex dup "$X\n$X")"
+expect 1 says "$no" "$(ex other "$Y" '\n\n### 새 글의 기록\n\n| 글 | 날 | 값 | 값 |\n| --- | --- | --- | --- |\n| `x` | 가 | 나 | 다 |\n| 1 | `x` | 물음 | 물음 | 값 |')"   # 아래의 다른 표
+expect 1 says "$no" "$(ex after "$Y" "\\n\\n$X")"                                                            # 표가 끝난 뒤
+expect 1 says "$no" "$(ex cell '| 7 | `xy` | `x` | `x` | `x` |')"                                             # 다른 칸에만
+expect 0 says '오류 0 · 경고 0' "$(ex pipe '| 1 | `x` | 가 \\| 나 | 물음 둘 | 아래 기록 |')"                          # 질문 안의 \|
+d=$(ex crlf "$X"); perl -pi -e 's/\n/\r\n/' "$d/docs/domain/search.md"; expect 0 says '오류 0 · 경고 0' "$d"
+lost='오류 docs/domain/search.md: 시험표를 못 찾음'
+d=$(ex file "$X"); mv "$d/docs" "$d/docs-old"; expect 1 says "$lost" "$d"; expect 1 loose "$lost" "$d"
+d=$(ex sect "$X"); sed -i.bak 's/^## 시험표$/## 노출표/' "$d/docs/domain/search.md"; expect 1 loose "$lost" "$d"
+d=$(ex head "$X"); sed -i.bak 's/| 질문 1 |/| 물음 |/' "$d/docs/domain/search.md"; expect 1 loose "$lost" "$d"
+d=$(ex later "$X"); perl -0pi -e 's/설명 `x`/## 다음 절/' "$d/docs/domain/search.md"; expect 1 loose "$lost" "$d"   # 표가 다음 절에 있음
+d=$(ex two "$Y"); cp -R "$d/src/content/blog/x" "$d/src/content/blog/y"; expect 0 test "$(cd "$d" && node "$root/scripts/check-seo.mjs" x y --strict | grep -c '시험표에 줄이 없음')" = 2
 # 코드 예시(T-013909) — 코드 안의 링크 · 그림 · 낱말은 지나가고, 코드가 아닌 자리의 같은 글은 막는다. X = 예시가 들어갈 자리
 wo() { local out rc; mkdir -p "$1/scripts"; : > "$1/scripts/make-charts.mjs"; out=$(cd "$1" && node "$root/scripts/check-wording.mjs" x --strict); rc=$?; [ $rc = 1 ] && ! grep -qF '«키운' <<< "$out" && return 9; return $rc; }
 code() { local d; d=$(rv link "$t" "$m${2//X/[n](../none/)}"); expect "$1" says "$3" "$d"; d=$(rv img "$t" "$m${2//X/![a](./b.png)}"); expect "$1" says "$4" "$d"; d=$(rv word "$t" "$m${2//X/이 함수가 상태를 키운다}"); expect "$1" wo "$d"; }
