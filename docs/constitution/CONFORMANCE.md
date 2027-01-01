@@ -7,11 +7,11 @@
 
 | 절 | 조문 | 있다 | 일부 | 없다 | 해당 없음 | 안 잼 |
 | --- | --- | --- | --- | --- | --- | --- |
-| canon 주소 | 588 | 347 | 187 | 26 | 28 | 0 |
+| canon 주소 | 588 | 347 | 188 | 26 | 27 | 0 |
 | web-kind 규칙 | 7 | 5 | 2 | 0 | 0 | 0 |
 
 - **분모**: 보급과가 0.48.0 에 확정한 주소 목록(harness `main-cicd`@21b125282 `desks/guide/rule-addresses/0.48.0.tsv`) 가운데 이 표에 행을 두는 것 588(«행» 566 · «머리» 22)과 web-kind 규칙 7. 목록보다 더 센 것은 없다.
-- **«일부 · 없다» 215 행**: 빠진 것에 MUST 가 있는 행 148 은 주인과 확인 날짜를 적었다. 나머지 67 행은 빠진 것이 SHOULD 이거나 세기 표시가 없어 까닭을 적었다. 그 가운데 `canon:RULES#1/3·M1-지향` 은 모두 없어 점검 도구가 주인과 날짜를 물으므로 함께 적었다.
+- **«일부 · 없다» 216 행**: 빠진 것에 MUST 가 있는 행 149 는 주인과 확인 날짜를 적었다. 나머지 67 행은 빠진 것이 SHOULD 이거나 세기 표시가 없어 까닭을 적었다. 그 가운데 `canon:RULES#1/3·M1-지향` 은 모두 없어 점검 도구가 주인과 날짜를 물으므로 함께 적었다.
 - **확인 날짜 2027-01-31** 은 다 메우는 날이 아니라 메울 차례를 정하는 날이다.
 
 ## 2. 읽는 법
@@ -32,7 +32,7 @@
 5. 제출하기 바로 앞에 점검 도구를 돌린다(`RULES.md` §10 «조문 이행 표를 잰다» 행). rc 0 만 통과다. 도구는 꼴과 자리와 지문을 재고, 상태가 맞는지는 재지 않는다.
 6. 판이 오르면 새 목록으로 1 부터 다시 잰다.
 
-## 4. canon `WORKFLOW.md` — 276 행(있다 150 · 일부 91 · 없다 9 · 해당 없음 26)
+## 4. canon `WORKFLOW.md` — 276 행(있다 151 · 일부 91 · 없다 9 · 해당 없음 25)
 
 | 주소 | 글 지문 | 상태 | 레포 줄 | 줄 지문 | 인용 | 까닭 | 행동 | 주인 | 날짜 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -207,10 +207,10 @@
 | `canon:WORKFLOW#할-일~7` | 71223fcdc98a | 일부 | `WORKFLOW.md:12` · `WORKFLOW.md:309` | 989651a74fb6 · e18ac3e9c5f3 | «조사 요청 · 다시 세기 · 그림 · 사실 확인 회차 … ## 칸 16 — Subflow 계약 (`wf.subflow`)» | 빠진 것(MUST): ③ 의 셈의 축 칸 없음 · 316 줄 issue-triage/issue-resolve 행은 ①~④ 가 «공란»(까닭·날짜 2027-01-18 있음) · ⑥ 반송지가 «처음 만든 SUBF» 꼴 아님 | 레포가 SUBF 목록을 적고 행마다 ①~⑥ 을 채운다 | 상설 헌법 개정 레인 | 2027-01-31 |
 | `canon:WORKFLOW#과도-상태~8` | 62bee923bb15 | 해당 없음 | `WORKFLOW.md:309` · `WORKFLOW.md:316` | e18ac3e9c5f3 · ff5496d78d63 | «## 칸 16 — Subflow 계약 (`wf.subflow`) … 이 저장소에 기능 이슈 리스트가 0 개이고» | 과도 걸음 셋(있던 표 매핑 · 표 없는 레포의 첫 BF · 산출 없는 SUBF 의 다음 실행)이 걸리지 않음: 설치 때 칸 16 표가 섰고 산출 없이 도는 SUBF 는 못 봄. 316 줄 공란 행은 숨기지 않고 날짜를 둠 | 표가 없거나 산출 없는 SUBF 는 과도대로 채운다 | — | — |
 | `canon:WORKFLOW#레포가-정하는-것~8` | ac5fa271ba79 | 일부 | `WORKFLOW.md:12` · `WORKFLOW.md:309` | 989651a74fb6 · e18ac3e9c5f3 | «조사 요청 · 다시 세기 · 그림 · 사실 확인 회차 … ## 칸 16 — Subflow 계약 (`wf.subflow`)» | 빠진 것(MUST): 셈의 축 이름을 정한 줄 없음. SUBF 목록·방법·결정 자리는 있음 | 레포가 SUBF 목록·방법·결정 자리·셈 축을 정한다 | 상설 헌법 개정 레인 | 2027-01-31 |
-| `canon:WORKFLOW#정의~9` | 7f9d1c98672b | 해당 없음 | `WORKFLOW.md:329` | a88fa850da15 | «블로그는 코어 레포가 아니다» | 블로그는 코어 레포가 아님(API 를 내지도 부르지도 않음). 다만 «처음 요청받은 레포의 감독이 코어를 추천» 하는 경우를 블로그 감독이 겪을 때의 줄은 없음 | 코어 레포가 기능 큰 그림을 소유한다 | — | — |
-| `canon:WORKFLOW#구성요소~13` | 738ce009c159 | 있다 | `WORKFLOW.md:329` | a88fa850da15 | «canon `WORKFLOW.md` 칸 17 이 코어가 아닌 레포에 준 몫을 한다» | 가리킴 | 다른 레포 감독은 자기 몫을 확인하고 코어에 올린다 | — | — |
-| `canon:WORKFLOW#책임~11` | bce8764c8fee | 있다 | `WORKFLOW.md:329` | a88fa850da15 | «canon `WORKFLOW.md` 칸 17 이 코어가 아닌 레포에 준 몫을 한다» | 가리킴 | 다른 레포는 코어 큰 그림 한 줄과 결정 행을 인용한다 | — | — |
-| `canon:WORKFLOW#레포가-정하는-것~9` | 5f9d76a3644f | 해당 없음 | `WORKFLOW.md:329` | a88fa850da15 | «블로그는 코어 레포가 아니다» | 큰 그림·추적표의 파일 자리·칸·셈 명령은 코어 레포가 정하는 값이고 블로그는 코어가 아님 | 레포가 큰 그림 파일 자리와 칸을 정한다 | — | — |
+| `canon:WORKFLOW#정의~9` | 7f9d1c98672b | 있다 | `WORKFLOW.md:329` | cb5391d2fdcb | «감독이 같은 칸대로 코어를 추천한다» | 가리킴 · 큰 그림을 시작하고 소유하는 몫은 코어 레포의 것이라 뺐다(블로그는 API 를 내지도 부르지도 않음) | 처음 요청받은 레포의 감독이 코어를 추천한다 | — | — |
+| `canon:WORKFLOW#구성요소~13` | 738ce009c159 | 있다 | `WORKFLOW.md:329` | cb5391d2fdcb | «canon `WORKFLOW.md` 칸 17 이 코어가 아닌 레포에 준 몫을 하고» | 가리킴 | 다른 레포 감독은 자기 몫을 확인하고 코어에 올린다 | — | — |
+| `canon:WORKFLOW#책임~11` | bce8764c8fee | 있다 | `WORKFLOW.md:329` | cb5391d2fdcb | «canon `WORKFLOW.md` 칸 17 이 코어가 아닌 레포에 준 몫을 하고» | 가리킴 | 다른 레포는 코어 큰 그림 한 줄과 결정 행을 인용한다 | — | — |
+| `canon:WORKFLOW#레포가-정하는-것~9` | 5f9d76a3644f | 해당 없음 | `WORKFLOW.md:329` | cb5391d2fdcb | «블로그는 코어 레포가 아니다» | 큰 그림·추적표의 파일 자리·칸·셈 명령은 코어 레포가 정하는 값이고 블로그는 코어가 아님 | 레포가 큰 그림 파일 자리와 칸을 정한다 | — | — |
 | `canon:WORKFLOW#칸-18-정의` | 6fba9f7a7d4c | 있다 | `WORKFLOW.md:333` · `WORKFLOW.md:331` · `AMENDMENT.md:66` | 25c0b15f1756 · eea07c5cb5e6 · 754bd14f55da | «일하는 손은 상설 헌법 개정 레인 … canon 칸 18 · C236 · C237 · C246 … 상설 헌법 개정 레인(`docs/constitution` 가지)에 넘긴다» | 가리킴 | 설치·판 올림은 상설 헌법 레인이 칸 18 로 한다 | — | — |
 | `canon:WORKFLOW#칸-18-단계` | 50da232f5d56 | 있다 | `WORKFLOW.md:333` · `AMENDMENT.md:71` | 25c0b15f1756 · c93f750e0588 | «canon 칸 18 단계 0 ~ 8 · 설치 완료 잣대 여섯 … canon 칸 18 `wf.install`(설치 flow)을 따른다» | 가리킴 | 설치 레인이 단계 0~8 을 돌고 산출을 남긴다 | — | — |
 | `canon:WORKFLOW#칸-18-설치-완료-잣대-여섯` | 52c7e7d0f03e | 있다 | `WORKFLOW.md:333` · `WORKFLOW.md:342` | 25c0b15f1756 · 672c6ae5a470 | «canon 칸 18 단계 0 ~ 8 · 설치 완료 잣대 여섯 … web-kind 0.1.0 에 그 표가 없다» | 가리킴 | 설치 레인이 kind 잣대 행을 더한다 | — | — |
@@ -231,7 +231,7 @@
 | `canon:WORKFLOW#칸-18-레포가-정하는-것` | a1637a073052 | 있다 | `WORKFLOW.md:340` · `WORKFLOW.md:341` · `WORKFLOW.md:342` | 72e828ddaa95 · 4415db38c720 · 672c6ae5a470 | «설치 분모 표의 자리 … 같은 표의 kind 행(web-kind 규칙 1 ~ 7) … kind 헌법 «설치 완료 잣대» 표 행» | — | 레포가 분모 표 자리와 맞춤 행을 정한다 | — | — |
 | `canon:WORKFLOW#칸-19-정의` | 4f4fa4d1b9ae | 있다 | `WORKFLOW.md:350` · `WORKFLOW.md:348` | ed8b5ad30684 · 9a560b61ffc2 | «**해당 없음 — 입력에 기획 없음** … (`wf.plan-input` · canon 칸 19 · C244)» | 가리킴 | 기획 입력이 없으면 «해당 없음» 한 줄을 적는다 | — | — |
 | `canon:WORKFLOW#칸-19-단계-골격` | 80e80f230202 | 해당 없음 | `WORKFLOW.md:350` | ed8b5ad30684 | «**해당 없음 — 입력에 기획 없음**» | 입력에 기획(Figma 등)을 받는 흐름이 없음. 첫 기획 입력 일이 생기면 감독이 칸을 세움(WORKFLOW:351) | 기획 입력 일은 단계별 산출 넷을 낸다 | — | — |
-| `canon:WORKFLOW#칸-19-책임/1` | 282e12ccccce | 해당 없음 | `WORKFLOW.md:350` · `WORKFLOW.md:329` | ed8b5ad30684 · a88fa850da15 | «**해당 없음 — 입력에 기획 없음** … 블로그는 코어 레포가 아니다» | 입력에 기획(Figma 등)을 받는 흐름이 없음. 첫 기획 입력 일이 생기면 감독이 칸을 세움(WORKFLOW:351) · 블로그는 코어·디자인 레포도 아님 | 코어 레포가 정본 표를 쥔다 | — | — |
+| `canon:WORKFLOW#칸-19-책임/1` | 282e12ccccce | 해당 없음 | `WORKFLOW.md:350` · `WORKFLOW.md:329` | ed8b5ad30684 · cb5391d2fdcb | «**해당 없음 — 입력에 기획 없음** … 블로그는 코어 레포가 아니다» | 입력에 기획(Figma 등)을 받는 흐름이 없음. 첫 기획 입력 일이 생기면 감독이 칸을 세움(WORKFLOW:351) · 블로그는 코어·디자인 레포도 아님 | 코어 레포가 정본 표를 쥔다 | — | — |
 | `canon:WORKFLOW#칸-19-책임/2` | e72b96ba5309 | 해당 없음 | `WORKFLOW.md:350` | ed8b5ad30684 | «**해당 없음 — 입력에 기획 없음**» | 입력에 기획(Figma 등)을 받는 흐름이 없음. 첫 기획 입력 일이 생기면 감독이 칸을 세움(WORKFLOW:351) | 기획과 다르면 사용자에게 그림으로 묻는다 | — | — |
 | `canon:WORKFLOW#칸-19-책임/3` | 33308edc6b7e | 해당 없음 | `WORKFLOW.md:350` | ed8b5ad30684 | «**해당 없음 — 입력에 기획 없음**» | 입력에 기획(Figma 등)을 받는 흐름이 없음. 첫 기획 입력 일이 생기면 감독이 칸을 세움(WORKFLOW:351) · 이 의무는 기획 입력 흐름이 있는 레포에만 걸림 | 레포가 하위 흐름 표에 기획 갈래 행을 둔다 | — | — |
 | `canon:WORKFLOW#칸-19-책임/4` | d90607550d22 | 해당 없음 | `WORKFLOW.md:350` | ed8b5ad30684 | «**해당 없음 — 입력에 기획 없음**» | 입력에 기획(Figma 등)을 받는 흐름이 없음. 첫 기획 입력 일이 생기면 감독이 칸을 세움(WORKFLOW:351) | 기획 갈래 스킬은 절차만, 가드는 산출 실재를 본다 | — | — |
@@ -313,7 +313,7 @@
 | `canon:WORKFLOW#14/4` | d8228e6bc4ad | 있다 | `AMENDMENT.md:30` | 9fdb89c71bae | «거는 범위 = 헌법 · ADR · 판 올림 대조 표» | 가리킴 | 레포가 앵커 꼴·범위·집행·기존 처분을 정한다 | — | — |
 | `canon:WORKFLOW#14/5` | 710a34d6d376 | 있다 | `AMENDMENT.md:30` | 9fdb89c71bae | «판 올림 대조 표 · 감수 · 완료 보고의 조문 인용» | 가리킴 | 헌법 레인은 수령 대조 표에 앵커를 단다 | — | — |
 
-## 5. canon `SUPERVISOR.md` — 122 행(있다 104 · 일부 18 · 없다 0 · 해당 없음 0)
+## 5. canon `SUPERVISOR.md` — 122 행(있다 103 · 일부 19 · 없다 0 · 해당 없음 0)
 
 | 주소 | 글 지문 | 상태 | 레포 줄 | 줄 지문 | 인용 | 까닭 | 행동 | 주인 | 날짜 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -417,7 +417,7 @@
 | `canon:SUPERVISOR#7-1/2` | 1d0c9714653f | 있다 | `WORKFLOW.md:401` · `WORKFLOW.md:381` | 3704b5567d9c · e870a81903f9 | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다 … canon `SUPERVISOR.md` 절마다 이 저장소의 값만 적는다» | 가리킴 | 감독은 벗어난 지표만 한 줄씩 적는다 | — | — |
 | `canon:SUPERVISOR#7-1/3` | 68955f20be13 | 있다 | `WORKFLOW.md:401` · `WORKFLOW.md:381` | 3704b5567d9c · e870a81903f9 | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다 … canon `SUPERVISOR.md` 절마다 이 저장소의 값만 적는다» | 가리킴 | 감독은 벗어난 지표마다 해석을 적는다 | — | — |
 | `canon:SUPERVISOR#7-1/4` | a98dc01addd7 | 있다 | `WORKFLOW.md:401` · `WORKFLOW.md:381` | 3704b5567d9c · e870a81903f9 | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다 … canon `SUPERVISOR.md` 절마다 이 저장소의 값만 적는다» | 가리킴 | 감독은 개선 제안을 스스로 낸다 | — | — |
-| `canon:SUPERVISOR#7-1/5` | 678a546bd8ea | 있다 | `WORKFLOW.md:401` · `WORKFLOW.md:381` | 3704b5567d9c · e870a81903f9 | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다 … canon `SUPERVISOR.md` 절마다 이 저장소의 값만 적는다» | 가리킴 | 감독은 아래 층 보고를 싣고 조용한 창은 정해진 꼴로 낸다 | — | — |
+| `canon:SUPERVISOR#7-1/5` | 678a546bd8ea | 일부 | `WORKFLOW.md:401` · `WORKFLOW.md:381` | 3704b5567d9c · e870a81903f9 | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다 … canon `SUPERVISOR.md` 절마다 이 저장소의 값만 적는다» | 빠짐(MUST): 레포가 정하는 임계점 값이 없다(`canon:SUPERVISOR#7/5` 행과 같은 빈 값) · 가리킴 | 감독은 아래 층 보고를 싣고 조용한 창은 정해진 꼴로 낸다 | 상설 헌법 개정 레인 | 2027-01-31 |
 | `canon:SUPERVISOR#7-1/MQ1` | 325c0b17ec7e | 있다 | `WORKFLOW.md:401` | 3704b5567d9c | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다» | 가리킴 | 감독은 닻 칸 충족을 보고한다 | — | — |
 | `canon:SUPERVISOR#7-1/MQ2` | bd3048c2f52c | 있다 | `WORKFLOW.md:401` | 3704b5567d9c | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다» | 가리킴 | 감독은 닻과 사실의 일치를 보고한다 | — | — |
 | `canon:SUPERVISOR#7-1/MP1` | dd7be7f34910 | 있다 | `WORKFLOW.md:401` | 3704b5567d9c | «canon `SUPERVISOR.md` §7 규칙 6 과 §7-1 그대로 낸다» | 가리킴 | 감독은 닻 늦음을 보고한다 | — | — |
@@ -609,7 +609,7 @@
 | `canon:WORKTREE#4/3` | 75ee709252cc | 있다 | `WORKFLOW.md:183` | 1ff45e8af1c2 | «canon `WORKTREE.md` 대로 — 앱이 연다» | 가리킴 | 레인은 detached HEAD 워크트리에서 일하지 않는다 | — | — |
 | `canon:WORKTREE#4/4` | 4c82687e73bf | 있다 | `WORKFLOW.md:183` | 1ff45e8af1c2 | «canon `WORKTREE.md` 대로 — 앱이 연다» | 가리킴 | 여는 쪽은 레포 폴더 밖에 워크트리를 두지 않는다 | — | — |
 | `canon:WORKTREE#4/5` | 0017833e431f | 있다 | `WORKFLOW.md:183` | 1ff45e8af1c2 | «canon `WORKTREE.md` 대로 — 앱이 연다» | 가리킴 | 세션은 남의 워크트리를 읽기만 한다 | — | — |
-| `canon:WORKTREE#4/6` | 934f0589e8bb | 있다 | `WORKFLOW.md:183` · `WORKFLOW.md:329` · `WORKFLOW.md:137` | 1ff45e8af1c2 · a88fa850da15 · 61d10f060476 | «canon `WORKTREE.md` 대로 — 앱이 연다 … 블로그는 읽기만 한다 … 저장소 밖 `../blog-notes/{research,plans,» | 가리킴 | 세션은 자기 작업 폴더 밖을 읽기만 하고 고치려면 먼저 묻는다 | — | — |
+| `canon:WORKTREE#4/6` | 934f0589e8bb | 있다 | `WORKFLOW.md:183` · `WORKFLOW.md:329` · `WORKFLOW.md:137` | 1ff45e8af1c2 · cb5391d2fdcb · 61d10f060476 | «canon `WORKTREE.md` 대로 — 앱이 연다 … 블로그는 읽기만 한다 … 저장소 밖 `../blog-notes/{research,plans,» | 가리킴 | 세션은 자기 작업 폴더 밖을 읽기만 하고 고치려면 먼저 묻는다 | — | — |
 | `canon:WORKTREE#4/7` | ba25f7dd2054 | 있다 | `WORKFLOW.md:183` · `WORKFLOW.md:178` · `WORKFLOW.md:171` | 1ff45e8af1c2 · 4fe4fba33abf · caaae70dfbfc | «canon `WORKTREE.md` 대로 — 앱이 연다 … 레인 착지선 · 착지 = 로컬 CI 초록 … 착지 · 문서 상태 · 티켓 0 은 완료의 필요조건» | 가리킴 | 레인은 통합선에 착지하기 전에는 끝이라 보고하지 않는다 | — | — |
 | `canon:WORKTREE#5/1` | bea3a419bf21 | 있다 | `WORKFLOW.md:183` · `WORKFLOW.md:392` | 1ff45e8af1c2 · 170c9d902348 | «canon `WORKTREE.md` 대로 — 앱이 연다 … 명부 밖이거나 닫힌 레인의 남은 워크트리» | 가리킴 | 연 쪽은 닫힌 레인의 워크트리를 점호의 정리 후보로 올린다 | — | — |
 | `canon:WORKTREE#5/2` | 0554bf469c9e | 있다 | `WORKFLOW.md:183` · `WORKFLOW.md:184` · `RULES.md:361` | 1ff45e8af1c2 · 695dca2367d9 · cddd9b74869a | «canon `WORKTREE.md` 대로 — 앱이 연다 … **사용자 승인으로 하나씩** 지운다 … `git worktree remove <폴더 전체 경로>`» | 가리킴 | 감독은 워크트리를 사용자 승인으로 하나씩 지운다 | — | — |
