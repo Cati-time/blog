@@ -175,7 +175,7 @@
 | 이름 | 값 |
 | --- | --- |
 | 검수선(base) | `main` — 사람이 머지 · push(= 공개 배포) |
-| 통합선 | `main-cicd` — 레인 착지선 · 착지 = 로컬 CI 초록 · 헌법에서 이름을 값으로 적는 줄은 이 표 하나다. 다른 줄과 `AGENTS.md` 는 «통합선» 이라 쓴다. sha 를 붙인 지난 기록은 뺀다(C335) |
+| 통합선 | `main-cicd` — 레인 착지선 · 착지 = 로컬 CI 초록 · 헌법에서 이름을 값으로 적는 줄은 이 표 하나다. 다른 줄과 `CLAUDE.md` · `AGENTS.md` 는 «통합선» 이라 쓴다. sha 를 붙인 지난 기록은 뺀다(C335) |
 | 판 가지 | 없음 |
 | 레인 가지 | `<kind>/<slug>` — kind 는 canon `WORKTREE.md` N1 의 일곱(`feat` · `fix` · `docs` · `chore` · `refactor` · `test` · `spike`)만 쓴다. base 가 `main` 하나라 판 마디는 없다. 새 글 · 새 기능 `feat/<slug>` · 이미 낸 글 고침 · 버그 `fix/<slug>` · 헌법 · 안내 문서 `docs/<slug>` · 설정 · 의존성 · 도구 `chore/<slug>` · 모양만 바꾸는 디자인은 새로 만들면 `feat` · 고치면 `fix`. 이 줄 전에 만든 가지(`post/` · `edit/` · `style/` · `config/`)는 이름을 바꾸지 않고 그대로 끝낸다. 커밋 메시지 접두어(`post:` · `edit:` 등)는 가지 kind 와 다른 것이라 그대로다 |
 | 레인 원천 | 통합선 착지분(통합선이 없던 첫 착지는 `main` 머리) |
