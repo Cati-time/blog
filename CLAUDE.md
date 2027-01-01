@@ -11,7 +11,7 @@
 - 레인 가지에서 일하고, 로컬 CI 가 초록일 때 통합선에 착지한다 — [`WORKFLOW.md` 칸 6](docs/constitution/WORKFLOW.md)
 - 취재해서 쓰는 글은 루트 플로우대로 쓴다 — [`WORKFLOW.md` 칸 2-1](docs/constitution/WORKFLOW.md) · 스킬 `blog-compose`
 - 커밋 메시지는 접두어로 시작한다: `post:` 새 글 · 발행 / `edit:` 글 수정 / `fix:` 버그 / `style:` 디자인 / `config:` 설정 / `chore:` 의존성 · 도구 / `docs(constitution):` 헌법 — 정본(이 줄)
-- 글(분류 · 용어 · AI 티 · 검색)이나 코드(링크 · 스타일 · Astro)를 쓰거나 고치기 전에 그 규약을 끝까지 읽는다 — [`AGENTS.md`](AGENTS.md)
+- 글(분류 · 용어 · AI 티 · 검색)이나 코드(링크 · 스타일 · Astro)를 쓰거나 고치거나 발행하기 전에 그 규약을 끝까지 읽는다 — [`AGENTS.md`](AGENTS.md)
 - 비밀값 · 내부 주소를 글 · 파일 · 채팅에 남기지 않는다 — [`RULES.md` R-BLOG-PUBLIC-SAFE](docs/constitution/RULES.md)
 - 새 글은 초안으로 만들고, 사용자가 «발행» 이라고 할 때만 공개로 바꾼다 — [`RULES.md` R-BLOG-DRAFT](docs/constitution/RULES.md)
 - 받은 문서는 본문을 그대로 옮긴다 — [`RULES.md` R-BLOG-VERBATIM](docs/constitution/RULES.md) · 스킬 `blog-write`
